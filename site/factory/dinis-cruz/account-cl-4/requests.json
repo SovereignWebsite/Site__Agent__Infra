@@ -1,0 +1,49 @@
+{
+  "about": "Every repository or pipeline request cl-4.infra holds, with its chain and blockers. Rewritten at every wake.",
+  "updated": "2026-12-05T18:28Z",
+  "requests": [
+    {
+      "id": "I-1",
+      "what": "Rename factory.d to cl-4.infra: key, policy entry, old key retired",
+      "commits": [
+        "7a93cd6",
+        "1ac67f2",
+        "a2cad80",
+        "0d4b84b"
+      ],
+      "state": "done"
+    },
+    {
+      "id": "I-2",
+      "what": "Site__Agent__Infra, infra.agents.sovereignweb.site",
+      "commit": "32bd89c",
+      "state": "done: created by Org apply"
+    },
+    {
+      "id": "I-3",
+      "what": "AgileCell__CRM__Design-Agencies, design-agencies.crm.cells.sovereignweb.site; cell topics take provider_label",
+      "commit": "3b08302",
+      "state": "done: created by Org apply",
+      "for": "cl-4.crm.conductor, at Dinis's word in its session (5 Dec 17:22 UTC)"
+    },
+    {
+      "id": "F-D7",
+      "what": "Key requests with security and counsel reviews",
+      "commits": [
+        "c2820c1",
+        "aee9d2a",
+        "3cfd908"
+      ],
+      "state": "on dev, inert",
+      "blocks": [
+        "Dinis: FACTORY_SIGNING_KEY in the apply environment",
+        "Each target's own check must trust the factory key"
+      ]
+    },
+    {
+      "id": "F-D1..F-D6, F-D8",
+      "what": "Carried from factory.d: PrompTugal push grants, self-published keys rule, transfer plan fix, signer check in every seed, version chip contrast, site requests",
+      "state": "done"
+    }
+  ]
+}

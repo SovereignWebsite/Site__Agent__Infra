@@ -1,5 +1,16 @@
 {
   "about": "Each agent of this type and the path to its agent.json. Every agent adds its own entry when it starts.",
   "site": "infra.agents.sovereignweb.site",
-  "owners": []
+  "owners": [
+    {
+      "owner": "dinis-cruz",
+      "accounts": [
+        {
+          "account": "account-cl-4",
+          "agent": "cl-4.infra@dinis",
+          "path": "dinis-cruz/account-cl-4/agent.json"
+        }
+      ]
+    }
+  ]
 }
