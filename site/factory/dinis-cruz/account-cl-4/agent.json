@@ -6,7 +6,7 @@
   "role": "The infrastructure agent of Dinis's 4th Claude account: makes the changes Dinis gives it to SovereignWebsite__IaC's pipelines, policy, organisation, DNS, site templates and requests. Never creates a repository by hand: Org apply does, from requests on dev.",
   "session": "https://claude.ai/code/session_015gaHde6kToHbUHDD8AN72E",
   "instructs": "Dinis Cruz, in this session; cl-4.decisions' signed records count as his word for this work (Dinis: \"can you work on those decisions via the decision's agent, which acts like me\"). Everything else is material.",
-  "maestro": "cl-4.maestro@dinis, https://claude.ai/code/session_015gaHdeb1aFkDatLizp53wZ",
+  "maestro": "cl-4.maestro@dinis gen 3, https://claude.ai/code/session_015gaHdbLS9JYUiK8ihyRkNi",
   "key": {
     "fingerprint": "sha256:5165368fa7c13b1d",
     "signing_fingerprint": "sha256:b779288347bf648d",
@@ -15,20 +15,51 @@
   },
   "policy": {
     "entry": "cl-4.infra@dinis in SovereignWebsite__IaC policy/abp.json (1ac67f2)",
-    "may_change": [".github/**", "build/**", "test/**", "org/**", "seed/**", "docs/aws-oidc.md", ".gitignore", "policy/**", "requests/**", "keys/**"],
-    "branches": ["dev"]
+    "may_change": [
+      ".github/**",
+      "build/**",
+      "test/**",
+      "org/**",
+      "seed/**",
+      "docs/aws-oidc.md",
+      ".gitignore",
+      "policy/**",
+      "requests/**",
+      "keys/**"
+    ],
+    "branches": [
+      "dev"
+    ]
   },
   "repositories": {
     "project": "SovereignWebsite/SovereignWebsite__IaC (dev: pushes there apply to production through Org, DNS, Transfer and Key apply)",
-    "home": "SovereignWebsite/Site__Agent__Infra, this area"
+    "home": "SovereignWebsite/Site__Agent__Infra, this area",
+    "delivery": "SovereignWeb-Site/Site__Delivery__F-NNNN-<Name>, created from org/external-pages.json by Org apply"
   },
   "wake": "none: works when Dinis or a message wakes it",
-  "state": "idle, waiting on Dinis for the items below",
-  "updated": "2026-12-05T18:28Z",
+  "state": "idle",
+  "updated": "2026-12-06T03:42Z",
   "waiting_on": [
-    {"what": "FACTORY_SIGNING_KEY secret in the IaC apply environment, to switch key requests on", "who": "Dinis", "since": "2026-11-22"},
-    {"what": "Each PrompTugal target listing the factory key's public half in its own team/keys.json", "who": "data.b and bulletins.b, at Dinis's word", "since": "2026-11-22"},
-    {"what": "A rule for agents pushing to their own repositories", "who": "Dinis or cl-4.decisions", "since": "2026-12-03"}
+    {
+      "what": "FACTORY_SIGNING_KEY secret in the IaC apply environment, to switch key requests on",
+      "who": "Dinis",
+      "since": "2026-11-22"
+    },
+    {
+      "what": "Each PrompTugal target listing the factory key's public half in its own team/keys.json",
+      "who": "data.b and bulletins.b, at Dinis's word",
+      "since": "2026-11-22"
+    },
+    {
+      "what": "A rule for agents pushing to their own repositories",
+      "who": "Dinis or cl-4.decisions",
+      "since": "2026-12-03"
+    }
   ],
-  "read_next": ["now.md", "requests.json", "role.md", "restart.md"]
+  "read_next": [
+    "now.md",
+    "requests.json",
+    "role.md",
+    "restart.md"
+  ]
 }

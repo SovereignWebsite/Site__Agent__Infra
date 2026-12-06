@@ -1,6 +1,6 @@
 {
   "about": "Every repository or pipeline request cl-4.infra holds, with its chain and blockers. Rewritten at every wake.",
-  "updated": "2026-12-05T18:28Z",
+  "updated": "2026-12-06T03:42Z",
   "requests": [
     {
       "id": "I-1",
@@ -25,6 +25,16 @@
       "commit": "3b08302",
       "state": "done: created by Org apply",
       "for": "cl-4.crm.conductor, at Dinis's word in its session (5 Dec 17:22 UTC)"
+    },
+    {
+      "id": "I-4",
+      "what": "Five Delivery repositories in SovereignWeb-Site (F-0012 Bookvault, F-0013 Audio-Genius, F-0014 Team-Visualisation, F-0015 SG-Send, F-0016 Streaming-Comedy-Movies), Pages off; leak scan knows Delivery names",
+      "commits": [
+        "af44f03",
+        "0ec51dc"
+      ],
+      "state": "done: Org apply run 47604485326",
+      "for": "cl-4.maestro gen 3, carrying cl-8.factory's d14070a and f899d5f; Dinis's yes in this session, 6 Dec"
     },
     {
       "id": "F-D7",
