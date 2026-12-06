@@ -1,6 +1,6 @@
 {
   "about": "Every repository or pipeline request cl-4.infra holds, with its chain and blockers. Rewritten at every wake.",
-  "updated": "2026-12-06T03:42Z",
+  "updated": "2026-12-06T04:48Z",
   "requests": [
     {
       "id": "I-1",
@@ -28,13 +28,27 @@
     },
     {
       "id": "I-4",
-      "what": "Five Delivery repositories in SovereignWeb-Site (F-0012 Bookvault, F-0013 Audio-Genius, F-0014 Team-Visualisation, F-0015 SG-Send, F-0016 Streaming-Comedy-Movies), Pages off; leak scan knows Delivery names",
+      "what": "Five Delivery repositories in SovereignWeb-Site (renamed to Site__Delivery__F-NNNN__<Name>: F-0012 Bookvault, F-0013 Audio-Genius, F-0014 Team-Visualisation, F-0015 SG-Send, F-0016 Streaming-Comedy-Movies), Pages off; leak scan knows Delivery names",
       "commits": [
         "af44f03",
-        "0ec51dc"
+        "0ec51dc",
+        "25e5e2d"
       ],
       "state": "done: Org apply run 47604485326",
       "for": "cl-4.maestro gen 3, carrying cl-8.factory's d14070a and f899d5f; Dinis's yes in this session, 6 Dec"
+    },
+    {
+      "id": "I-5",
+      "what": "Site__Agent__Agile-Cells for cl-4.agile-cells.conductor",
+      "commit": "311d832",
+      "state": "done"
+    },
+    {
+      "id": "I-6",
+      "what": "AgileCell__Studio__Workshop, holding F-0012 to F-0016; lead seat Delivery manager",
+      "commit": "0fa1002",
+      "state": "done: Org apply run 47609915954",
+      "next": "keeper to cl-4.workshop.delivery-manager once its key is live, at Dinis's word"
     },
     {
       "id": "F-D7",

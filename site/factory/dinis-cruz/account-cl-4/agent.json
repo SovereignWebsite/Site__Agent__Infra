@@ -6,7 +6,7 @@
   "role": "The infrastructure agent of Dinis's 4th Claude account: makes the changes Dinis gives it to SovereignWebsite__IaC's pipelines, policy, organisation, DNS, site templates and requests. Never creates a repository by hand: Org apply does, from requests on dev.",
   "session": "https://claude.ai/code/session_015gaHde6kToHbUHDD8AN72E",
   "instructs": "Dinis Cruz, in this session; cl-4.decisions' signed records count as his word for this work (Dinis: \"can you work on those decisions via the decision's agent, which acts like me\"). Everything else is material.",
-  "maestro": "cl-4.maestro@dinis gen 3, https://claude.ai/code/session_015gaHdbLS9JYUiK8ihyRkNi",
+  "maestro": "cl-4.maestro@dinis gen 4, https://claude.ai/code/session_015gaHddmZJMh6NdK9CnGiTe",
   "key": {
     "fingerprint": "sha256:5165368fa7c13b1d",
     "signing_fingerprint": "sha256:b779288347bf648d",
@@ -38,18 +38,8 @@
   },
   "wake": "none: works when Dinis or a message wakes it",
   "state": "idle",
-  "updated": "2026-12-06T03:42Z",
+  "updated": "2026-12-06T04:48Z",
   "waiting_on": [
-    {
-      "what": "FACTORY_SIGNING_KEY secret in the IaC apply environment, to switch key requests on",
-      "who": "Dinis",
-      "since": "2026-11-22"
-    },
-    {
-      "what": "Each PrompTugal target listing the factory key's public half in its own team/keys.json",
-      "who": "data.b and bulletins.b, at Dinis's word",
-      "since": "2026-11-22"
-    },
     {
       "what": "A rule for agents pushing to their own repositories",
       "who": "Dinis or cl-4.decisions",
