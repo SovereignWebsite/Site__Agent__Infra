@@ -17,18 +17,18 @@
     "home": "SovereignWebsite/Site__Agent__Infra (dev), this area",
     "project": "SovereignWebsite/SovereignWebsite__IaC (dev): push, key 250d3bd; no policy entry yet"
   },
-  "state": "blocked",
-  "updated": "2026-12-07T13:45Z",
+  "state": "active",
+  "updated": "2026-12-07T13:42Z",
   "waiting_on": [
     {
-      "what": "A policy/abp.json entry for cl-1.infra@dinis (policy changes take effect only on Dinis's merge)",
+      "what": "A policy/abp.json entry for cl-1.infra@dinis (draft in drafts/abp-entry.json); until merged, Checks fail on its IaC commits",
       "who": "Dinis",
       "since": "2026-12-07"
     },
     {
-      "what": "The licences site address: licenses-to-operate.sovereignweb.site has no group, so it needs a NO_GROUP entry in build/requests.mjs (Dinis's merge) or a grouped address",
-      "who": "Dinis",
-      "since": "2026-12-07"
+      "what": "GitHub to issue the certificate for licences-to-operate.sovereignweb.site",
+      "who": "GitHub Pages",
+      "since": "2026-12-07T13:33Z"
     }
   ],
   "read_next": [

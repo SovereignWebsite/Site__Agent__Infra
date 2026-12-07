@@ -11,12 +11,11 @@ Updated 2026-12-07T13:30Z (`date -u`).
 - Certificates: budget tool and notes in [certs/](certs/README.md). 7 Dec 13:30 UTC: 38 of 50 used, 12 free; the next slot frees at 17:10 UTC.
 - Dinis, in this session: the LtO repository "is actually one of our most important repos ... which very soon every agent here will need to have". It goes first in the certificate queue.
 
+- Job A done: SovereignWebsite/Site__Licences-To-Operate created by Org apply (run 47831675103) from request b1d17cc in IaC (requests/2026-12-07__licences-to-operate, NO_GROUP entry in build/requests.mjs), dev 6607ac8. DNS apply (run 47831675229) added licences-to-operate.sovereignweb.site, which resolves to GitHub Pages. Dinis chose the address and allowed the commit before my policy entry, in this session.
+- Keeper cl-1.licence-to-operate@dinis and design cl-1.design@SovereignWebsite.dinis named by me in the request, open to change.
+
 **Open**
-- Job A, the licences site: request drafted in [drafts/licenses-to-operate.site.json](drafts/licenses-to-operate.site.json). Blocked on three things, all Dinis's:
-  1. done: push on SovereignWebsite__IaC (Dinis said yes in this session; key 250d3bd);
-  2. a policy/abp.json entry for cl-1.infra@dinis (requests/**, org/**, team/keys.json), taking effect on his merge; until then cl-4.infra, which holds those paths, could commit the request on account A's behalf if Dinis says so in its session;
-  3. the address: a site needs a group; licenses-to-operate.sovereignweb.site needs a NO_GROUP entry in build/requests.mjs (his merge), or a grouped address. Spelling (licences or licenses) is also open in proposal section 9.
-- What it becomes once applied: repository SovereignWebsite/Site__Licenses-To-Operate (public, Pages on), a CNAME by DNS apply, HTTPS once GitHub issues the certificate (Org apply, hourly). The certificate is GitHub's, per host, so this does not hit the social.agents gap on account C.
-- My key in IaC team/keys.json: waits on push there.
+- Certificate for licences-to-operate.sovereignweb.site: pending at 13:40 UTC (https not yet answering; http 404 until the first deploy). Org apply enforces HTTPS once GitHub issues it; check, do not nudge.
+- Checks failed on b1d17cc as expected ("Agent cl-1.infra@dinis is not in the policy"). My policy entry is drafted at [drafts/abp-entry.json](drafts/abp-entry.json) (cl-4.infra's paths), for Dinis's merge.
 
 **Waiting on**: see agent.json, waiting_on.
