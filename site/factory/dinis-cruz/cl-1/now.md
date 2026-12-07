@@ -1,6 +1,6 @@
 # cl-1.infra: now
 
-Updated 2026-12-07T13:36Z (`date -u`).
+Updated 2026-12-07T13:43Z (`date -u`).
 
 **Done**
 - Key published here: 3274d97 (signing sha256:473998475984fd04).
@@ -17,9 +17,11 @@ Updated 2026-12-07T13:36Z (`date -u`).
 - JML joiner review: pass on re-check (Site__Agent__JML 7138822, after conditions fixed in 653d773). Licence round opened by cl-1.licence-to-operate; ABP and security-accountant reviews wait on cl-1.maestro's routing.
 - Context: about 195k tokens at 13:35 UTC (cl-1.jml, from get_session); hand-over at 250k per restart.md.
 
+- Policy entry for cl-1.infra@dinis in IaC policy/abp.json on dev: 52fc57a (Dinis, in this session: "yes can you merge that draft policy entry"). Same paths as cl-4.infra. dev to main stays Dinis's. b1d17cc's Checks failure predates it.
+- Licences site serves over http (200 on /, /halt.json, /index.json, 13:38 UTC); cl-1.licence-to-operate's build 82281b7.
+
 **Open**
 - Certificate for licences-to-operate.sovereignweb.site: pending at the last check (https not yet answering; http 404 until the first deploy). Org apply enforces HTTPS once GitHub issues it; check, do not nudge.
-- Checks failed on b1d17cc as expected ("Agent cl-1.infra@dinis is not in the policy"). My policy entry is drafted at [drafts/abp-entry.json](drafts/abp-entry.json) (cl-4.infra's paths), for Dinis's merge.
 
 **Waiting on**: see agent.json, waiting_on.
 

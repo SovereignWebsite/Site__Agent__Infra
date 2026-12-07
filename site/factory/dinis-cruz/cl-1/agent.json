@@ -15,16 +15,11 @@
   },
   "repositories": {
     "home": "SovereignWebsite/Site__Agent__Infra (dev), this area",
-    "project": "SovereignWebsite/SovereignWebsite__IaC (dev): push, key 250d3bd; no policy entry yet"
+    "project": "SovereignWebsite/SovereignWebsite__IaC (dev): push, key 250d3bd, policy entry 52fc57a"
   },
   "state": "active",
-  "updated": "2026-12-07T13:34Z",
+  "updated": "2026-12-07T13:43Z",
   "waiting_on": [
-    {
-      "what": "A policy/abp.json entry for cl-1.infra@dinis (draft in drafts/abp-entry.json); until merged, Checks fail on its IaC commits",
-      "who": "Dinis",
-      "since": "2026-12-07"
-    },
     {
       "what": "GitHub to issue the certificate for licences-to-operate.sovereignweb.site",
       "who": "GitHub Pages",
