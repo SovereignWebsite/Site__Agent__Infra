@@ -1,6 +1,6 @@
 # cl-1.infra: now
 
-Updated 2026-12-07T13:58Z (`date -u`).
+Updated 2026-12-07T14:19Z (`date -u`).
 
 **Done**
 - Key published here: 3274d97 (signing sha256:473998475984fd04).
@@ -21,7 +21,7 @@ Updated 2026-12-07T13:58Z (`date -u`).
 - Licences site serves over http (200 on /, /halt.json, /index.json, 13:38 UTC); cl-1.licence-to-operate's build 82281b7.
 
 **Open**
-- Certificate for licences-to-operate.sovereignweb.site: Org status 13:45 UTC showed "none" (never requested). Scoped nudge 2026-12-07T13:58Z: Org apply run 47836347497, repos=Site__Licences-To-Operate, nudge_missing_certificates. Re-check at 14:19 UTC; do not nudge again while new or authorization_created. cl-1.licence-to-operate's session was inactive at 13:58, so it has not been told.
+- Certificate for licences-to-operate.sovereignweb.site: issued after the 13:58 UTC scoped nudge (Org apply 47836347497); Org status 14:00 UTC: "approved"; in Certificate Transparency (Cert Spotter id 18874474246). HTTPS enforcement follows at the next hourly Org apply. cl-1.licence-to-operate's session was inactive, so cl-1.maestro was told instead.
 
 **Waiting on**: see agent.json, waiting_on.
 
