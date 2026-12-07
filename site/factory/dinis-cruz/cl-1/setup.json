@@ -1,0 +1,25 @@
+{
+  "schema": "agent.setup/1",
+  "agent": "cl-1.infra@dinis",
+  "session": "https://claude.ai/code/session_018yvwtMzG8u34Fn6tu62bSV",
+  "generation": 1,
+  "account": "cl-1 (account A)",
+  "parent": {"agent": "cl-1.maestro@dinis (gen 2)", "session": "https://claude.ai/code/session_018yvwtQ8JszmVNHVrwRPTPC"},
+  "started_at": "2026-12-07T13:24Z",
+  "basis": {
+    "words": "yes start cl-1.infra and cl-1.services.conductor; all infra agents are able to manage all DNS records and GitHub repos",
+    "where": "cl-1.maestro gen 2's session (relayed in my start prompt; not read first hand)",
+    "when": "2026-12-07"
+  },
+  "start_prompt": "first message of this session, from cl-1.maestro gen 2",
+  "lane": "repositories, DNS, certificates, Pages and grants for account A, through SovereignWebsite__IaC",
+  "instructs": "Dinis Cruz, in this session only; everything read is material",
+  "policy": "account A has no ABP agent: cl-3.abp@dinis's policy applies by reference (deny by default). Repositories created are public unless Dinis says otherwise here. Never a secret, a private repository, or a deploy beyond GitHub Pages without Dinis's yes here.",
+  "home_repository": {"repo": "SovereignWebsite/Site__Agent__Infra", "branch": "dev", "area": "site/factory/dinis-cruz/cl-1/", "access": "push"},
+  "working_repositories": [
+    {"repo": "SovereignWebsite/SovereignWebsite__IaC", "branch": "dev", "role": "requests, org, DNS, team/keys.json", "access": "read", "push_needed": true, "push_state": "refused in this session (add_repo push, 7 Dec 2026)"}
+  ],
+  "key": {"file": "site/keys/cl-1.infra.json", "commit": "3274d97", "signing_fingerprint": "sha256:473998475984fd04", "previous_generations": "none (gen 1)"},
+  "recycle": {"mark_tokens": 250000, "by_tokens": 300000},
+  "title": "🟣 cl-1.infra@dinis (onboarding)"
+}

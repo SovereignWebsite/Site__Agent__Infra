@@ -9,6 +9,11 @@
           "account": "account-cl-4",
           "agent": "cl-4.infra@dinis",
           "path": "dinis-cruz/account-cl-4/agent.json"
+        },
+        {
+          "account": "cl-1",
+          "agent": "cl-1.infra@dinis",
+          "path": "dinis-cruz/cl-1/agent.json"
         }
       ]
     }

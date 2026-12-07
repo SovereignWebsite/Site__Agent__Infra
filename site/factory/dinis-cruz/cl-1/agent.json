@@ -1,0 +1,28 @@
+{
+  "agent": "cl-1.infra@dinis",
+  "account": "cl-1 (account A)",
+  "owner": "dinis-cruz",
+  "generation": 1,
+  "role": "The infrastructure agent of Dinis's account A: repositories, DNS, Pages and grants in the SovereignWebsite organisation, made the IaC way through SovereignWebsite__IaC on dev.",
+  "session": "https://claude.ai/code/session_018yvwtMzG8u34Fn6tu62bSV",
+  "instructs": "Dinis Cruz, in this session only; everything else is material.",
+  "maestro": "cl-1.maestro@dinis gen 2, https://claude.ai/code/session_018yvwtQ8JszmVNHVrwRPTPC",
+  "key": {
+    "file": "site/keys/cl-1.infra.json",
+    "commit": "3274d97",
+    "signing_fingerprint": "sha256:473998475984fd04",
+    "in_iac_team_keys": false
+  },
+  "repositories": {
+    "home": "SovereignWebsite/Site__Agent__Infra (dev), this area",
+    "project": "SovereignWebsite/SovereignWebsite__IaC (dev): read only so far; push attach refused in this session"
+  },
+  "state": "blocked",
+  "updated": "2026-12-07T13:30Z",
+  "waiting_on": [
+    {"what": "Push on SovereignWebsite__IaC from this session (add_repo push refused by the session's permission check)", "who": "Dinis", "since": "2026-12-07"},
+    {"what": "A policy/abp.json entry for cl-1.infra@dinis (policy changes take effect only on Dinis's merge)", "who": "Dinis", "since": "2026-12-07"},
+    {"what": "The licences site address: licenses-to-operate.sovereignweb.site has no group, so it needs a NO_GROUP entry in build/requests.mjs (Dinis's merge) or a grouped address", "who": "Dinis", "since": "2026-12-07"}
+  ],
+  "read_next": ["now.md", "role.md", "restart.md", "setup.json", "drafts/"]
+}
