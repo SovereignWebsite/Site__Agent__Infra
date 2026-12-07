@@ -16,6 +16,11 @@
 - Run it before every request or move that adds a host, and at every wake. Record the count in now.md.
 - Keep a reserve of 10 slots for key repositories (Dinis: "we will need SSL for key repos").
 
+**Dinis's workflow, 7 Dec 2026, in cl-1.infra's session**: "I like the workflow to use GH's default site for repos that need a site, but are not critical to have one of our main domains (which we can then issue the DNS and cert when we are below a certain threshold of weekly releases)". So:
+- A repository that needs a site but not one of our domains starts on GitHub's default address, `sovereignwebsite.github.io/<repo>` (Pages on, no custom domain, no DNS record, no certificate).
+- It waits in the queue for a custom domain. An infrastructure agent adds the DNS record and the custom domain (which spends one certificate) only while the week's count is below the threshold: proposed 40 of 50, keeping 10 for key repositories.
+- Key repositories (the Licences to Operate site first) may use the reserve.
+
 **Proposal (for cl-1.maestro and Dinis)**
 1. *A queue.* Every new custom domain goes through one ordered queue (key repositories first), and an infrastructure agent releases it only when `free` minus the reserve allows. Order of priority: licences (LtO), keys and trust pages, customer sites, then agent sites and demos.
 2. *Pause the bulk move to `*.agent.sovereignweb.site`*: each move can spend two slots, and with about 45 agent sites it would use the whole budget for weeks. Move only when a site has to change anyway, a couple a week at most.
