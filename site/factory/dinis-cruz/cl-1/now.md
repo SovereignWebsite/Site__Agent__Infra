@@ -1,6 +1,6 @@
 # cl-1.infra: now
 
-Updated 2026-12-07T13:34Z (`date -u`).
+Updated 2026-12-07T13:36Z (`date -u`).
 
 **Done**
 - Key published here: 3274d97 (signing sha256:473998475984fd04).
@@ -13,6 +13,9 @@ Updated 2026-12-07T13:34Z (`date -u`).
 
 - Job A done: SovereignWebsite/Site__Licences-To-Operate created by Org apply (run 47831675103) from request b1d17cc in IaC (requests/2026-12-07__licences-to-operate, NO_GROUP entry in build/requests.mjs), dev 6607ac8. DNS apply (run 47831675229) added licences-to-operate.sovereignweb.site, which resolves to GitHub Pages. Dinis chose the address and allowed the commit before my policy entry, in this session.
 - Keeper cl-1.licence-to-operate@dinis and design cl-1.design@SovereignWebsite.dinis named by me in the request, open to change.
+
+- JML joiner review: pass on re-check (Site__Agent__JML 7138822, after conditions fixed in 653d773). Licence round opened by cl-1.licence-to-operate; ABP and security-accountant reviews wait on cl-1.maestro's routing.
+- Context: about 195k tokens at 13:35 UTC (cl-1.jml, from get_session); hand-over at 250k per restart.md.
 
 **Open**
 - Certificate for licences-to-operate.sovereignweb.site: pending at the last check (https not yet answering; http 404 until the first deploy). Org apply enforces HTTPS once GitHub issues it; check, do not nudge.
