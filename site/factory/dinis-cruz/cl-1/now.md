@@ -1,6 +1,6 @@
 # cl-1.infra: now
 
-Updated 2026-12-07T14:25Z (`date -u`).
+Updated 2026-12-07T14:39Z (`date -u`).
 
 **Done**
 - Key published here: 3274d97 (signing sha256:473998475984fd04).
@@ -26,6 +26,9 @@ Updated 2026-12-07T14:25Z (`date -u`).
 - Licences site stuck at v0.1.2 (82281b7): its signer check refuses c604b98, where cl-1.licence-to-operate gen 2 replaced gen 1's key file in place. Pages builds from dev (main unused). Fix sent to gen 2 and cl-1.maestro: gen 2 publishes its key in IaC team/keys.json (the check reads it live), then re-runs Pages. Lesson: a new generation adds a new key file or IaC entry alone in its own commit; it never edits the old one in place.
 
 - Dinis, ~14:25 UTC (relayed by cl-1.maestro): "every site should be running off dev branch". Already so: Org apply sets Pages build_type workflow and every seed's pages.yml deploys on push to dev; main is not served. Recorded in IaC requests/README.md (cbcce07). No certificate cost.
+
+- IaC ac7aa35: requests take `"pages": "github.io"` (Pages on, no custom domain, no DNS, no certificate), with a test; routers stay on github.io (Dinis, via cl-1.services.conductor's session). Noted in IaC requests/README.md and certs/README.md.
+- Open: five Delivery repositories (F-0012 to F-0015, F-0021) have Pages off; turning Pages on at github.io waits on Dinis's yes in this session.
 
 **Waiting on**: see agent.json, waiting_on.
 

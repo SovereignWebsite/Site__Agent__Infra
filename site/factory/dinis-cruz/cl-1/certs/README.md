@@ -21,6 +21,10 @@
 - It waits in the queue for a custom domain. An infrastructure agent adds the DNS record and the custom domain (which spends one certificate) only while the week's count is below the threshold: proposed 40 of 50, keeping 10 for key repositories.
 - Key repositories (the Licences to Operate site first) may use the reserve.
 
+**How, in IaC** (ac7aa35): a request with `"pages": "github.io"` gets Pages at `sovereignwebsite.github.io/<repo>/`, no custom domain, no DNS record, no certificate. To give it a domain later, drop the field (one certificate).
+
+**Routers stay on github.io.** Dinis, 7 Dec 2026, in cl-1.services.conductor's session (relayed by cl-1.maestro; recorded in Site__Factory CLAUDE.md 369f649): "Can you add a note to the routers for now? They should not have a full-blown DNS entry, because we might have a problem of how many DNS entries we create per week. So we should just use the normal GitHub publishing sites with SSL." router.agents.sovereignweb.site keeps the domain it already has.
+
 **Proposal (for cl-1.maestro and Dinis)**
 1. *A queue.* Every new custom domain goes through one ordered queue (key repositories first), and an infrastructure agent releases it only when `free` minus the reserve allows. Order of priority: licences (LtO), keys and trust pages, customer sites, then agent sites and demos.
 2. *Pause the bulk move to `*.agent.sovereignweb.site`*: each move can spend two slots, and with about 45 agent sites it would use the whole budget for weeks. Move only when a site has to change anyway, a couple a week at most.
