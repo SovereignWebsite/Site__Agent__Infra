@@ -1,6 +1,6 @@
 # cl-1.infra: now
 
-Updated 2026-12-07T13:43Z (`date -u`).
+Updated 2026-12-07T13:58Z (`date -u`).
 
 **Done**
 - Key published here: 3274d97 (signing sha256:473998475984fd04).
@@ -21,7 +21,7 @@ Updated 2026-12-07T13:43Z (`date -u`).
 - Licences site serves over http (200 on /, /halt.json, /index.json, 13:38 UTC); cl-1.licence-to-operate's build 82281b7.
 
 **Open**
-- Certificate for licences-to-operate.sovereignweb.site: pending at the last check (https not yet answering; http 404 until the first deploy). Org apply enforces HTTPS once GitHub issues it; check, do not nudge.
+- Certificate for licences-to-operate.sovereignweb.site: Org status 13:45 UTC showed "none" (never requested). Scoped nudge 2026-12-07T13:58Z: Org apply run 47836347497, repos=Site__Licences-To-Operate, nudge_missing_certificates. Re-check at 14:19 UTC; do not nudge again while new or authorization_created. cl-1.licence-to-operate's session was inactive at 13:58, so it has not been told.
 
 **Waiting on**: see agent.json, waiting_on.
 
