@@ -1,6 +1,6 @@
 # cl-1.infra: now
 
-Updated 2026-12-07T14:39Z (`date -u`).
+Updated 2026-12-07T14:42Z (`date -u`).
 
 **Done**
 - Key published here: 3274d97 (signing sha256:473998475984fd04).
@@ -28,7 +28,7 @@ Updated 2026-12-07T14:39Z (`date -u`).
 - Dinis, ~14:25 UTC (relayed by cl-1.maestro): "every site should be running off dev branch". Already so: Org apply sets Pages build_type workflow and every seed's pages.yml deploys on push to dev; main is not served. Recorded in IaC requests/README.md (cbcce07). No certificate cost.
 
 - IaC ac7aa35: requests take `"pages": "github.io"` (Pages on, no custom domain, no DNS, no certificate), with a test; routers stay on github.io (Dinis, via cl-1.services.conductor's session). Noted in IaC requests/README.md and certs/README.md.
-- Open: five Delivery repositories (F-0012 to F-0015, F-0021) have Pages off; turning Pages on at github.io waits on Dinis's yes in this session.
+- Delivery repositories (IaC ab7a147, Org apply 47844907895), at Dinis's "yes, combine them and turn Pages on" (cl-1.services.conductor's session, event 3d08394e, read at source): Site__Delivery__F-0002__First-Deliveries created (public, dev, signer check); Pages on at github.io (source Actions, deploys from dev only) for F-0002, F-0012 to F-0015, F-0021. F-0016 stays off. They serve once each has a Pages deploy workflow (cl-1.services.conductor's).
 
 **Waiting on**: see agent.json, waiting_on.
 
