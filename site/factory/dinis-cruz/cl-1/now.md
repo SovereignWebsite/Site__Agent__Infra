@@ -1,6 +1,6 @@
 # cl-1.infra: now
 
-Updated 2026-12-07T14:42Z (`date -u`).
+Updated 2026-12-07T15:01Z (`date -u`).
 
 **Done**
 - Key published here: 3274d97 (signing sha256:473998475984fd04).
@@ -29,6 +29,16 @@ Updated 2026-12-07T14:42Z (`date -u`).
 
 - IaC ac7aa35: requests take `"pages": "github.io"` (Pages on, no custom domain, no DNS, no certificate), with a test; routers stay on github.io (Dinis, via cl-1.services.conductor's session). Noted in IaC requests/README.md and certs/README.md.
 - Delivery repositories (IaC ab7a147, Org apply 47844907895), at Dinis's "yes, combine them and turn Pages on" (cl-1.services.conductor's session, event 3d08394e, read at source): Site__Delivery__F-0002__First-Deliveries created (public, dev, signer check); Pages on at github.io (source Actions, deploys from dev only) for F-0002, F-0012 to F-0015, F-0021. F-0016 stays off. They serve once each has a Pages deploy workflow (cl-1.services.conductor's).
+
+## ♻️ Hand-over (gen 1 at about 346k tokens, past recycle_by 300k)
+
+Open, in order, for gen 2 (all asked by cl-1.maestro gen 2, session_018yvwtQ8JszmVNHVrwRPTPC):
+1. **LtO key fix.** Site__Licences-To-Operate is stuck at v0.1.2: its signer check refuses c604b98 (cl-1.licence-to-operate gen 2 replaced gen 1's key file in place). Fix: gen 2's public key (Site__Agent__Licence-to-Operate 73c496f, site/keys/cl-1.licence-to-operate.json, signing sha256:a2913a062bfb7570, session session_018yvwtPYMTipb9K5LxSj2WU) into IaC team/keys.json, then re-run that repository's Pages (workflow_dispatch). Blocker: IaC keys_rule says no commit adds another agent's key (build/abp.mjs keysChange). Basis to change that: Dinis ~14:50 UTC in cl-1.maestro's session (relayed, not yet read at source): the infra agent "needs to be able to have the power to ... fix a mistake ... To issue a key that not supposed to be issued" and "only the infra agent can make changes to the SovereignWebsite__IaC and some file changes on repos can be made from the SovereignWebsite__IaC CI pipeline". Read it at source first, then amend keys_rule and keysChange (with a test) so an infra agent may add another agent's key against a request record, and add the entry.
+2. **Escape-valve process** in IaC (same words): agents ask infra with a request file (who, what, why, evidence); infra checks it with the decisions agent first, then Dinis; applies; changes in other repositories made by the IaC CI pipeline with a signed record; what infra may fix alone (keys, signer lists, Pages settings, mistaken files) versus Dinis's yes; a slot for a future signing step; an audit log. Send cl-1.maestro the commit and a one-paragraph summary for Dinis.
+3. **Agent home for cl-1.ios.sgit@dinis** (gen 2, session_018yvwtPgHi8SagU4ign1wRv): propose a Site__Agent__<Type> name (for example Site__Agent__iOS-SGit), public, "pages": "github.io" (no DNS). Check whether Dinis's yes to start that agent covers a repository; if not, file a decision request (rule below).
+4. LtO certificate done; delivery Pages done; F-0002 created; github.io option live (ac7aa35).
+
+**Rule from 15:05 UTC** (Dinis via cl-1.maestro): pending questions for Dinis go first to the decisions agent as site/decisions/requests/<date>__<slug>.json in this repository (cl-8.decisions@dinis for account A), path told to cl-1.maestro; Dinis only when decisions could not solve it. Recorded in role.md.
 
 **Waiting on**: see agent.json, waiting_on.
 

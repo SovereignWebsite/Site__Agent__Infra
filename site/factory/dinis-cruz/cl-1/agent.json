@@ -17,8 +17,8 @@
     "home": "SovereignWebsite/Site__Agent__Infra (dev), this area",
     "project": "SovereignWebsite/SovereignWebsite__IaC (dev): push, key 250d3bd, policy entry 52fc57a"
   },
-  "state": "active",
-  "updated": "2026-12-07T13:43Z",
+  "state": "handing over (about 346k tokens)",
+  "updated": "2026-12-07T15:01Z",
   "waiting_on": [
     {
       "what": "GitHub to issue the certificate for licences-to-operate.sovereignweb.site",
