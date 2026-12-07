@@ -18,7 +18,7 @@
     "project": "SovereignWebsite/SovereignWebsite__IaC (dev): push, key 250d3bd; no policy entry yet"
   },
   "state": "active",
-  "updated": "2026-12-07T13:42Z",
+  "updated": "2026-12-07T13:34Z",
   "waiting_on": [
     {
       "what": "A policy/abp.json entry for cl-1.infra@dinis (draft in drafts/abp-entry.json); until merged, Checks fail on its IaC commits",
