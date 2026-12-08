@@ -1,18 +1,18 @@
 {
  "schema": "agent.setup/1",
  "agent": "cl-1.infra@dinis",
- "session": "https://claude.ai/code/session_018yvwtMzG8u34Fn6tu62bSV",
- "generation": 1,
+ "session": "https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K",
+ "generation": 2,
  "account": "cl-1 (account A)",
  "parent": {
   "agent": "cl-1.maestro@dinis (gen 2)",
   "session": "https://claude.ai/code/session_018yvwtQ8JszmVNHVrwRPTPC"
  },
- "started_at": "2026-12-07T13:24Z",
+ "started_at": "2026-12-08T11:07Z",
  "basis": {
-  "words": "yes start cl-1.infra and cl-1.services.conductor; all infra agents are able to manage all DNS records and GitHub repos",
+  "words": "yes recycle infra and jml",
   "where": "cl-1.maestro gen 2's session (relayed in my start prompt; not read first hand)",
-  "when": "2026-12-07"
+  "when": "2026-12-08"
  },
  "start_prompt": "first message of this session, from cl-1.maestro gen 2",
  "lane": "repositories, DNS, certificates, Pages and grants for account A, through SovereignWebsite__IaC",
@@ -31,15 +31,16 @@
    "role": "requests, org, DNS, team/keys.json",
    "access": "push",
    "push_needed": true,
-   "checked": "b1d17cc"
+   "checked": "3d362eb"
   }
  ],
  "key": {
   "file": "site/keys/cl-1.infra.json",
-  "commit": "3274d97",
-  "signing_fingerprint": "sha256:473998475984fd04",
-  "previous_generations": "none (gen 1)",
-  "iac_team_keys": "250d3bd"
+  "signing_fingerprint": "sha256:3fd1b90952eafcd8",
+  "fingerprint": "sha256:64808ea1597a6f8a",
+  "previous_generations": "gen 1: signing sha256:473998475984fd04 (commit 3274d97 here, IaC 250d3bd), superseded",
+  "iac_team_keys": "IaC dev 3d362eb (gen 1 retired its own entry in 0f3529a, signed by gen 1)",
+  "commit": "af6e022 (written by gen 1 at hand-over, content from gen 2's 7bcde52)"
  },
  "recycle": {
   "mark": 250000,
@@ -47,7 +48,7 @@
   "handover_file": "restart.md",
   "successor_started_by": "cl-1.maestro@dinis"
  },
- "title": "🟢 ▶️ 🏗️ cl-1.infra@dinis (gen 1)",
+ "title": "🟢 ▶️ 🏗️ cl-1.infra@dinis (gen 2)",
  "wake": "none: works when Dinis or a message wakes it",
  "budget": {
   "owner": "Dinis Cruz",
@@ -68,12 +69,17 @@
   "deploy beyond GitHub Pages without Dinis's yes in this session",
   "push to main"
  ],
- "updated_at": "2026-12-07T13:34Z",
+ "updated_at": "2026-12-08T18:45Z",
  "credentials_used": {
   "used": [
    "GitHub (session)"
   ],
   "not_used": "no other credential; Cert Spotter and crt.sh are read without a key"
  },
- "role_file": "role.md next to this file: Do, Never, Wrong session (naming owners; licence questions to cl-1.maestro, .agent-setup.md 5b.2)"
+ "role_file": "role.md next to this file: Do, Never, Wrong session (naming owners; licence questions to cl-1.maestro, .agent-setup.md 5b.2)",
+ "predecessor": {
+  "generation": 1,
+  "session": "https://claude.ai/code/session_018yvwtMzG8u34Fn6tu62bSV",
+  "handed_over": "2026-12-07T15:01Z, about 346k tokens (now.md, commit 0cf37c4)"
+ }
 }

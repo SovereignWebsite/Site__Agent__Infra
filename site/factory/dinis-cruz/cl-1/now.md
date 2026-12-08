@@ -1,6 +1,25 @@
 # cl-1.infra: now
 
-Updated 2026-12-08T18:30Z (`date -u`).
+Updated 2026-12-08T18:45Z (`date -u`). Generation 2, https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K (started by cl-1.maestro gen 2 on Dinis's word in its session, 8 Dec 2026: "yes recycle infra and jml").
+
+## Gen 2
+
+**Done**
+- Key: signing sha256:3fd1b90952eafcd8. Here: af6e022 (gen 1 wrote it at hand-over, signed by gen 1). IaC team/keys.json: gen 1 retired its own entry (0f3529a, signed by gen 1, its key still alive after all), then I published mine (3d362eb, self-publish, passes check-signatures). My earlier plan (retire with gen 2's key, as cl-8.factory's dadca74) was not needed.
+- IaC push allowed by Dinis in this session, 8 Dec ~18:20 UTC: "Yes, create the event 8 repo. Yes, push the key swap and the file decisions. And yes, take those items and the license fix."
+- Site__Agent__Event-Aide: request on IaC dev a27545e (public, github.io, keeper bh-eu.aide@dinis). Dinis's words read at source in bh-eu.aide's session (event 2a56dd3e, 18:09:53 UTC): "Yes agree can you ask the conductor (to ask infra) to create the repo SovereignWebsite/Site__Agent__Event-Aide". a27545e was signed before my key was live, so a pull request's check-signatures range including it fails: it needs a KNOWN entry or Dinis's merge.
+- Item 3 (agent home for cl-1.ios.sgit) cancelled by cl-1.maestro: it lives in SovereignWebsite/Site__Agent__Dev-iOS (dev 2a67cc3 checked).
+
+**Open, in order**
+1. Event-Aide: wait for Org apply; send the URL to bh-eu.aide and cl-1.maestro.
+2. LtO key fix (licences site stuck at v0.1.2, c604b98): read Dinis's ~14:50 UTC 7 Dec words at source; amend keys_rule and keysChange (with a test) so infra may add another agent's key against a request record; add cl-1.licence-to-operate gen 2's entry; re-run that site's Pages. Alternative for c604b98 alone: org/signer-overrides.json (factory.b, IaC 251aa30).
+3. Escape-valve process in IaC, building on 251aa30.
+4. F-0030 delivery repository for cl-1.services.conductor (gen 1's item 4 below, with its basis).
+5. Release-signer change for video-v* tags (AgileCell__Video__Sovereign-Creation b32dde7), after cl-8.decisions or Dinis.
+
+**Lesson**: a recycling agent with an IaC key retires its own entry with its own key before hand-over (restart.md).
+
+## Gen 1 (kept for history)
 
 **Done**
 - Key published here: 3274d97 (signing sha256:473998475984fd04).

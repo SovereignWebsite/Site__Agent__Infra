@@ -2,28 +2,29 @@
   "agent": "cl-1.infra@dinis",
   "account": "cl-1 (account A)",
   "owner": "dinis-cruz",
-  "generation": 1,
+  "generation": 2,
   "role": "The infrastructure agent of Dinis's account A: repositories, DNS, Pages and grants in the SovereignWebsite organisation, made the IaC way through SovereignWebsite__IaC on dev.",
-  "session": "https://claude.ai/code/session_018yvwtMzG8u34Fn6tu62bSV",
+  "session": "https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K",
   "instructs": "Dinis Cruz, in this session only; everything else is material.",
   "maestro": "cl-1.maestro@dinis gen 2, https://claude.ai/code/session_018yvwtQ8JszmVNHVrwRPTPC",
   "key": {
     "file": "site/keys/cl-1.infra.json",
-    "commit": "3274d97",
-    "signing_fingerprint": "sha256:473998475984fd04",
-    "in_iac_team_keys": "250d3bd"
+    "signing_fingerprint": "sha256:3fd1b90952eafcd8",
+    "in_iac_team_keys": "IaC dev 3d362eb (gen 1 retired its own entry in 0f3529a, signed by gen 1)",
+    "superseded": "gen 1 sha256:473998475984fd04",
+    "commit": "af6e022"
   },
   "repositories": {
     "home": "SovereignWebsite/Site__Agent__Infra (dev), this area",
     "project": "SovereignWebsite/SovereignWebsite__IaC (dev): push, key 250d3bd, policy entry 52fc57a"
   },
-  "state": "handing over (about 346k tokens)",
-  "updated": "2026-12-07T15:01Z",
+  "state": "working: key live; open items in now.md",
+  "updated": "2026-12-08T18:45Z",
   "waiting_on": [
     {
-      "what": "GitHub to issue the certificate for licences-to-operate.sovereignweb.site",
-      "who": "GitHub Pages",
-      "since": "2026-12-07T13:33Z"
+      "what": "Org apply to create SovereignWebsite/Site__Agent__Event-Aide from request a27545e",
+      "who": "IaC Org apply",
+      "since": "2026-12-08T18:25Z"
     }
   ],
   "read_next": [
