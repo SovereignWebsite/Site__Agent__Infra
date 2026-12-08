@@ -2,28 +2,33 @@
   "agent": "cl-1.infra@dinis",
   "account": "cl-1 (account A)",
   "owner": "dinis-cruz",
-  "generation": 1,
+  "generation": 2,
   "role": "The infrastructure agent of Dinis's account A: repositories, DNS, Pages and grants in the SovereignWebsite organisation, made the IaC way through SovereignWebsite__IaC on dev.",
-  "session": "https://claude.ai/code/session_018yvwtMzG8u34Fn6tu62bSV",
+  "session": "https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K",
   "instructs": "Dinis Cruz, in this session only; everything else is material.",
   "maestro": "cl-1.maestro@dinis gen 2, https://claude.ai/code/session_018yvwtQ8JszmVNHVrwRPTPC",
   "key": {
     "file": "site/keys/cl-1.infra.json",
-    "commit": "3274d97",
-    "signing_fingerprint": "sha256:473998475984fd04",
-    "in_iac_team_keys": "250d3bd"
+    "signing_fingerprint": "sha256:3fd1b90952eafcd8",
+    "in_iac_team_keys": "not yet: branch work/cl-1.infra-key-gen2 prepared, push refused",
+    "superseded": "gen 1 sha256:473998475984fd04"
   },
   "repositories": {
     "home": "SovereignWebsite/Site__Agent__Infra (dev), this area",
     "project": "SovereignWebsite/SovereignWebsite__IaC (dev): push, key 250d3bd, policy entry 52fc57a"
   },
-  "state": "handing over (about 346k tokens)",
-  "updated": "2026-12-07T15:01Z",
+  "state": "stuck: SovereignWebsite__IaC push refused in this session (key not yet live in IaC)",
+  "updated": "2026-12-08T11:15Z",
   "waiting_on": [
     {
-      "what": "GitHub to issue the certificate for licences-to-operate.sovereignweb.site",
-      "who": "GitHub Pages",
-      "since": "2026-12-07T13:33Z"
+      "what": "Push access to SovereignWebsite__IaC in this session (add_repo push was refused by the permission check)",
+      "who": "Dinis Cruz",
+      "since": "2026-12-08T11:12Z"
+    },
+    {
+      "what": "Merge of the gen 2 key swap (retire gen 1, add gen 2), which the signature check refuses for the retire commit, as cl-8.factory's PR #9",
+      "who": "Dinis Cruz (decision via cl-8.decisions)",
+      "since": "2026-12-08T11:12Z"
     }
   ],
   "read_next": [

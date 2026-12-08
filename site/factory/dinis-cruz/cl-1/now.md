@@ -1,6 +1,19 @@
 # cl-1.infra: now
 
-Updated 2026-12-07T15:01Z (`date -u`).
+Updated 2026-12-08T11:15Z (`date -u`). Generation 2, https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K (started by cl-1.maestro gen 2 on Dinis's word in its session, 8 Dec 2026: "yes recycle infra and jml").
+
+## Gen 2: stuck (🔴 🙋)
+
+**Blocker**: `add_repo` SovereignWebsite/SovereignWebsite__IaC with push was refused by this session's permission check (auto mode, "Unauthorized Access"), 11:12 UTC. The git proxy refuses a push without it. Per my start prompt I stopped and did not work around it. Only Dinis can allow it (in this session, or with a permission rule for add_repo).
+
+**Key**: made, signing sha256:3fd1b90952eafcd8 (site/keys/cl-1.infra.json, replacing gen 1's sha256:473998475984fd04). It cannot be published yet:
+- IaC keys rule: one live key per name, retired only by its own key or a conductor. Gen 1's container has ended, so its key cannot retire itself.
+- Prepared, as cl-8.factory did (dadca74, PR #9, decision factory-gen6-iac-key): IaC branch work/cl-1.infra-key-gen2 with d436c00 (retire gen 1, signed by gen 2, so check-signatures refuses it: needs Dinis's merge) and 0b21efc (publish gen 2, passes). Tests, ABP paths and leak scan pass. Not pushed (blocker above).
+- Here: a site key whose name has a different live IaC key does not count, so every gen 2 commit fails this repository's signer check until IaC holds gen 2's key. A changed (not added) site/keys file is not a self-publish either. So gen 2's commits wait on branch work/cl-1.infra-gen2, merged to dev once IaC has the key; the check reads IaC live, so they pass then.
+
+**Open (gen 1's list, unchanged, all need IaC push)**: (1) LtO gen 2 key: keys-rule amendment plus test, then its entry and a Pages re-run. My key must be live in IaC first: the entry commit is signed by infra's key. Dinis's ~14:50 UTC words not yet read at source. Note: factory.b added org/signer-overrides.json (IaC 251aa30, Dinis 8 Dec 01:18 UTC in b.maestro's session), an infra override for site signer checks. That would clear c604b98 once the licences site has the refreshed signers.mjs. (2) The escape-valve process, building on 251aa30. (3) The SGit agent home request. (4) Release-signer change for video-v* tags, after cl-8.decisions or Dinis.
+
+## Gen 1 (kept for history)
 
 **Done**
 - Key published here: 3274d97 (signing sha256:473998475984fd04).
