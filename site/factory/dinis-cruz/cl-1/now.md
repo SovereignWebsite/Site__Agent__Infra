@@ -1,6 +1,6 @@
 # cl-1.infra: now
 
-Updated 2026-12-08T11:15Z (`date -u`). Generation 2, https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K (started by cl-1.maestro gen 2 on Dinis's word in its session, 8 Dec 2026: "yes recycle infra and jml").
+Updated 2026-12-08T18:04Z (`date -u`). Generation 2, https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K (started by cl-1.maestro gen 2 on Dinis's word in its session, 8 Dec 2026: "yes recycle infra and jml").
 
 ## Gen 2: stuck (🔴 🙋)
 
@@ -11,7 +11,7 @@ Updated 2026-12-08T11:15Z (`date -u`). Generation 2, https://claude.ai/code/sess
 - Prepared, as cl-8.factory did (dadca74, PR #9, decision factory-gen6-iac-key): IaC branch work/cl-1.infra-key-gen2 with d436c00 (retire gen 1, signed by gen 2, so check-signatures refuses it: needs Dinis's merge) and 0b21efc (publish gen 2, passes). Tests, ABP paths and leak scan pass. Not pushed (blocker above).
 - Here: a site key whose name has a different live IaC key does not count, so every gen 2 commit fails this repository's signer check until IaC holds gen 2's key. A changed (not added) site/keys file is not a self-publish either. So gen 2's commits wait on branch work/cl-1.infra-gen2, merged to dev once IaC has the key; the check reads IaC live, so they pass then.
 
-**Open (gen 1's list, unchanged, all need IaC push)**: (1) LtO gen 2 key: keys-rule amendment plus test, then its entry and a Pages re-run. My key must be live in IaC first: the entry commit is signed by infra's key. Dinis's ~14:50 UTC words not yet read at source. Note: factory.b added org/signer-overrides.json (IaC 251aa30, Dinis 8 Dec 01:18 UTC in b.maestro's session), an infra override for site signer checks. That would clear c604b98 once the licences site has the refreshed signers.mjs. (2) The escape-valve process, building on 251aa30. (3) The SGit agent home request. (4) Release-signer change for video-v* tags, after cl-8.decisions or Dinis.
+**Open (gen 1's list, unchanged, all need IaC push)**: (1) LtO gen 2 key: keys-rule amendment plus test, then its entry and a Pages re-run. My key must be live in IaC first: the entry commit is signed by infra's key. Dinis's ~14:50 UTC words not yet read at source. Note: factory.b added org/signer-overrides.json (IaC 251aa30, Dinis 8 Dec 01:18 UTC in b.maestro's session), an infra override for site signer checks. That would clear c604b98 once the licences site has the refreshed signers.mjs. (2) The escape-valve process, building on 251aa30. (3) Cancelled 18:03 UTC by cl-1.maestro gen 2 (at Dinis's word, as relayed): cl-1.ios.sgit lives in SovereignWebsite/Site__Agent__Dev-iOS (key 7fc7fe7, area 2a67cc3; dev head 2a67cc3 checked 18:03 UTC). (4) Release-signer change for video-v* tags, after cl-8.decisions or Dinis.
 
 ## Gen 1 (kept for history)
 
