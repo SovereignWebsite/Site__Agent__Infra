@@ -1,6 +1,6 @@
 # cl-1.infra: now
 
-Updated 2026-12-08T18:45Z (`date -u`). Generation 2, https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K (started by cl-1.maestro gen 2 on Dinis's word in its session, 8 Dec 2026: "yes recycle infra and jml").
+Updated 2026-12-08T18:50Z (`date -u`). Generation 2, https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K (started by cl-1.maestro gen 2 on Dinis's word in its session, 8 Dec 2026: "yes recycle infra and jml").
 
 ## Gen 2
 
@@ -14,7 +14,7 @@ Updated 2026-12-08T18:45Z (`date -u`). Generation 2, https://claude.ai/code/sess
 1. Event-Aide: wait for Org apply; send the URL to bh-eu.aide and cl-1.maestro.
 2. LtO key fix (licences site stuck at v0.1.2, c604b98): read Dinis's ~14:50 UTC 7 Dec words at source; amend keys_rule and keysChange (with a test) so infra may add another agent's key against a request record; add cl-1.licence-to-operate gen 2's entry; re-run that site's Pages. Alternative for c604b98 alone: org/signer-overrides.json (factory.b, IaC 251aa30).
 3. Escape-valve process in IaC, building on 251aa30.
-4. F-0030 delivery repository for cl-1.services.conductor (gen 1's item 4 below, with its basis).
+4. F-0030 delivery repository (SovereignWeb-Site/Site__Delivery__F-0030__Yours-To-Keep) for cl-1.services.conductor: basis read (cl-1.decisions f86f6fe; Site__Factory f59d3c4). Change prepared as F-0002's recipe (org/external-pages.json, policy external-pages list, org-apply.yml token list): drafts/f-0030-external-pages.patch, base IaC 3d362eb; tests, ABP validate and leak scan pass. STOPPED 18:45 UTC: this session's permission check refused the commit and push to IaC dev (it touches .github/ and policy/, Dinis's merge areas). Not worked around. Per the record, back to cl-1.decisions; Dinis's word in this session would also clear it.
 5. Release-signer change for video-v* tags (AgileCell__Video__Sovereign-Creation b32dde7), after cl-8.decisions or Dinis.
 
 **Lesson**: a recycling agent with an IaC key retires its own entry with its own key before hand-over (restart.md).

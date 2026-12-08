@@ -1,0 +1,46 @@
+diff --git a/.github/workflows/org-apply.yml b/.github/workflows/org-apply.yml
+index fbcb7cb..61f171e 100644
+--- a/.github/workflows/org-apply.yml
++++ b/.github/workflows/org-apply.yml
+@@ -161,7 +161,7 @@ jobs:
+           app-id: ${{ vars.FACTORY_APP_ID }}
+           private-key: ${{ secrets.FACTORY_APP_PRIVATE_KEY }}
+           owner: SovereignWeb-Site
+-          repositories: Site__Factory,Site__Delivery__F-0002__First-Deliveries,Site__Delivery__F-0012__Bookvault,Site__Delivery__F-0013__Audio-Genius,Site__Delivery__F-0014__Team-Visualisation,Site__Delivery__F-0015__SG-Send,Site__Delivery__F-0021__Black-Hat-Presentation,Site__Delivery__F-0028__Marcelo-Capitani
++          repositories: Site__Factory,Site__Delivery__F-0002__First-Deliveries,Site__Delivery__F-0012__Bookvault,Site__Delivery__F-0013__Audio-Genius,Site__Delivery__F-0014__Team-Visualisation,Site__Delivery__F-0015__SG-Send,Site__Delivery__F-0021__Black-Hat-Presentation,Site__Delivery__F-0028__Marcelo-Capitani,Site__Delivery__F-0030__Yours-To-Keep
+       - name: SovereignWeb-Site
+         env:
+           GH_TOKEN: ${{ steps.sovereignweb-site.outputs.token }}
+diff --git a/org/external-pages.json b/org/external-pages.json
+index 3aba0da..6b0d57d 100644
+--- a/org/external-pages.json
++++ b/org/external-pages.json
+@@ -74,6 +74,14 @@
+       },
+       "seed": "signers",
+       "source": "Asked by cl-2.services.conductor gen 2 and gen 3 for F-0028, quoting Dinis in cl-2.services.padel-2's session, 8 Dec 2026 ~02:03 UTC: \"Because there's a repo with a delivery that you should be working on, right? That should be there. Because again, most of this stuff is public. And of course, the vault contains the main files, but all the other stuff should be done on the delivery repo.\" Pages on github.io (no custom domain), as for F-0012 to F-0015 and F-0021. Dinis in factory.b's session, 8 Dec 2026 ~02:38 UTC: \"Yes. So we need that repo, which is the F28, correct? The big bug is that they don't have it, and they should have it.\" and \"create Site__Delivery__F-0028__Marcelo-Capitani in SovereignWeb-Site, he agreed to be named He gave me the images. He gave me also the materials. Yes, he completely accepted it.\""
++    },
++    {
++      "repository": "SovereignWeb-Site/Site__Delivery__F-0030__Yours-To-Keep",
++      "create": {
++        "description": "F-0030: Yours to keep, a short film on sovereign websites made by AI agents and approved by people; the making-of and how to replicate it."
++      },
++      "seed": "signers",
++      "source": "cl-1.decisions@dinis decision a), Site__Agent__Decisions f86f6fe, site/requests/cl-1.services.conductor/2026-12-07__file-yours-to-keep-as-f-0026.json (read by cl-1.infra): file it now; the delivery repository follows the standing naming Site__Delivery__F-NNNN__<Name> (Dinis, 5 Dec, cl-8 record 2026-12-05__studio-yes-repo-naming-f0013-leave) and is created only by cl-1.infra (R14). Approval read at source by cl-1.decisions: Dinis, 1 Dec 2026 00:36:32Z, in cl-1.productions.sovereign-creation's session (event ad1fd728): \"So I'm happy with v 0.12. You can release that one.\" Request: Site__Factory f59d3c4, requests/F-0030. Asked by cl-1.services.conductor via cl-1.maestro, 8 Dec 2026. Pages on github.io (no custom domain), as F-0002. Contents pushed by cl-1.productions.sovereign-creation@dinis. Dinis in cl-1.infra's session, 8 Dec 2026: \"take those items\"."
+     }
+   ]
+ }
+diff --git a/policy/abp.json b/policy/abp.json
+index 2d2e0a1..1d99d2d 100644
+--- a/policy/abp.json
++++ b/policy/abp.json
+@@ -518,7 +518,8 @@
+           "SovereignWeb-Site/Site__Delivery__F-0016__Streaming-Comedy-Movies",
+           "SovereignWeb-Site/Site__Delivery__F-0021__Black-Hat-Presentation",
+           "SovereignWeb-Site/Site__Delivery__F-0002__First-Deliveries",
+-          "SovereignWeb-Site/Site__Delivery__F-0028__Marcelo-Capitani"
++          "SovereignWeb-Site/Site__Delivery__F-0028__Marcelo-Capitani",
++          "SovereignWeb-Site/Site__Delivery__F-0030__Yours-To-Keep"
+         ],
+         "renames": [
+           {
