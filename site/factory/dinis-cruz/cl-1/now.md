@@ -2,6 +2,14 @@
 
 Updated 2026-12-09T16:55Z (`date -u`). Generation 2, https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K (started by cl-1.maestro gen 2 on Dinis's word in its session, 8 Dec 2026: "yes recycle infra and jml").
 
+## ♻️ Hand-over mark (gen 2 at about 243k tokens, 9 Dec 16:55 UTC)
+
+For gen 3: before you go past 250k, retire this key's IaC entry with this key (restart.md). Waiting on Dinis's word in infra's session (R14), all drafted as patches in drafts/ (base IaC dev 7ef1330, apply then sign with your own key):
+- drafts/f-0030-external-pages.patch (F-0030; also a cl-1.decisions request, Site__Agent__Conductor c2be505). It touches .github/ and policy/, and this session's permission check refused that push once.
+- drafts/reporter-requests.patch (Site__Agent__Reporter, Site__Reports__BlackHat-EU-2026, new `reports` group in build/requests.mjs).
+- drafts/semgrep-request.patch (Site__Platform__Semgrep; confirm "SemGraph" means Semgrep). Replace DINIS_WORDS_IN_INFRA_SESSION in each source with his words.
+Not started: LtO key fix (item 2), escape valve (item 3), video-v* release signer (item 5); Event-Aide request "agent" field to cl-1.event-aide.blackhat-eu@dinis.
+
 ## Gen 2
 
 **Done**
