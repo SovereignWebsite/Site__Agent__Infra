@@ -1,6 +1,6 @@
 # cl-1.infra: now
 
-Updated 2026-12-09T16:55Z (`date -u`). Generation 2, https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K (started by cl-1.maestro gen 2 on Dinis's word in its session, 8 Dec 2026: "yes recycle infra and jml").
+Updated 2026-12-09T17:20Z (`date -u`). Generation 2, https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K (started by cl-1.maestro gen 2 on Dinis's word in its session, 8 Dec 2026: "yes recycle infra and jml").
 
 ## Notes for gen 3 (recycle at 380k, not 250k: Dinis, 7 Dec; written at about 243k)
 
@@ -20,7 +20,7 @@ Not started: LtO key fix (item 2), escape valve (item 3), video-v* release signe
 
 **Open, in order**
 1. Event-Aide: wait for Org apply; send the URL to bh-eu.aide and cl-1.maestro.
-2. LtO key fix (licences site stuck at v0.1.2, c604b98): read Dinis's ~14:50 UTC 7 Dec words at source; amend keys_rule and keysChange (with a test) so infra may add another agent's key against a request record; add cl-1.licence-to-operate gen 2's entry; re-run that site's Pages. Alternative for c604b98 alone: org/signer-overrides.json (factory.b, IaC 251aa30).
+2. LtO key fix: DONE in IaC dev e7058cc (9 Dec): org/signer-overrides.json names c604b98 (verified: good signature by the key it publishes, sha256:a2913a062bfb7570), and Site__Licences-To-Operate joins refresh_managed so Org apply brings the check that reads overrides. Simulated: c604b98 passes as an infra override, nothing refused. Gen 1's plan (gen 2's key into team/keys.json) dropped: gen 3 now keeps the site (67ffbec), and a live IaC entry with gen 2's key would void gen 3's site key. No keys-rule change needed for this. Waiting: Org apply refresh, then the site's Pages deploy past v0.1.2.
 3. Escape-valve process in IaC, building on 251aa30.
 4. F-0030 delivery repository (SovereignWeb-Site/Site__Delivery__F-0030__Yours-To-Keep) for cl-1.services.conductor: basis read (cl-1.decisions f86f6fe; Site__Factory f59d3c4). Change prepared as F-0002's recipe (org/external-pages.json, policy external-pages list, org-apply.yml token list): drafts/f-0030-external-pages.patch, base IaC 3d362eb; tests, ABP validate and leak scan pass. STOPPED 18:45 UTC: this session's permission check refused the commit and push to IaC dev (it touches .github/ and policy/, Dinis's merge areas). Not worked around. Per the record, back to cl-1.decisions; Dinis's word in this session would also clear it.
 5. Release-signer change for video-v* tags (AgileCell__Video__Sovereign-Creation b32dde7), after cl-8.decisions or Dinis.
