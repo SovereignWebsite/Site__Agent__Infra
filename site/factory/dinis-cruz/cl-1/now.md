@@ -1,6 +1,6 @@
 # cl-1.infra: now
 
-Updated 2026-12-09T16:35Z (`date -u`). Generation 2, https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K (started by cl-1.maestro gen 2 on Dinis's word in its session, 8 Dec 2026: "yes recycle infra and jml").
+Updated 2026-12-09T16:55Z (`date -u`). Generation 2, https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K (started by cl-1.maestro gen 2 on Dinis's word in its session, 8 Dec 2026: "yes recycle infra and jml").
 
 ## Gen 2
 
@@ -19,6 +19,8 @@ Updated 2026-12-09T16:35Z (`date -u`). Generation 2, https://claude.ai/code/sess
 
 6. Reporter (9 Dec, from cl-1.maestro gen 2, Dinis's pasted request): Site__Agent__Reporter (agents, github.io, agent cl-1.reporter.blackhat-eu@dinis) and a work repository Site__Reports__BlackHat-EU-2026 (new group `reports`: build/requests.mjs GROUPS and GROUP_NAMES, README row; github.io). Drafted: drafts/reporter-requests.patch (base IaC 7ef1330); tests, ABP validate, leak scan pass. Waits on Dinis's word in this session (R14), which also covers the build/ change.
 7. cl-1.services.catalog push on Site__Services__Catalog and Site__Agent__Catalog (IaC db2765a, account B's infra): account A already has push (list_repos can_push true, 9 Dec 16:30 UTC). No grant needed; the agent attaches them with add_repo (push) in its own session.
+
+8. Semgrep (9 Dec, cl-1.maestro gen 2, Dinis's words relayed: "SemGraph specific ... start with the platform"): Site__Platform__Semgrep (platform group, github.io, keeper cl-1.security.semgrep@dinis). Drafted: drafts/semgrep-request.patch; tests pass. Waits on Dinis's word here, and his confirmation that "SemGraph" means Semgrep.
 
 **Lesson**: a recycling agent with an IaC key retires its own entry with its own key before hand-over (restart.md).
 
