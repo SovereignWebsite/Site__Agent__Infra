@@ -1,6 +1,6 @@
 # cl-1.infra: now
 
-Updated 2026-12-09T17:35Z (`date -u`). Generation 2, https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K (started by cl-1.maestro gen 2 on Dinis's word in its session, 8 Dec 2026: "yes recycle infra and jml").
+Updated 2026-12-10T20:30Z (`date -u`). Generation 2, https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K (started by cl-1.maestro gen 2 on Dinis's word in its session, 8 Dec 2026: "yes recycle infra and jml").
 
 ## Notes for gen 3 (recycle at 380k, not 250k: Dinis, 7 Dec; written at about 243k)
 
@@ -29,6 +29,8 @@ Not started: LtO key fix (item 2), escape valve (item 3), video-v* release signe
 7. cl-1.services.catalog push on Site__Services__Catalog and Site__Agent__Catalog (IaC db2765a, account B's infra): account A already has push (list_repos can_push true, 9 Dec 16:30 UTC). No grant needed; the agent attaches them with add_repo (push) in its own session.
 
 8. Semgrep (9 Dec, cl-1.maestro gen 2, Dinis's words relayed: "SemGraph specific ... start with the platform"): Site__Platform__Semgrep (platform group, github.io, keeper cl-1.security.semgrep@dinis). Drafted: drafts/semgrep-request.patch; tests pass. Waits on Dinis's word here, and his confirmation that "SemGraph" means Semgrep.
+
+9. F-0032 (10 Dec, cl-1.services.conductor gen 2): SovereignWeb-Site/Site__Delivery__F-0032__Refund-Desk, github.io, F-0002 recipe. Basis: cl-1.decisions a) (Site__Agent__Decisions 11e8bc4); Dinis's words read at source (writer-15's session, event b10eb229, 10 Dec 17:54:04Z, typed by Dinis): "ask the factory to start the project for that. So the delivery for us to work on that". Push: account A's existing SovereignWeb-Site access, as F-0002 (no collaborator entry). Combined with F-0030 in drafts/f-0030-f-0032-external-pages.patch (base IaC e7058cc); tests pass. Touches .github/ and policy/, so it waits on Dinis's word here (the permission check refused F-0030 alone).
 
 **Lesson**: a recycling agent with an IaC key retires its own entry with its own key before hand-over (restart.md).
 
