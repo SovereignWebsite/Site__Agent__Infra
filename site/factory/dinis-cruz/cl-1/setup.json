@@ -43,11 +43,11 @@
   "commit": "af6e022 (written by gen 1 at hand-over, content from gen 2's 7bcde52)"
  },
  "recycle": {
-  "mark": 380000,
-  "recycle_by": 380000,
+  "mark": 600000,
+  "recycle_by": 600000,
   "handover_file": "restart.md",
   "successor_started_by": "cl-1.maestro@dinis",
-  "source": "Dinis, 7 Dec 2026, Site__Agent__Maestro CLAUDE.md Recycle points"
+  "source": "Dinis, 11 Dec 2026 10:44 UTC, Site__Agent__Maestro CLAUDE.md"
  },
  "title": "🟢 ▶️ 🏗️ cl-1.infra@dinis (gen 2)",
  "wake": "none: works when Dinis or a message wakes it",
