@@ -1,6 +1,6 @@
 # cl-1.infra: now
 
-Updated 2026-12-11T14:35Z (`date -u`). Generation 2, https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K (started by cl-1.maestro gen 2 on Dinis's word in its session, 8 Dec 2026: "yes recycle infra and jml").
+Updated 2026-12-11T14:40Z (`date -u`). Generation 2, https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K (started by cl-1.maestro gen 2 on Dinis's word in its session, 8 Dec 2026: "yes recycle infra and jml").
 
 ## Notes for gen 3 (recycle at 380k, not 250k: Dinis, 7 Dec; written at about 243k)
 
@@ -33,7 +33,7 @@ Not started: LtO key fix (item 2), escape valve (item 3), video-v* release signe
 9. F-0032 (10 Dec, cl-1.services.conductor gen 2): SovereignWeb-Site/Site__Delivery__F-0032__Refund-Desk, github.io, F-0002 recipe. Basis: cl-1.decisions a) (Site__Agent__Decisions 11e8bc4); Dinis's words read at source (writer-15's session, event b10eb229, 10 Dec 17:54:04Z, typed by Dinis): "ask the factory to start the project for that. So the delivery for us to work on that". Push: account A's existing SovereignWeb-Site access, as F-0002 (no collaborator entry). Combined with F-0030 in drafts/f-0030-f-0032-external-pages.patch (base IaC e7058cc); tests pass. Touches .github/ and policy/, so it waits on Dinis's word here (the permission check refused F-0030 alone).
 
 DONE 11 Dec at Dinis's "yes to all five" in this session: IaC dev 85cdd80 (F-0030, F-0032) and 77f17d2 (Semgrep, Reporter, Reports with group `reports`). Items 4, 6, 8, 9 closed; drafts kept for history.
-10. Google cell (11 Dec, Dinis in this session, with a screenshot of the cell's state: "you also should be receiving these to create", "which is ok"): Site__Tool__Google__Contacts, Site__Tool__Google__Appdata, AgileCell__Platform__Google. Asked cl-1.google.conductor (cc cl-1.google.tools, both started 11 Dec 14:22 UTC) for keepers, descriptions and domain or github.io.
+10. Google cell (11 Dec, Dinis in this session, with a screenshot of the cell's state: "you also should be receiving these to create", "which is ok"): Site__Tool__Google__Contacts, Site__Tool__Google__Appdata, AgileCell__Platform__Google. Asked cl-1.google.conductor (cc cl-1.google.tools, both started 11 Dec 14:22 UTC) for keepers, descriptions and domain or github.io. PUSHED: IaC dev 741f6e5 (cell and Contacts on github.io; Appdata at appdata.google.tool.sovereignweb.site, an OAuth origin). Certificates 16 of 50 (11 Dec 14:27 UTC, certs/ledger.json).
 
 **Lesson**: a recycling agent with an IaC key retires its own entry with its own key before hand-over (restart.md).
 
