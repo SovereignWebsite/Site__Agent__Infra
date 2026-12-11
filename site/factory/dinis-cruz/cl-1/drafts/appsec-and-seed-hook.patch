@@ -1,3 +1,41 @@
+diff --git a/requests/2026-12-11-cell__health-check/site.json b/requests/2026-12-11-cell__health-check/site.json
+new file mode 100644
+index 0000000..d4ba4e5
+--- /dev/null
++++ b/requests/2026-12-11-cell__health-check/site.json
+@@ -0,0 +1,13 @@
++{
++  "label": "health-check",
++  "group": "cells",
++  "provider": "product",
++  "repo_label": "Health-Check",
++  "pages": "github.io",
++  "title": "Health check product cell",
++  "description": "The Agile Cell for the Health check product: its record (charter, backlog, now.md), where the agents building and running the product coordinate.",
++  "kind": "owner",
++  "keeper": "cl-1.google.conductor@dinis",
++  "design": "cl-1.design@SovereignWebsite.dinis",
++  "source": "Dinis Cruz, 11 Dec 2026 ~16:28 UTC, in cl-1.maestro gen 2's session (relayed by cl-1.maestro): \"can you create those two repositories? The template health check and the agile cell product health check? ... And actually, can you do the exact same thing for industry review?\". DINIS_WORDS_IN_INFRA_SESSION. Keeper as for the template (memo f0f30c8)."
++}
+diff --git a/requests/2026-12-11-cell__industry-review/site.json b/requests/2026-12-11-cell__industry-review/site.json
+new file mode 100644
+index 0000000..8297866
+--- /dev/null
++++ b/requests/2026-12-11-cell__industry-review/site.json
+@@ -0,0 +1,13 @@
++{
++  "label": "industry-review",
++  "group": "cells",
++  "provider": "product",
++  "repo_label": "Industry-Review",
++  "pages": "github.io",
++  "title": "Industry review product cell",
++  "description": "The Agile Cell for the Industry review product: its record (charter, backlog, now.md), where the agents building and running the product coordinate.",
++  "kind": "owner",
++  "keeper": "cl-1.services.conductor@dinis",
++  "design": "cl-1.design@SovereignWebsite.dinis",
++  "source": "Dinis Cruz, 11 Dec 2026 ~16:28 UTC, in cl-1.maestro gen 2's session (relayed by cl-1.maestro): \"can you create those two repositories? The template health check and the agile cell product health check? ... And actually, can you do the exact same thing for industry review?\". DINIS_WORDS_IN_INFRA_SESSION. Keeper as for the template (memo da4a143)."
++}
 diff --git a/requests/2026-12-11__appsec-threat-modeling/site.json b/requests/2026-12-11__appsec-threat-modeling/site.json
 new file mode 100644
 index 0000000..c1845e3
@@ -33,6 +71,40 @@ index 0000000..17b96fa
 +  "description": "The developer relations and community agents' own site: they keep every public repository well maintained, documented and easy to use.",
 +  "kind": "owner",
 +  "source": "Dinis Cruz, 11 Dec 2026 ~16:10 UTC, in cl-1.maestro gen 2's session (relayed by cl-1.maestro): \"Yes go with DevRel\", to cl-1.maestro's proposal of Site__Agent__DevRel. DINIS_WORDS_IN_INFRA_SESSION. First agent cl-1.devrel@dinis. Served on github.io (no certificate spent)."
++}
+diff --git a/requests/2026-12-11__health-check/site.json b/requests/2026-12-11__health-check/site.json
+new file mode 100644
+index 0000000..f1fb4da
+--- /dev/null
++++ b/requests/2026-12-11__health-check/site.json
+@@ -0,0 +1,11 @@
++{
++  "label": "health-check",
++  "group": "template",
++  "pages": "github.io",
++  "title": "Health check template",
++  "description": "A template site for a health check: placeholder content only; a real customer's site is made from a copy once the owner agrees.",
++  "kind": "demo",
++  "keeper": "cl-1.google.conductor@dinis",
++  "design": "cl-1.design@SovereignWebsite.dinis",
++  "source": "Dinis Cruz, 11 Dec 2026 ~16:28 UTC, in cl-1.maestro gen 2's session (relayed by cl-1.maestro): \"can you create those two repositories? The template health check and the agile cell product health check? ... And actually, can you do the exact same thing for industry review?\". DINIS_WORDS_IN_INFRA_SESSION. Keeper: cl-1.google.conductor's cell (cl-1.maestro memo, Site__Agent__Maestro__Claude__1 f0f30c8); design named by cl-1.infra."
++}
+diff --git a/requests/2026-12-11__industry-review/site.json b/requests/2026-12-11__industry-review/site.json
+new file mode 100644
+index 0000000..df9121c
+--- /dev/null
++++ b/requests/2026-12-11__industry-review/site.json
+@@ -0,0 +1,11 @@
++{
++  "label": "industry-review",
++  "group": "template",
++  "pages": "github.io",
++  "title": "Industry review template",
++  "description": "A template site for an industry review: placeholder content only; a real customer's site is made from a copy once the owner agrees.",
++  "kind": "demo",
++  "keeper": "cl-1.services.conductor@dinis",
++  "design": "cl-1.design@SovereignWebsite.dinis",
++  "source": "Dinis Cruz, 11 Dec 2026 ~16:28 UTC, in cl-1.maestro gen 2's session (relayed by cl-1.maestro): \"can you create those two repositories? The template health check and the agile cell product health check? ... And actually, can you do the exact same thing for industry review?\". DINIS_WORDS_IN_INFRA_SESSION. Keeper: cl-1.services.conductor (cl-1.maestro memo da4a143); design named by cl-1.infra."
 +}
 diff --git a/seed/agent-template/.claude/settings.json b/seed/agent-template/.claude/settings.json
 new file mode 100644
