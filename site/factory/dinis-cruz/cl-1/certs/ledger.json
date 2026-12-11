@@ -1,10 +1,10 @@
 {
   "about": "New Let's Encrypt certificates for sovereignweb.site in the rolling 7 days, from Cert Spotter. Limit 50; renewals exempt.",
-  "checked": "2026-12-11T14:27Z",
+  "checked": "2026-12-11T21:10Z",
   "domain": "sovereignweb.site",
   "limit": 50,
-  "used": 16,
-  "free": 34,
+  "used": 17,
+  "free": 33,
   "next_frees": [
     {
       "at": "2026-12-14T02:39Z",
@@ -226,6 +226,15 @@
       "issuer": "Let's Encrypt",
       "renewal": true,
       "frees_at": "2026-12-17T23:37Z"
+    },
+    {
+      "at": "2026-12-11T13:30:46Z",
+      "names": [
+        "appdata.google.tool.sovereignweb.site"
+      ],
+      "issuer": "Let's Encrypt",
+      "renewal": false,
+      "frees_at": "2026-12-18T13:30Z"
     }
   ]
 }
