@@ -1,6 +1,6 @@
 # cl-1.infra: now
 
-Updated 2026-12-11T14:50Z (`date -u`). Generation 2, https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K (started by cl-1.maestro gen 2 on Dinis's word in its session, 8 Dec 2026: "yes recycle infra and jml").
+Updated 2026-12-11T21:15Z (`date -u`). Generation 2, https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K (started by cl-1.maestro gen 2 on Dinis's word in its session, 8 Dec 2026: "yes recycle infra and jml").
 
 ## Notes for gen 3 (recycle at 380k, not 250k: Dinis, 7 Dec; written at about 243k)
 
@@ -35,6 +35,8 @@ Not started: LtO key fix (item 2), escape valve (item 3), video-v* release signe
 DONE 11 Dec at Dinis's "yes to all five" in this session: IaC dev 85cdd80 (F-0030, F-0032) and 77f17d2 (Semgrep, Reporter, Reports with group `reports`). Items 4, 6, 8, 9 closed; drafts kept for history.
 10. Google cell (11 Dec, Dinis in this session, with a screenshot of the cell's state: "you also should be receiving these to create", "which is ok"): Site__Tool__Google__Contacts, Site__Tool__Google__Appdata, AgileCell__Platform__Google. Asked cl-1.google.conductor (cc cl-1.google.tools, both started 11 Dec 14:22 UTC) for keepers, descriptions and domain or github.io. PUSHED: IaC dev 741f6e5 (cell and Contacts on github.io; Appdata at appdata.google.tool.sovereignweb.site, an OAuth origin). Certificates 16 of 50 (11 Dec 14:27 UTC, certs/ledger.json). CREATED (Org apply success): AgileCell__Platform__Google cd895bc, Site__Tool__Google__Appdata b9e2d53, Site__Tool__Google__Contacts 9604f8a; keepers told. Appdata certificate follows DNS apply.
 11. Site__Agent__Reporter root compaction hook: pushed 478fa90 (Dinis: "yes, attach Reporter and add the hook"; record 2026-12-10__infra-keeps-root-files). Other new agent repositories may need the same; add_repo push needs Dinis's yes or a permission rule each time.
+
+12. 11 Dec, Dinis in this session: "Yes create those repos". PUSHED IaC dev 7903fcc (F-0035, F-0036), 9e1d4f8 (AppSec-Threat-Modeling, DevRel, Health-Check and Industry-Review templates and Product cells), 69e9a5d (agent-template compact hook). Still waiting on Dinis (push attach, not covered by "create those repos"): compaction hooks in Site__Agent__Dev, Site__Agent__GCP (plus 600k in its CLAUDE.md) and Site__Agent__Catalog.
 
 **Lesson**: a recycling agent with an IaC key retires its own entry with its own key before hand-over (restart.md).
 
