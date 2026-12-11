@@ -1,3 +1,49 @@
+diff --git a/.github/workflows/org-apply.yml b/.github/workflows/org-apply.yml
+index 0aaab89..51cbf28 100644
+--- a/.github/workflows/org-apply.yml
++++ b/.github/workflows/org-apply.yml
+@@ -161,7 +161,7 @@ jobs:
+           app-id: ${{ vars.FACTORY_APP_ID }}
+           private-key: ${{ secrets.FACTORY_APP_PRIVATE_KEY }}
+           owner: SovereignWeb-Site
+-          repositories: Site__Factory,Site__Delivery__F-0002__First-Deliveries,Site__Delivery__F-0012__Bookvault,Site__Delivery__F-0013__Audio-Genius,Site__Delivery__F-0014__Team-Visualisation,Site__Delivery__F-0015__SG-Send,Site__Delivery__F-0021__Black-Hat-Presentation,Site__Delivery__F-0028__Marcelo-Capitani,Site__Delivery__F-0033__Controlled-Language,Site__Delivery__F-0034__Suno-Video-Analysis,Site__Delivery__F-0030__Yours-To-Keep,Site__Delivery__F-0032__Refund-Desk
++          repositories: Site__Factory,Site__Delivery__F-0002__First-Deliveries,Site__Delivery__F-0012__Bookvault,Site__Delivery__F-0013__Audio-Genius,Site__Delivery__F-0014__Team-Visualisation,Site__Delivery__F-0015__SG-Send,Site__Delivery__F-0021__Black-Hat-Presentation,Site__Delivery__F-0028__Marcelo-Capitani,Site__Delivery__F-0033__Controlled-Language,Site__Delivery__F-0034__Suno-Video-Analysis,Site__Delivery__F-0030__Yours-To-Keep,Site__Delivery__F-0032__Refund-Desk,Site__Delivery__F-0035__Secure-File-Transfer
+       - name: SovereignWeb-Site
+         env:
+           GH_TOKEN: ${{ steps.sovereignweb-site.outputs.token }}
+diff --git a/org/external-pages.json b/org/external-pages.json
+index aae1661..820e8fc 100644
+--- a/org/external-pages.json
++++ b/org/external-pages.json
+@@ -115,6 +115,14 @@
+       },
+       "seed": "signers",
+       "source": "Dinis Cruz, 10 Dec 2026 17:54:04Z, in writer-15's session (event b10eb229, read at source by cl-1.infra): \"Of course, you can name the company. That's fine. That's the point, right? We are working together ... And and ask the factory to start the project for that. So the delivery for us to work on that\". cl-1.decisions decision a), Site__Agent__Decisions 11e8bc4 (2026-12-10__f-0032-start-maker-and-repository). Request: Site__Factory requests/F-0032 (108e8ac, scope 6f8539d). Asked by cl-1.services.conductor gen 2, 10 Dec 2026. Pages on github.io (no custom domain), as F-0002. Contents pushed by cl-1.services.conductor and its maker cl-1.services.refund-desk@dinis. Dinis Cruz, 11 Dec 2026, in cl-1.infra's session (https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K): \"yes to all five\" (this one among them)."
++    },
++    {
++      "repository": "SovereignWeb-Site/Site__Delivery__F-0035__Secure-File-Transfer",
++      "create": {
++        "description": "F-0035: an industry review of secure file transfer: the market now, in six months and a year, AI's impact, and an opinionated view."
++      },
++      "seed": "signers",
++      "source": "Dinis Cruz, 11 Dec 2026 16:28:34Z, in cl-1.maestro gen 2's session (event 40893cc4, read at source by cl-1.infra): \"let's use the industry of secure file transfer, and let's compare our offering of secure send and the multiple options that we have ... and we create an example\". cl-1.decisions b), Site__Agent__Decisions 191e813. Request: Site__Factory requests/F-0035 (2831865). Asked by cl-1.services.conductor gen 2. Pages on github.io, as F-0032. Contents pushed by cl-1.services.conductor and its maker cl-1.services.industry-review@dinis. DINIS_WORDS_IN_INFRA_SESSION"
+     }
+   ]
+ }
+diff --git a/policy/abp.json b/policy/abp.json
+index e02ecb0..0491b28 100644
+--- a/policy/abp.json
++++ b/policy/abp.json
+@@ -560,7 +560,8 @@
+           "SovereignWeb-Site/Site__Delivery__F-0033__Controlled-Language",
+           "SovereignWeb-Site/Site__Delivery__F-0034__Suno-Video-Analysis",
+           "SovereignWeb-Site/Site__Delivery__F-0030__Yours-To-Keep",
+-          "SovereignWeb-Site/Site__Delivery__F-0032__Refund-Desk"
++          "SovereignWeb-Site/Site__Delivery__F-0032__Refund-Desk",
++          "SovereignWeb-Site/Site__Delivery__F-0035__Secure-File-Transfer"
+         ],
+         "renames": [
+           {
 diff --git a/requests/2026-12-11-cell__health-check/site.json b/requests/2026-12-11-cell__health-check/site.json
 new file mode 100644
 index 0000000..d4ba4e5
