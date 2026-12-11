@@ -1,6 +1,6 @@
 # cl-1.infra: now
 
-Updated 2026-12-11T21:15Z (`date -u`). Generation 2, https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K (started by cl-1.maestro gen 2 on Dinis's word in its session, 8 Dec 2026: "yes recycle infra and jml").
+Updated 2026-12-11T21:35Z (`date -u`). Generation 2, https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K (started by cl-1.maestro gen 2 on Dinis's word in its session, 8 Dec 2026: "yes recycle infra and jml").
 
 ## Notes for gen 3 (recycle at 380k, not 250k: Dinis, 7 Dec; written at about 243k)
 
@@ -37,6 +37,9 @@ DONE 11 Dec at Dinis's "yes to all five" in this session: IaC dev 85cdd80 (F-003
 11. Site__Agent__Reporter root compaction hook: pushed 478fa90 (Dinis: "yes, attach Reporter and add the hook"; record 2026-12-10__infra-keeps-root-files). Other new agent repositories may need the same; add_repo push needs Dinis's yes or a permission rule each time.
 
 12. 11 Dec, Dinis in this session: "Yes create those repos". PUSHED IaC dev 7903fcc (F-0035, F-0036), 9e1d4f8 (AppSec-Threat-Modeling, DevRel, Health-Check and Industry-Review templates and Product cells), 69e9a5d (agent-template compact hook). Still waiting on Dinis (push attach, not covered by "create those repos"): compaction hooks in Site__Agent__Dev, Site__Agent__GCP (plus 600k in its CLAUDE.md) and Site__Agent__Catalog.
+
+13. 11 Dec, Dinis in this session: "Yes, to all three". DONE: IaC 6656dd6 (Contacts to contacts.google.tool.sovereignweb.site); compaction hooks Site__Agent__Dev c321b34, Site__Agent__GCP fdf6af6 (plus 600k rule in CLAUDE.md), Site__Agent__Catalog 8d25955; AgileCell__App__SGit-iOS 111c4d6 (current setup-signing.sh and hook; it is cl-1.ios.sgit's home). All pass their signer checks; agents told.
+Still open: escape-valve process; video-v* release signer; Event-Aide request agent field.
 
 **Lesson**: a recycling agent with an IaC key retires its own entry with its own key before hand-over (restart.md).
 
