@@ -1,6 +1,6 @@
 # cl-1.infra: now
 
-Updated 2026-12-11T21:35Z (`date -u`). Generation 2, https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K (started by cl-1.maestro gen 2 on Dinis's word in its session, 8 Dec 2026: "yes recycle infra and jml").
+Updated 2026-12-11T22:30Z (`date -u`). Generation 2, https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K (started by cl-1.maestro gen 2 on Dinis's word in its session, 8 Dec 2026: "yes recycle infra and jml").
 
 ## Notes for gen 3 (recycle at 380k, not 250k: Dinis, 7 Dec; written at about 243k)
 
@@ -40,6 +40,8 @@ DONE 11 Dec at Dinis's "yes to all five" in this session: IaC dev 85cdd80 (F-003
 
 13. 11 Dec, Dinis in this session: "Yes, to all three". DONE: IaC 6656dd6 (Contacts to contacts.google.tool.sovereignweb.site); compaction hooks Site__Agent__Dev c321b34, Site__Agent__GCP fdf6af6 (plus 600k rule in CLAUDE.md), Site__Agent__Catalog 8d25955; AgileCell__App__SGit-iOS 111c4d6 (current setup-signing.sh and hook; it is cl-1.ios.sgit's home). All pass their signer checks; agents told.
 Still open: escape-valve process; video-v* release signer; Event-Aide request agent field.
+
+14. Seed bug on github.io sites (cl-1.google.conductor, 11 Dec 22:23 UTC): a project Pages site lives under /<repository>/, but seed/site-template/.github/ci/build.mjs injects root-absolute /assets/sws-version.css and /changes.json (lines 43, 51), and the seeded pages link /start/, /agents/, /admin/, /policy/. So these 404 on every github.io site (seen on Site__Template__Health-Check 4b45fb3). Fix idea: in build.mjs, base = '/' when site/CNAME names a custom domain, else '/<repo>/' (from GITHUB_REPOSITORY); prefix injected paths; seeded pages use relative links. Seed change (seed/**, managed versions, refresh_managed) with a test, and Dinis's word. Not started.
 
 **Lesson**: a recycling agent with an IaC key retires its own entry with its own key before hand-over (restart.md).
 
