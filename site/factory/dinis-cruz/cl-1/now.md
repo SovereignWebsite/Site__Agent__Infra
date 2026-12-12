@@ -1,6 +1,6 @@
 # cl-1.infra: now
 
-Updated 2026-12-12T00:45Z (`date -u`). Generation 2, https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K (started by cl-1.maestro gen 2 on Dinis's word in its session, 8 Dec 2026: "yes recycle infra and jml").
+Updated 2026-12-12T16:15Z (`date -u`). Generation 2, https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K (started by cl-1.maestro gen 2 on Dinis's word in its session, 8 Dec 2026: "yes recycle infra and jml").
 
 ## Notes for gen 3 (recycle at 380k, not 250k: Dinis, 7 Dec; written at about 243k)
 
@@ -48,6 +48,8 @@ Still open: escape-valve process; video-v* release signer; Event-Aide request ag
 16. Compaction hook everywhere (11 Dec, Dinis in this session: "Yes, hook the home and site templates ... for all agent home"): IaC ef8f1cb adds the hook to seed/home-template and seed/site-template (agent-template had it from 69e9a5d). 72 of 108 Site__Agent__ homes lacked it (33 home-template, 21 site-template, the rest agent-template); Org apply's six-hourly sweep adds missing seed files, never overwriting. Audience-Panel run limited to it: 48891667744. Not covered: PrompTugal repositories (outside this lane).
 
 17. 12 Dec, Dinis: "Yes. Create that top level DNS name ... keep an eye to see if we still have the SSL issue". IaC 6e6c7eb: health-check.template.sovereignweb.site. Contacts (6656dd6) had no certificate after about 3 h; a certificate nudge run limited to both repositories (Org apply 48907418237, nudge_missing_certificates) brought HTTPS for both at 00:41 UTC. Lesson: after a domain move, nudge if HTTPS is not up within the hour.
+
+18. Standing duty (12 Dec, relayed by cl-1.maestro: Dinis, ~16:0x UTC in its session, "this need to be very carefully reviewed, and if all good, merged"): review SovereignWebsite__IaC PRs from Dinis's ChatGPT agents (cg-1.*@dinis) on the checklist in Site__Agent__Maestro__Claude__1 500ba61 (site/factory/dinis-cruz/cl-1/chatgpt-twins.md): PR names its cg-1 agent; key in AgileCell__Platform__ChatGPT once published, else Dinis confirms in this session; change matches the PR text only; no secrets; no workflow, permission, branch protection, team or keys changes without Dinis's word here; naming per factory rules; base dev. Merge only on Dinis's word in this session (a relay is not enough); otherwise comment the reason. New repositories still need his yes here. Record each review below. 16:15 UTC: no open IaC PRs; AgileCell__Platform__ChatGPT does not exist and has no IaC request.
 
 **Lesson**: a recycling agent with an IaC key retires its own entry with its own key before hand-over (restart.md).
 
