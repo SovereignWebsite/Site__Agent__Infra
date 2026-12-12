@@ -1,6 +1,6 @@
 {
   "about": "New Let's Encrypt certificates for sovereignweb.site in the rolling 7 days, from Cert Spotter. Limit 50; renewals exempt.",
-  "checked": "2026-12-11T21:10Z",
+  "checked": "2026-12-12T00:14Z",
   "domain": "sovereignweb.site",
   "limit": 50,
   "used": 17,
