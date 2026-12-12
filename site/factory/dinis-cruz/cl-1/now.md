@@ -53,6 +53,8 @@ Still open: escape-valve process; video-v* release signer; Event-Aide request ag
 
 19. 12 Dec, Dinis in this session: "yes, fix the seed: github.io paths and pinned Actions" and "I approve the creation of this repository" (AgileCell__Platform__ChatGPT). DONE: IaC aae4b9e (ChatGPT cell, keeper cg-1.maestro, github.io; created and seeded, dev 28e26e0); IaC aad6a4b (build.mjs base path from site/CNAME, all seeded Actions pinned by hash, managed-history updated); items 14 and 15 closed. Existing sites get build.mjs and signers.yml only if listed in refresh_managed; pages.yml is not managed, so existing sites keep tagged Actions until refreshed. No provisioning patch reached this session; the request was written from the Google precedent. PR guidance for cg-1 agents: chatgpt-iac-prs.md here.
 
+20. Seed request (cl-1.google.conductor, 12 Dec 22:09 UTC; from cl-1.google.dev's review of Site__Template__Health-Check f59bd5b, Site__Agent__Dev 16f6bc3, V1 medium): pages.yml and tools/check.sh do not run a repository's own tests, so they do not gate a deploy. Fix: when tests/*.test.mjs exist (or package.json has a test script), run node --test before the build and fail on any failure; no-op otherwise. Seed-wide (pages.yml is not managed, so existing sites need a refresh to get it); waits on Dinis's word.
+
 **Lesson**: a recycling agent with an IaC key retires its own entry with its own key before hand-over (restart.md).
 
 ## Gen 1 (kept for history)
