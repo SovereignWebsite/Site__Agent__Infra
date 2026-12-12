@@ -1,6 +1,6 @@
 # cl-1.infra: now
 
-Updated 2026-12-11T22:55Z (`date -u`). Generation 2, https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K (started by cl-1.maestro gen 2 on Dinis's word in its session, 8 Dec 2026: "yes recycle infra and jml").
+Updated 2026-12-12T00:45Z (`date -u`). Generation 2, https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K (started by cl-1.maestro gen 2 on Dinis's word in its session, 8 Dec 2026: "yes recycle infra and jml").
 
 ## Notes for gen 3 (recycle at 380k, not 250k: Dinis, 7 Dec; written at about 243k)
 
@@ -46,6 +46,8 @@ Still open: escape-valve process; video-v* release signer; Event-Aide request ag
 15. Seed hardening (cl-1.security.semgrep's scan, Site__Platform__Semgrep 74d1898, finding HC-4, low; relayed by cl-1.google.conductor 22:25 UTC): the seeded workflows use 9 GitHub Actions by tag, not by full commit hash, in every seeded site. Fix: pin each to its commit hash with the tag in a comment; a seed change with a test, managed versions, refresh_managed; Dinis's word. Do it with item 14. Not started.
 
 16. Compaction hook everywhere (11 Dec, Dinis in this session: "Yes, hook the home and site templates ... for all agent home"): IaC ef8f1cb adds the hook to seed/home-template and seed/site-template (agent-template had it from 69e9a5d). 72 of 108 Site__Agent__ homes lacked it (33 home-template, 21 site-template, the rest agent-template); Org apply's six-hourly sweep adds missing seed files, never overwriting. Audience-Panel run limited to it: 48891667744. Not covered: PrompTugal repositories (outside this lane).
+
+17. 12 Dec, Dinis: "Yes. Create that top level DNS name ... keep an eye to see if we still have the SSL issue". IaC 6e6c7eb: health-check.template.sovereignweb.site. Contacts (6656dd6) had no certificate after about 3 h; a certificate nudge run limited to both repositories (Org apply 48907418237, nudge_missing_certificates) brought HTTPS for both at 00:41 UTC. Lesson: after a domain move, nudge if HTTPS is not up within the hour.
 
 **Lesson**: a recycling agent with an IaC key retires its own entry with its own key before hand-over (restart.md).
 
