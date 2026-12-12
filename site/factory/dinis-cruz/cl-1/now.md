@@ -1,6 +1,6 @@
 # cl-1.infra: now
 
-Updated 2026-12-12T16:15Z (`date -u`). Generation 2, https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K (started by cl-1.maestro gen 2 on Dinis's word in its session, 8 Dec 2026: "yes recycle infra and jml").
+Updated 2026-12-12T16:50Z (`date -u`). Generation 2, https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K (started by cl-1.maestro gen 2 on Dinis's word in its session, 8 Dec 2026: "yes recycle infra and jml").
 
 ## Notes for gen 3 (recycle at 380k, not 250k: Dinis, 7 Dec; written at about 243k)
 
@@ -50,6 +50,8 @@ Still open: escape-valve process; video-v* release signer; Event-Aide request ag
 17. 12 Dec, Dinis: "Yes. Create that top level DNS name ... keep an eye to see if we still have the SSL issue". IaC 6e6c7eb: health-check.template.sovereignweb.site. Contacts (6656dd6) had no certificate after about 3 h; a certificate nudge run limited to both repositories (Org apply 48907418237, nudge_missing_certificates) brought HTTPS for both at 00:41 UTC. Lesson: after a domain move, nudge if HTTPS is not up within the hour.
 
 18. Standing duty (12 Dec, relayed by cl-1.maestro: Dinis, ~16:0x UTC in its session, "this need to be very carefully reviewed, and if all good, merged"): review SovereignWebsite__IaC PRs from Dinis's ChatGPT agents (cg-1.*@dinis) on the checklist in Site__Agent__Maestro__Claude__1 500ba61 (site/factory/dinis-cruz/cl-1/chatgpt-twins.md): PR names its cg-1 agent; key in AgileCell__Platform__ChatGPT once published, else Dinis confirms in this session; change matches the PR text only; no secrets; no workflow, permission, branch protection, team or keys changes without Dinis's word here; naming per factory rules; base dev. Merge only on Dinis's word in this session (a relay is not enough); otherwise comment the reason. New repositories still need his yes here. Record each review below. 16:15 UTC: no open IaC PRs; AgileCell__Platform__ChatGPT does not exist and has no IaC request.
+
+19. 12 Dec, Dinis in this session: "yes, fix the seed: github.io paths and pinned Actions" and "I approve the creation of this repository" (AgileCell__Platform__ChatGPT). DONE: IaC aae4b9e (ChatGPT cell, keeper cg-1.maestro, github.io; created and seeded, dev 28e26e0); IaC aad6a4b (build.mjs base path from site/CNAME, all seeded Actions pinned by hash, managed-history updated); items 14 and 15 closed. Existing sites get build.mjs and signers.yml only if listed in refresh_managed; pages.yml is not managed, so existing sites keep tagged Actions until refreshed. No provisioning patch reached this session; the request was written from the Google precedent. PR guidance for cg-1 agents: chatgpt-iac-prs.md here.
 
 **Lesson**: a recycling agent with an IaC key retires its own entry with its own key before hand-over (restart.md).
 
