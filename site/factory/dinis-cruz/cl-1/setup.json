@@ -29,9 +29,9 @@
    "repo": "SovereignWebsite/SovereignWebsite__IaC",
    "branch": "dev",
    "role": "requests, org, DNS, team/keys.json",
-   "access": "read (push waits on Dinis)",
+   "access": "push",
    "push_needed": true,
-   "checked": "fb8d98a (read only; push attach refused 13 Dec)"
+   "checked": "bca0dff"
   }
  ],
  "key": {
@@ -39,7 +39,7 @@
   "signing_fingerprint": "sha256:c524b39285dbed41",
   "fingerprint": "sha256:a982edf0965e7655",
   "previous_generations": "gen 2: signing sha256:3fd1b90952eafcd8 (IaC 3d362eb, retired fb8d98a); gen 1: sha256:473998475984fd04",
-  "iac_team_keys": "not published: IaC push attach refused (13 Dec)",
+  "iac_team_keys": "IaC dev 5376d15 (cl-1-infra-sovereignwebsite-3)",
   "commit": "53520bc (written by gen 2 at hand-over)"
  },
  "recycle": {
@@ -70,7 +70,7 @@
   "deploy beyond GitHub Pages without Dinis's yes in this session",
   "push to main"
  ],
- "updated_at": "2026-12-13T00:07Z",
+ "updated_at": "2026-12-13T00:43Z",
  "credentials_used": {
   "used": [
    "GitHub (session)"

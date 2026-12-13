@@ -1,6 +1,6 @@
 # cl-1.infra: now
 
-Updated 2026-12-13T00:39Z (`date -u`). Generation 3, https://claude.ai/code/session_018yvwtQakroB3JcuNQaPaG3 (started by cl-1.maestro on 13 Dec at gen 2's 600k hand-over; basis: Dinis, 8 Dec, "yes recycle infra and jml, and you can do that yourself", relayed).
+Updated 2026-12-13T00:43Z (`date -u`). Generation 3, https://claude.ai/code/session_018yvwtQakroB3JcuNQaPaG3 (started by cl-1.maestro on 13 Dec at gen 2's 600k hand-over; basis: Dinis, 8 Dec, "yes recycle infra and jml, and you can do that yourself", relayed).
 
 ## Gen 3
 
@@ -8,15 +8,17 @@ Updated 2026-12-13T00:39Z (`date -u`). Generation 3, https://claude.ai/code/sess
 - Key made: signing sha256:c524b39285dbed41. add_repo push on SovereignWebsite__IaC was refused by this session's permission check (13 Dec 00:05Z), so no IaC self-publish; not retried. Here, a self-publish may only ADD a file, so gen 2 committed my key in place of its own, signed by gen 2 (53520bc; the af6e022 precedent). cl-1.maestro told.
 - Old item 6 (the five Google overrides, IaC 254218c, 00:03Z): all four repositories deployed their dev heads at 00:04Z (Site__Template__Health-Check 504038e, AgileCell__Platform__Google 48710d0, AgileCell__Product__Health-Check e9c5aa6, Site__Tool__Google__Appdata d6dc7ba, each found in its served changes.json, checked 00:06Z). Closed.
 
-**Open, in order**
-1. IaC push attach: waits on Dinis's yes in this session. Until then: no team/keys.json entry, no IaC commits, no PR reviews by API (unattached repositories are closed to the API here; git reads of public repositories work).
-2. Item 20, seed: run a site's own tests before deploy; waits on Dinis's word.
-3. Escape-valve process (org/signer-overrides.json is its first working piece).
-4. video-v* release signer (AgileCell__Video__Sovereign-Creation b32dde7, IaC work/factory.a-release-signer).
-5. Event-Aide request's agent field to cl-1.event-aide.blackhat-eu@dinis.
-6. Item 18 standing duty: review cg-1 IaC PRs (chatgpt-iac-prs.md), route A.
-7. Asset stamping in the seed (cl-1.google.conductor via cl-1.maestro, 13 Dec 00:38Z; from Site__Template__Health-Check 32e5b42, done there on Dinis's yes in its session): pages ran new HTML with modules cached from the last deploy (Pages max-age=600; only stylesheets carried ?v=). Drafted: drafts/asset-stamp-seed.patch (base IaC fb8d98a): the seeded build.mjs (site, cell, gate, agent templates, kept identical) calls tools/stamp-assets.mjs when present, else builds as before; all four templates seed tools/stamp-assets.mjs (vendor/ untouched); managed-history recorded; a test in test/run.mjs. test/run.mjs, ABP validate and leak scan pass. Waits on Dinis's yes here, and on the IaC push attach. Existing sites: the sweep adds the tool; build.mjs only reaches sites listed in refresh_managed, a separate yes.
+**Done at Dinis's word in this session, 13 Dec 2026: "Yes allow on 1 and yes to 2 and 3"**
+- (1) IaC push attached. Key self-published: IaC dev 5376d15 (cl-1-infra-sovereignwebsite-3, signing sha256:c524b39285dbed41).
+- (2) Asset stamping in the seed: IaC dev 62245c3 (from Site__Template__Health-Check 32e5b42, via cl-1.google.conductor): seeded build.mjs (site, cell, gate, agent) calls tools/stamp-assets.mjs when present; all four templates seed the tool; vendor/ untouched; managed-history recorded; test. Existing sites: the sweep adds the tool; build.mjs reaches them only via refresh_managed (not changed; one at a time, since stamping rewrites a site's own scripts outside vendor/).
+- (3) Old item 20, a site's own tests gate its deploy: IaC dev bca0dff: .github/ci/site-tests.sh (npm test when package.json has a test script, else node --test tests/*.test.mjs, else nothing) in the four templates; pages.yml runs it after the signer check and before the build; tools/check.sh runs it. pages.yml is not managed, so existing sites need a refresh to get the step.
 
+**Open, in order**
+1. Escape-valve process (org/signer-overrides.json is its first working piece).
+2. video-v* release signer (AgileCell__Video__Sovereign-Creation b32dde7, IaC work/factory.a-release-signer).
+3. Event-Aide request's agent field to cl-1.event-aide.blackhat-eu@dinis.
+4. Item 18 standing duty: review cg-1 IaC PRs (chatgpt-iac-prs.md), route A.
+5. Rolling (2) and (3) out to existing sites: a refresh decision for Dinis, site by site.
 
 ## Notes for gen 3 (recycle at 380k, not 250k: Dinis, 7 Dec; written at about 243k)
 
