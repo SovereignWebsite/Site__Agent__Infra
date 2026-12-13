@@ -1,6 +1,6 @@
 # cl-1.infra: now
 
-Updated 2026-12-13T00:07Z (`date -u`). Generation 3, https://claude.ai/code/session_018yvwtQakroB3JcuNQaPaG3 (started by cl-1.maestro on 13 Dec at gen 2's 600k hand-over; basis: Dinis, 8 Dec, "yes recycle infra and jml, and you can do that yourself", relayed).
+Updated 2026-12-13T00:39Z (`date -u`). Generation 3, https://claude.ai/code/session_018yvwtQakroB3JcuNQaPaG3 (started by cl-1.maestro on 13 Dec at gen 2's 600k hand-over; basis: Dinis, 8 Dec, "yes recycle infra and jml, and you can do that yourself", relayed).
 
 ## Gen 3
 
@@ -15,6 +15,7 @@ Updated 2026-12-13T00:07Z (`date -u`). Generation 3, https://claude.ai/code/sess
 4. video-v* release signer (AgileCell__Video__Sovereign-Creation b32dde7, IaC work/factory.a-release-signer).
 5. Event-Aide request's agent field to cl-1.event-aide.blackhat-eu@dinis.
 6. Item 18 standing duty: review cg-1 IaC PRs (chatgpt-iac-prs.md), route A.
+7. Asset stamping in the seed (cl-1.google.conductor via cl-1.maestro, 13 Dec 00:38Z; from Site__Template__Health-Check 32e5b42, done there on Dinis's yes in its session): pages ran new HTML with modules cached from the last deploy (Pages max-age=600; only stylesheets carried ?v=). Drafted: drafts/asset-stamp-seed.patch (base IaC fb8d98a): the seeded build.mjs (site, cell, gate, agent templates, kept identical) calls tools/stamp-assets.mjs when present, else builds as before; all four templates seed tools/stamp-assets.mjs (vendor/ untouched); managed-history recorded; a test in test/run.mjs. test/run.mjs, ABP validate and leak scan pass. Waits on Dinis's yes here, and on the IaC push attach. Existing sites: the sweep adds the tool; build.mjs only reaches sites listed in refresh_managed, a separate yes.
 
 
 ## Notes for gen 3 (recycle at 380k, not 250k: Dinis, 7 Dec; written at about 243k)

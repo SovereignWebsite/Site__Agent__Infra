@@ -1,0 +1,458 @@
+diff --git a/seed/agent-template/.github/ci/build.mjs b/seed/agent-template/.github/ci/build.mjs
+index 0581078..7d1cb6f 100644
+--- a/seed/agent-template/.github/ci/build.mjs
++++ b/seed/agent-template/.github/ci/build.mjs
+@@ -3,10 +3,11 @@
+ // node .github/ci/build.mjs   (env: SITE_VERSION, GITHUB_SHA, GITHUB_SERVER_URL, GITHUB_REPOSITORY, GITHUB_RUN_ID)
+ // The version is made by this pipeline from the git tags, never typed by hand. The chip's CSS is a file
+ // (/assets/sws-version.css), not inline, so a strict style-src 'self' policy needs no exception (security.b, review 001). Seeded by SovereignWebsite__IaC.
+-import { cpSync, rmSync, readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
++import { cpSync, rmSync, readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+ import { join, dirname, resolve } from 'node:path';
+ import { createHash } from 'node:crypto';
+ import { execFileSync } from 'node:child_process';
++import { pathToFileURL } from 'node:url';
+ const e = process.env;
+ // The site's base path. On its own domain a site is served at /; on GitHub's address it is served under /<repository>/,
+ // where root-absolute links (/assets/..., /start/) would point at the organisation's root and 404 (cl-1.google.conductor,
+@@ -80,4 +81,9 @@ const walk = (d) => { for (const x of readdirSync(d, { withFileTypes: true })) {
+   writeFileSync(p, s); n++;
+ } } };
+ walk('_site');
+-console.log(`built _site: ${version} · ${commit} · ${date}, chip and top bar on ${n} pages, ${changes.length} changes`);
++// Every same-origin script, module import and data file carries ?v=<deploy id>, so a new page never runs with a module
++// cached from the last deploy (GitHub Pages: max-age=600 per file). tools/stamp-assets.mjs is seeded with this file;
++// a site without it builds as before. cl-1.google.conductor, Site__Template__Health-Check 32e5b42, 13 Dec 2026.
++const stamper = resolve('tools/stamp-assets.mjs');
++const stamped = existsSync(stamper) ? (await import(pathToFileURL(stamper).href)).stampAssets('_site') : null;
++console.log(`built _site: ${version} · ${commit} · ${date}, chip and top bar on ${n} pages, ${changes.length} changes${stamped ? `, assets ?v=${stamped.id}` : ''}`);
+diff --git a/seed/agent-template/tools/stamp-assets.mjs b/seed/agent-template/tools/stamp-assets.mjs
+new file mode 100644
+index 0000000..5a995d2
+--- /dev/null
++++ b/seed/agent-template/tools/stamp-assets.mjs
+@@ -0,0 +1,68 @@
++// Version every same-origin script, module import and data file in a built site with one deploy id, so a returning
++// browser never mixes a cached file from the last deploy with this one.
++// Called by .github/ci/build.mjs after it has copied site/ to _site; also usable alone: node tools/stamp-assets.mjs _site
++//
++// Why: GitHub Pages sends Cache-Control: max-age=600 for every file, and each URL is cached on its own. A reload
++// revalidates the page but takes its scripts from the cache, and a first visit to one page reuses modules cached by
++// another. So a new page could run with modules from the last deploy (13 Dec 2026: "a file did not pass its integrity
++// check" until the cache was cleared). With ?v=<id> on every reference, a new page asks for new URLs all the way down
++// its import graph.
++//
++// The id is a hash of every file the pages load (everything but the HTML), so a deploy that changes no script keeps
++// its cache, and any change gives every reference a new URL at once: one deploy is consistent with itself.
++// Not touched: anything under a vendor/ folder, kept byte for byte (a vendored release pinned by digest, as
++// Site__Template__Health-Check's G17, must keep the exact URL its integrity preload names).
++// Seeded by SovereignWebsite__IaC from Site__Template__Health-Check 32e5b42 (cl-1.google.conductor, 13 Dec 2026).
++import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
++import { join, relative, sep } from 'node:path';
++import { createHash } from 'node:crypto';
++import { fileURLToPath } from 'node:url';
++
++const walk = (d, out = []) => { for (const e of readdirSync(d, { withFileTypes: true })) { const p = join(d, e.name); e.isDirectory() ? walk(p, out) : out.push(p); } return out; };
++const posix = (p) => p.split(sep).join('/');
++const vendored = (ref) => /(^|\/)vendor\//.test(ref);
++const otherHost = (ref) => /^[a-z][a-z0-9+.-]*:|^\/\//i.test(ref);
++
++// One id for the deploy: sha256 over the path and bytes of every file but the pages and the build's own records.
++export function deployId(dir) {
++  const h = createHash('sha256');
++  for (const f of walk(dir).map((p) => posix(relative(dir, p))).sort()) {
++    if (f.endsWith('.html') || f === 'version.json' || f === 'changes.json') continue;
++    h.update(f).update('\0').update(readFileSync(join(dir, f))).update('\0');
++  }
++  return h.digest('hex').slice(0, 12);
++}
++
++// In a page: <script src="..."> on this site. Stylesheets already carry ?v=<file hash> from build.mjs.
++export function stampHtml(s, id) {
++  return s.replace(/<script\b[^>]*>/gi, (tag) => tag.replace(/\bsrc=(["'])([^"'?#]+\.m?js)\1/i, (m, q, ref) =>
++    otherHost(ref) || vendored(ref) ? m : `src=${q}${ref}?v=${id}${q}`));
++}
++
++// In a script or module: every relative path literal to a script, stylesheet or data file ('./x.mjs', '../data/q.json').
++// That covers static imports, export-from, import(), new URL('../data/questions.json', import.meta.url) and the
++// Digital Me viewer's srcdoc. A name without ./ or ../ (a Drive file name such as 'test-check.json') is left alone.
++export function stampModule(s, id) {
++  return s.replace(/(['"`])(\.\.?\/[^'"`\s?#]+\.(?:mjs|js|css|json))\1/g, (m, q, ref) =>
++    vendored(ref) ? m : `${q}${ref}?v=${id}${q}`);
++}
++
++export function stampAssets(dir) {
++  const id = deployId(dir);
++  let pages = 0, scripts = 0;
++  for (const p of walk(dir)) {
++    const rel = posix(relative(dir, p));
++    if (vendored(rel)) continue;
++    const isPage = rel.endsWith('.html'), isScript = /\.m?js$/.test(rel);
++    if (!isPage && !isScript) continue;
++    const s = readFileSync(p, 'utf8');
++    const t = isPage ? stampHtml(s, id) : stampModule(s, id);
++    if (t !== s) { writeFileSync(p, t); isPage ? pages++ : scripts++; }
++  }
++  return { id, pages, scripts };
++}
++
++if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
++  const r = stampAssets(process.argv[2] || '_site');
++  console.log(`assets versioned ?v=${r.id}: ${r.pages} pages, ${r.scripts} scripts`);
++}
+diff --git a/seed/cell-template/.github/ci/build.mjs b/seed/cell-template/.github/ci/build.mjs
+index 0581078..7d1cb6f 100644
+--- a/seed/cell-template/.github/ci/build.mjs
++++ b/seed/cell-template/.github/ci/build.mjs
+@@ -3,10 +3,11 @@
+ // node .github/ci/build.mjs   (env: SITE_VERSION, GITHUB_SHA, GITHUB_SERVER_URL, GITHUB_REPOSITORY, GITHUB_RUN_ID)
+ // The version is made by this pipeline from the git tags, never typed by hand. The chip's CSS is a file
+ // (/assets/sws-version.css), not inline, so a strict style-src 'self' policy needs no exception (security.b, review 001). Seeded by SovereignWebsite__IaC.
+-import { cpSync, rmSync, readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
++import { cpSync, rmSync, readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+ import { join, dirname, resolve } from 'node:path';
+ import { createHash } from 'node:crypto';
+ import { execFileSync } from 'node:child_process';
++import { pathToFileURL } from 'node:url';
+ const e = process.env;
+ // The site's base path. On its own domain a site is served at /; on GitHub's address it is served under /<repository>/,
+ // where root-absolute links (/assets/..., /start/) would point at the organisation's root and 404 (cl-1.google.conductor,
+@@ -80,4 +81,9 @@ const walk = (d) => { for (const x of readdirSync(d, { withFileTypes: true })) {
+   writeFileSync(p, s); n++;
+ } } };
+ walk('_site');
+-console.log(`built _site: ${version} · ${commit} · ${date}, chip and top bar on ${n} pages, ${changes.length} changes`);
++// Every same-origin script, module import and data file carries ?v=<deploy id>, so a new page never runs with a module
++// cached from the last deploy (GitHub Pages: max-age=600 per file). tools/stamp-assets.mjs is seeded with this file;
++// a site without it builds as before. cl-1.google.conductor, Site__Template__Health-Check 32e5b42, 13 Dec 2026.
++const stamper = resolve('tools/stamp-assets.mjs');
++const stamped = existsSync(stamper) ? (await import(pathToFileURL(stamper).href)).stampAssets('_site') : null;
++console.log(`built _site: ${version} · ${commit} · ${date}, chip and top bar on ${n} pages, ${changes.length} changes${stamped ? `, assets ?v=${stamped.id}` : ''}`);
+diff --git a/seed/cell-template/tools/stamp-assets.mjs b/seed/cell-template/tools/stamp-assets.mjs
+new file mode 100644
+index 0000000..5a995d2
+--- /dev/null
++++ b/seed/cell-template/tools/stamp-assets.mjs
+@@ -0,0 +1,68 @@
++// Version every same-origin script, module import and data file in a built site with one deploy id, so a returning
++// browser never mixes a cached file from the last deploy with this one.
++// Called by .github/ci/build.mjs after it has copied site/ to _site; also usable alone: node tools/stamp-assets.mjs _site
++//
++// Why: GitHub Pages sends Cache-Control: max-age=600 for every file, and each URL is cached on its own. A reload
++// revalidates the page but takes its scripts from the cache, and a first visit to one page reuses modules cached by
++// another. So a new page could run with modules from the last deploy (13 Dec 2026: "a file did not pass its integrity
++// check" until the cache was cleared). With ?v=<id> on every reference, a new page asks for new URLs all the way down
++// its import graph.
++//
++// The id is a hash of every file the pages load (everything but the HTML), so a deploy that changes no script keeps
++// its cache, and any change gives every reference a new URL at once: one deploy is consistent with itself.
++// Not touched: anything under a vendor/ folder, kept byte for byte (a vendored release pinned by digest, as
++// Site__Template__Health-Check's G17, must keep the exact URL its integrity preload names).
++// Seeded by SovereignWebsite__IaC from Site__Template__Health-Check 32e5b42 (cl-1.google.conductor, 13 Dec 2026).
++import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
++import { join, relative, sep } from 'node:path';
++import { createHash } from 'node:crypto';
++import { fileURLToPath } from 'node:url';
++
++const walk = (d, out = []) => { for (const e of readdirSync(d, { withFileTypes: true })) { const p = join(d, e.name); e.isDirectory() ? walk(p, out) : out.push(p); } return out; };
++const posix = (p) => p.split(sep).join('/');
++const vendored = (ref) => /(^|\/)vendor\//.test(ref);
++const otherHost = (ref) => /^[a-z][a-z0-9+.-]*:|^\/\//i.test(ref);
++
++// One id for the deploy: sha256 over the path and bytes of every file but the pages and the build's own records.
++export function deployId(dir) {
++  const h = createHash('sha256');
++  for (const f of walk(dir).map((p) => posix(relative(dir, p))).sort()) {
++    if (f.endsWith('.html') || f === 'version.json' || f === 'changes.json') continue;
++    h.update(f).update('\0').update(readFileSync(join(dir, f))).update('\0');
++  }
++  return h.digest('hex').slice(0, 12);
++}
++
++// In a page: <script src="..."> on this site. Stylesheets already carry ?v=<file hash> from build.mjs.
++export function stampHtml(s, id) {
++  return s.replace(/<script\b[^>]*>/gi, (tag) => tag.replace(/\bsrc=(["'])([^"'?#]+\.m?js)\1/i, (m, q, ref) =>
++    otherHost(ref) || vendored(ref) ? m : `src=${q}${ref}?v=${id}${q}`));
++}
++
++// In a script or module: every relative path literal to a script, stylesheet or data file ('./x.mjs', '../data/q.json').
++// That covers static imports, export-from, import(), new URL('../data/questions.json', import.meta.url) and the
++// Digital Me viewer's srcdoc. A name without ./ or ../ (a Drive file name such as 'test-check.json') is left alone.
++export function stampModule(s, id) {
++  return s.replace(/(['"`])(\.\.?\/[^'"`\s?#]+\.(?:mjs|js|css|json))\1/g, (m, q, ref) =>
++    vendored(ref) ? m : `${q}${ref}?v=${id}${q}`);
++}
++
++export function stampAssets(dir) {
++  const id = deployId(dir);
++  let pages = 0, scripts = 0;
++  for (const p of walk(dir)) {
++    const rel = posix(relative(dir, p));
++    if (vendored(rel)) continue;
++    const isPage = rel.endsWith('.html'), isScript = /\.m?js$/.test(rel);
++    if (!isPage && !isScript) continue;
++    const s = readFileSync(p, 'utf8');
++    const t = isPage ? stampHtml(s, id) : stampModule(s, id);
++    if (t !== s) { writeFileSync(p, t); isPage ? pages++ : scripts++; }
++  }
++  return { id, pages, scripts };
++}
++
++if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
++  const r = stampAssets(process.argv[2] || '_site');
++  console.log(`assets versioned ?v=${r.id}: ${r.pages} pages, ${r.scripts} scripts`);
++}
+diff --git a/seed/gate-template/.github/ci/build.mjs b/seed/gate-template/.github/ci/build.mjs
+index 0581078..7d1cb6f 100644
+--- a/seed/gate-template/.github/ci/build.mjs
++++ b/seed/gate-template/.github/ci/build.mjs
+@@ -3,10 +3,11 @@
+ // node .github/ci/build.mjs   (env: SITE_VERSION, GITHUB_SHA, GITHUB_SERVER_URL, GITHUB_REPOSITORY, GITHUB_RUN_ID)
+ // The version is made by this pipeline from the git tags, never typed by hand. The chip's CSS is a file
+ // (/assets/sws-version.css), not inline, so a strict style-src 'self' policy needs no exception (security.b, review 001). Seeded by SovereignWebsite__IaC.
+-import { cpSync, rmSync, readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
++import { cpSync, rmSync, readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+ import { join, dirname, resolve } from 'node:path';
+ import { createHash } from 'node:crypto';
+ import { execFileSync } from 'node:child_process';
++import { pathToFileURL } from 'node:url';
+ const e = process.env;
+ // The site's base path. On its own domain a site is served at /; on GitHub's address it is served under /<repository>/,
+ // where root-absolute links (/assets/..., /start/) would point at the organisation's root and 404 (cl-1.google.conductor,
+@@ -80,4 +81,9 @@ const walk = (d) => { for (const x of readdirSync(d, { withFileTypes: true })) {
+   writeFileSync(p, s); n++;
+ } } };
+ walk('_site');
+-console.log(`built _site: ${version} · ${commit} · ${date}, chip and top bar on ${n} pages, ${changes.length} changes`);
++// Every same-origin script, module import and data file carries ?v=<deploy id>, so a new page never runs with a module
++// cached from the last deploy (GitHub Pages: max-age=600 per file). tools/stamp-assets.mjs is seeded with this file;
++// a site without it builds as before. cl-1.google.conductor, Site__Template__Health-Check 32e5b42, 13 Dec 2026.
++const stamper = resolve('tools/stamp-assets.mjs');
++const stamped = existsSync(stamper) ? (await import(pathToFileURL(stamper).href)).stampAssets('_site') : null;
++console.log(`built _site: ${version} · ${commit} · ${date}, chip and top bar on ${n} pages, ${changes.length} changes${stamped ? `, assets ?v=${stamped.id}` : ''}`);
+diff --git a/seed/gate-template/tools/stamp-assets.mjs b/seed/gate-template/tools/stamp-assets.mjs
+new file mode 100644
+index 0000000..5a995d2
+--- /dev/null
++++ b/seed/gate-template/tools/stamp-assets.mjs
+@@ -0,0 +1,68 @@
++// Version every same-origin script, module import and data file in a built site with one deploy id, so a returning
++// browser never mixes a cached file from the last deploy with this one.
++// Called by .github/ci/build.mjs after it has copied site/ to _site; also usable alone: node tools/stamp-assets.mjs _site
++//
++// Why: GitHub Pages sends Cache-Control: max-age=600 for every file, and each URL is cached on its own. A reload
++// revalidates the page but takes its scripts from the cache, and a first visit to one page reuses modules cached by
++// another. So a new page could run with modules from the last deploy (13 Dec 2026: "a file did not pass its integrity
++// check" until the cache was cleared). With ?v=<id> on every reference, a new page asks for new URLs all the way down
++// its import graph.
++//
++// The id is a hash of every file the pages load (everything but the HTML), so a deploy that changes no script keeps
++// its cache, and any change gives every reference a new URL at once: one deploy is consistent with itself.
++// Not touched: anything under a vendor/ folder, kept byte for byte (a vendored release pinned by digest, as
++// Site__Template__Health-Check's G17, must keep the exact URL its integrity preload names).
++// Seeded by SovereignWebsite__IaC from Site__Template__Health-Check 32e5b42 (cl-1.google.conductor, 13 Dec 2026).
++import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
++import { join, relative, sep } from 'node:path';
++import { createHash } from 'node:crypto';
++import { fileURLToPath } from 'node:url';
++
++const walk = (d, out = []) => { for (const e of readdirSync(d, { withFileTypes: true })) { const p = join(d, e.name); e.isDirectory() ? walk(p, out) : out.push(p); } return out; };
++const posix = (p) => p.split(sep).join('/');
++const vendored = (ref) => /(^|\/)vendor\//.test(ref);
++const otherHost = (ref) => /^[a-z][a-z0-9+.-]*:|^\/\//i.test(ref);
++
++// One id for the deploy: sha256 over the path and bytes of every file but the pages and the build's own records.
++export function deployId(dir) {
++  const h = createHash('sha256');
++  for (const f of walk(dir).map((p) => posix(relative(dir, p))).sort()) {
++    if (f.endsWith('.html') || f === 'version.json' || f === 'changes.json') continue;
++    h.update(f).update('\0').update(readFileSync(join(dir, f))).update('\0');
++  }
++  return h.digest('hex').slice(0, 12);
++}
++
++// In a page: <script src="..."> on this site. Stylesheets already carry ?v=<file hash> from build.mjs.
++export function stampHtml(s, id) {
++  return s.replace(/<script\b[^>]*>/gi, (tag) => tag.replace(/\bsrc=(["'])([^"'?#]+\.m?js)\1/i, (m, q, ref) =>
++    otherHost(ref) || vendored(ref) ? m : `src=${q}${ref}?v=${id}${q}`));
++}
++
++// In a script or module: every relative path literal to a script, stylesheet or data file ('./x.mjs', '../data/q.json').
++// That covers static imports, export-from, import(), new URL('../data/questions.json', import.meta.url) and the
++// Digital Me viewer's srcdoc. A name without ./ or ../ (a Drive file name such as 'test-check.json') is left alone.
++export function stampModule(s, id) {
++  return s.replace(/(['"`])(\.\.?\/[^'"`\s?#]+\.(?:mjs|js|css|json))\1/g, (m, q, ref) =>
++    vendored(ref) ? m : `${q}${ref}?v=${id}${q}`);
++}
++
++export function stampAssets(dir) {
++  const id = deployId(dir);
++  let pages = 0, scripts = 0;
++  for (const p of walk(dir)) {
++    const rel = posix(relative(dir, p));
++    if (vendored(rel)) continue;
++    const isPage = rel.endsWith('.html'), isScript = /\.m?js$/.test(rel);
++    if (!isPage && !isScript) continue;
++    const s = readFileSync(p, 'utf8');
++    const t = isPage ? stampHtml(s, id) : stampModule(s, id);
++    if (t !== s) { writeFileSync(p, t); isPage ? pages++ : scripts++; }
++  }
++  return { id, pages, scripts };
++}
++
++if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
++  const r = stampAssets(process.argv[2] || '_site');
++  console.log(`assets versioned ?v=${r.id}: ${r.pages} pages, ${r.scripts} scripts`);
++}
+diff --git a/seed/managed-history.json b/seed/managed-history.json
+index 54551bc..b88fd0c 100644
+--- a/seed/managed-history.json
++++ b/seed/managed-history.json
+@@ -32,7 +32,8 @@
+       "07ad543620dcda55dd74ffc9022a34fa03497cbc",
+       "705977cc2001ccbeb588b79c3ae63fc65abdc028",
+       "c811f45acc7b330a4f69c930482f09a75bd55dc4",
+-      "0581078f256e85129cb823c40cd47bd4625809bb"
++      "0581078f256e85129cb823c40cd47bd4625809bb",
++      "7d1cb6fcc26adcc05fa53041a24cfb115dbf7329"
+     ],
+     ".github/workflows/release.yml": [
+       "6280f1f2a38b2569e965dc66983dfca8f1e7b102",
+diff --git a/seed/site-template/.github/ci/build.mjs b/seed/site-template/.github/ci/build.mjs
+index 0581078..7d1cb6f 100644
+--- a/seed/site-template/.github/ci/build.mjs
++++ b/seed/site-template/.github/ci/build.mjs
+@@ -3,10 +3,11 @@
+ // node .github/ci/build.mjs   (env: SITE_VERSION, GITHUB_SHA, GITHUB_SERVER_URL, GITHUB_REPOSITORY, GITHUB_RUN_ID)
+ // The version is made by this pipeline from the git tags, never typed by hand. The chip's CSS is a file
+ // (/assets/sws-version.css), not inline, so a strict style-src 'self' policy needs no exception (security.b, review 001). Seeded by SovereignWebsite__IaC.
+-import { cpSync, rmSync, readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
++import { cpSync, rmSync, readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+ import { join, dirname, resolve } from 'node:path';
+ import { createHash } from 'node:crypto';
+ import { execFileSync } from 'node:child_process';
++import { pathToFileURL } from 'node:url';
+ const e = process.env;
+ // The site's base path. On its own domain a site is served at /; on GitHub's address it is served under /<repository>/,
+ // where root-absolute links (/assets/..., /start/) would point at the organisation's root and 404 (cl-1.google.conductor,
+@@ -80,4 +81,9 @@ const walk = (d) => { for (const x of readdirSync(d, { withFileTypes: true })) {
+   writeFileSync(p, s); n++;
+ } } };
+ walk('_site');
+-console.log(`built _site: ${version} · ${commit} · ${date}, chip and top bar on ${n} pages, ${changes.length} changes`);
++// Every same-origin script, module import and data file carries ?v=<deploy id>, so a new page never runs with a module
++// cached from the last deploy (GitHub Pages: max-age=600 per file). tools/stamp-assets.mjs is seeded with this file;
++// a site without it builds as before. cl-1.google.conductor, Site__Template__Health-Check 32e5b42, 13 Dec 2026.
++const stamper = resolve('tools/stamp-assets.mjs');
++const stamped = existsSync(stamper) ? (await import(pathToFileURL(stamper).href)).stampAssets('_site') : null;
++console.log(`built _site: ${version} · ${commit} · ${date}, chip and top bar on ${n} pages, ${changes.length} changes${stamped ? `, assets ?v=${stamped.id}` : ''}`);
+diff --git a/seed/site-template/tools/stamp-assets.mjs b/seed/site-template/tools/stamp-assets.mjs
+new file mode 100644
+index 0000000..5a995d2
+--- /dev/null
++++ b/seed/site-template/tools/stamp-assets.mjs
+@@ -0,0 +1,68 @@
++// Version every same-origin script, module import and data file in a built site with one deploy id, so a returning
++// browser never mixes a cached file from the last deploy with this one.
++// Called by .github/ci/build.mjs after it has copied site/ to _site; also usable alone: node tools/stamp-assets.mjs _site
++//
++// Why: GitHub Pages sends Cache-Control: max-age=600 for every file, and each URL is cached on its own. A reload
++// revalidates the page but takes its scripts from the cache, and a first visit to one page reuses modules cached by
++// another. So a new page could run with modules from the last deploy (13 Dec 2026: "a file did not pass its integrity
++// check" until the cache was cleared). With ?v=<id> on every reference, a new page asks for new URLs all the way down
++// its import graph.
++//
++// The id is a hash of every file the pages load (everything but the HTML), so a deploy that changes no script keeps
++// its cache, and any change gives every reference a new URL at once: one deploy is consistent with itself.
++// Not touched: anything under a vendor/ folder, kept byte for byte (a vendored release pinned by digest, as
++// Site__Template__Health-Check's G17, must keep the exact URL its integrity preload names).
++// Seeded by SovereignWebsite__IaC from Site__Template__Health-Check 32e5b42 (cl-1.google.conductor, 13 Dec 2026).
++import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
++import { join, relative, sep } from 'node:path';
++import { createHash } from 'node:crypto';
++import { fileURLToPath } from 'node:url';
++
++const walk = (d, out = []) => { for (const e of readdirSync(d, { withFileTypes: true })) { const p = join(d, e.name); e.isDirectory() ? walk(p, out) : out.push(p); } return out; };
++const posix = (p) => p.split(sep).join('/');
++const vendored = (ref) => /(^|\/)vendor\//.test(ref);
++const otherHost = (ref) => /^[a-z][a-z0-9+.-]*:|^\/\//i.test(ref);
++
++// One id for the deploy: sha256 over the path and bytes of every file but the pages and the build's own records.
++export function deployId(dir) {
++  const h = createHash('sha256');
++  for (const f of walk(dir).map((p) => posix(relative(dir, p))).sort()) {
++    if (f.endsWith('.html') || f === 'version.json' || f === 'changes.json') continue;
++    h.update(f).update('\0').update(readFileSync(join(dir, f))).update('\0');
++  }
++  return h.digest('hex').slice(0, 12);
++}
++
++// In a page: <script src="..."> on this site. Stylesheets already carry ?v=<file hash> from build.mjs.
++export function stampHtml(s, id) {
++  return s.replace(/<script\b[^>]*>/gi, (tag) => tag.replace(/\bsrc=(["'])([^"'?#]+\.m?js)\1/i, (m, q, ref) =>
++    otherHost(ref) || vendored(ref) ? m : `src=${q}${ref}?v=${id}${q}`));
++}
++
++// In a script or module: every relative path literal to a script, stylesheet or data file ('./x.mjs', '../data/q.json').
++// That covers static imports, export-from, import(), new URL('../data/questions.json', import.meta.url) and the
++// Digital Me viewer's srcdoc. A name without ./ or ../ (a Drive file name such as 'test-check.json') is left alone.
++export function stampModule(s, id) {
++  return s.replace(/(['"`])(\.\.?\/[^'"`\s?#]+\.(?:mjs|js|css|json))\1/g, (m, q, ref) =>
++    vendored(ref) ? m : `${q}${ref}?v=${id}${q}`);
++}
++
++export function stampAssets(dir) {
++  const id = deployId(dir);
++  let pages = 0, scripts = 0;
++  for (const p of walk(dir)) {
++    const rel = posix(relative(dir, p));
++    if (vendored(rel)) continue;
++    const isPage = rel.endsWith('.html'), isScript = /\.m?js$/.test(rel);
++    if (!isPage && !isScript) continue;
++    const s = readFileSync(p, 'utf8');
++    const t = isPage ? stampHtml(s, id) : stampModule(s, id);
++    if (t !== s) { writeFileSync(p, t); isPage ? pages++ : scripts++; }
++  }
++  return { id, pages, scripts };
++}
++
++if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
++  const r = stampAssets(process.argv[2] || '_site');
++  console.log(`assets versioned ?v=${r.id}: ${r.pages} pages, ${r.scripts} scripts`);
++}
+diff --git a/test/run.mjs b/test/run.mjs
+index 202c037..f1755f1 100644
+--- a/test/run.mjs
++++ b/test/run.mjs
+@@ -292,6 +292,31 @@ assert.ok(wfSecret.blockers.some((b) => b.includes('APP_KEY')), 'a workflow secr
+   w(d + '/site/start/index.html', r(d + '/site/start/index.html', 'utf8').replace(/<meta property="og:image" [^>]*>/, ''));
+   assert.equal(check(), 1, 'a page without og:image fails the deploy');
+ }
++// Asset versioning (Site__Template__Health-Check 32e5b42, 13 Dec 2026): every seed with build.mjs also seeds
++// tools/stamp-assets.mjs, and the build stamps every same-origin script, module import and data URL with one deploy id,
++// leaves vendor/ byte for byte, and still builds a site that has no tools/stamp-assets.mjs.
++{
++  const { mkdtempSync, cpSync, rmSync, mkdirSync: md, writeFileSync: w, readFileSync: r } = await import('node:fs');
++  const { execFileSync } = await import('node:child_process');
++  const { tmpdir } = await import('node:os');
++  for (const t of ['site-template', 'cell-template', 'gate-template', 'agent-template']) assert.ok(seedFiles(`seed/${t}`).includes('tools/stamp-assets.mjs'), `${t} seeds tools/stamp-assets.mjs`);
++  const d = mkdtempSync(tmpdir() + '/stamp-'); cpSync('seed/site-template', d, { recursive: true });
++  md(d + '/site/js'); md(d + '/site/vendor');
++  w(d + '/site/js/a.mjs', "import { b } from './b.mjs';\nexport const q = new URL('../data.json', import.meta.url);\nimport('../vendor/v.mjs');\n");
++  w(d + '/site/js/b.mjs', 'export const b = 1;\n'); w(d + '/site/vendor/v.mjs', "import './w.mjs';\n"); w(d + '/site/data.json', '{}\n');
++  w(d + '/site/s.html', '<!doctype html><html lang="en"><head><title>s</title><script type="module" src="js/a.mjs"></script><script src="https://x.example/e.js"></script><script src="vendor/v.mjs"></script></head><body></body></html>\n');
++  const out = execFileSync('node', ['.github/ci/build.mjs'], { cwd: d, encoding: 'utf8' });
++  const id = (out.match(/assets \?v=([0-9a-f]{12})/) || [])[1];
++  assert.ok(id, 'the build reports one deploy id');
++  const a = r(d + '/_site/js/a.mjs', 'utf8'), h = r(d + '/_site/s.html', 'utf8');
++  assert.ok(a.includes(`'./b.mjs?v=${id}'`) && a.includes(`'../data.json?v=${id}'`), 'imports and data URLs carry the deploy id');
++  assert.ok(a.includes("'../vendor/v.mjs'") && r(d + '/_site/vendor/v.mjs', 'utf8') === "import './w.mjs';\n", 'vendor/ is left byte for byte');
++  assert.ok(h.includes(`src="js/a.mjs?v=${id}"`) && h.includes('src="https://x.example/e.js"') && h.includes('src="vendor/v.mjs"'), 'page scripts: own ones stamped, other hosts and vendor/ not');
++  rmSync(d + '/tools/stamp-assets.mjs'); rmSync(d + '/_site', { recursive: true, force: true });
++  const plain = execFileSync('node', ['.github/ci/build.mjs'], { cwd: d, encoding: 'utf8' });
++  assert.ok(!plain.includes('assets ?v=') && r(d + '/_site/js/a.mjs', 'utf8').includes("'./b.mjs'"), 'a site without tools/stamp-assets.mjs builds as before');
++  rmSync(d, { recursive: true, force: true });
++}
+ // The site pipeline: build makes version.json and the chip on every page; quality fails on a broken internal link,
+ // an em dash in visible text, the family strip or a leaked key; pages.yml versions from tags, then deploys, then tags.
+ {

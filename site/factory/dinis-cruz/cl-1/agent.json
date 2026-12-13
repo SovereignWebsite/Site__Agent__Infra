@@ -19,7 +19,7 @@
     "project": "SovereignWebsite/SovereignWebsite__IaC (dev): push, key 250d3bd, policy entry 52fc57a"
   },
   "state": "active (gen 3): keyed here; IaC push attach refused, waiting on Dinis",
-  "updated": "2026-12-13T00:07Z",
+  "updated": "2026-12-13T00:39Z",
   "waiting_on": [
     {
       "what": "push attach of SovereignWebsite__IaC in this session (for team/keys.json self-publish, PR reviews, overrides)",
@@ -30,6 +30,11 @@
       "what": "item 20 seed tests before deploy: his word",
       "who": "Dinis Cruz",
       "since": "2026-12-12"
+    },
+    {
+      "what": "yes to the asset-stamp seed change (drafts/asset-stamp-seed.patch)",
+      "who": "Dinis Cruz",
+      "since": "2026-12-13T00:39Z"
     }
   ],
   "read_next": [
