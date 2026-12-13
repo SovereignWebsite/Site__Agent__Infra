@@ -19,17 +19,12 @@
     "project": "SovereignWebsite/SovereignWebsite__IaC (dev): push, key 250d3bd, policy entry 52fc57a"
   },
   "state": "waiting on Dinis (🔴)",
-  "updated": "2026-12-13T18:38Z",
+  "updated": "2026-12-13T18:46Z",
   "waiting_on": [
     {
       "what": "yes to land devrel's licences-in-every-seed proposal (with option b) signed by me",
       "who": "Dinis Cruz",
       "since": "2026-12-13T13:46Z"
-    },
-    {
-      "what": "yes to create the five Sovereignty Health repositories, three DNS names and the health group",
-      "who": "Dinis Cruz",
-      "since": "2026-12-13T18:38Z"
     }
   ],
   "read_next": [

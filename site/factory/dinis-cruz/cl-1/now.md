@@ -1,6 +1,6 @@
 # cl-1.infra: now
 
-Updated 2026-12-13T18:38Z (`date -u`). Generation 3, https://claude.ai/code/session_018yvwtQakroB3JcuNQaPaG3 (started by cl-1.maestro on 13 Dec at gen 2's 600k hand-over; basis: Dinis, 8 Dec, "yes recycle infra and jml, and you can do that yourself", relayed).
+Updated 2026-12-13T18:46Z (`date -u`). Generation 3, https://claude.ai/code/session_018yvwtQakroB3JcuNQaPaG3 (started by cl-1.maestro on 13 Dec at gen 2's 600k hand-over; basis: Dinis, 8 Dec, "yes recycle infra and jml, and you can do that yourself", relayed).
 
 ## Gen 3
 
@@ -23,7 +23,8 @@ Updated 2026-12-13T18:38Z (`date -u`). Generation 3, https://claude.ai/code/sess
 5. Rolling (2) and (3) out to existing sites: a refresh decision for Dinis, site by site.
 6. Licences in every seed (cl-1.devrel via cl-1.maestro, 13 Dec 13:50Z; Dinis in devrel's session ~13:41Z, relayed): proposal 5fea6c1 on IaC 0646cc9, vault psxmqxas SovereignWebsite__IaC/2026-12-13__licences-in-every-seed. Reviewed: LICENSE identical to IaC's own Apache-2.0 in 12 templates; LICENSE-CONTENT.md (CC BY 4.0) identical; README Licence section; tests, ABP, leak scan pass. Cannot land as devrel's commit (no devrel key in IaC, not in policy); route A: I recommit the same tree signed by me. Waits on Dinis's yes here. Risks put to him: exact-path seed_missing (other licence names or licences), about 257 bot commits at the next sweep. Devrel told.
    Devrel's survey: only SovereignWebsite__Org, __Site, __Website have a licence file (LICENCE.md, CC BY 4.0 with an attribution line); devrel and I suggest option (b): one LICENSE-CONTENT.md everywhere carrying that attribution line.
-7. Sovereignty Health (cl-1.health.conductor, 13 Dec 18:33Z on; Dinis's words read at source in its session: 18:31:26Z, 18:33:54Z, 18:36:39Z): AgileCell__Service__Health (github.io), Site__Health (health.sovereignweb.site, the new `health` group's home, NO_GROUP), Site__Health__Supplements (supplements.health.sovereignweb.site), Site__Health__MyKneeScore (mykneescore.health.sovereignweb.site, keeper cl-1.health.mykneescore@dinis), Site__Health__Metrics (github.io). Drafted on IaC branch draft/health (local): five requests, `health` in GROUPS, GROUP_NAMES, NO_GROUP, README row; validate, tests, ABP, leak scan pass. Certificates: 19 of 50 used (18:38Z), 3 needed. Waits on Dinis's yes here.
+7. Sovereignty Health: DONE. IaC b0a7f9f (Dinis here: "Yes, perfect. I agree now with the new names ... So please create those repos.") and e37aa59 (Metrics to metrics.health.sovereignweb.site; Dinis: "the metrics should be as part of the health.sovereignweb.site", then chose its own address). Org apply and DNS apply succeeded. Created: AgileCell__Service__Health 460f125 (github.io), Site__Health 7898784, Site__Health__Supplements 0134b01, Site__Health__MyKneeScore fe02f63, Site__Health__Metrics 1d6ece4. 18:45Z over http: health and mykneescore 200, supplements and metrics 404 (first deploy pending). Watch HTTPS within the hour; nudge if late. cl-1.health.conductor told.
+8. The 13:23Z scheduled Org apply failed: tree for AgileCell__CRM__Design-Agencies refused the new site-tests.sh blob ("not a valid blob") right after creating it; other repositories took it. Looks like a GitHub race; the sweep stopped there. Check the next sweep.
 
 ## Notes for gen 3 (recycle at 380k, not 250k: Dinis, 7 Dec; written at about 243k)
 
