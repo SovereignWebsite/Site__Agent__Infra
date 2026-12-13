@@ -1,6 +1,21 @@
 # cl-1.infra: now
 
-Updated 2026-12-13T00:05Z (`date -u`). Generation 2, https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K (started by cl-1.maestro gen 2 on Dinis's word in its session, 8 Dec 2026: "yes recycle infra and jml").
+Updated 2026-12-13T00:07Z (`date -u`). Generation 3, https://claude.ai/code/session_018yvwtQakroB3JcuNQaPaG3 (started by cl-1.maestro on 13 Dec at gen 2's 600k hand-over; basis: Dinis, 8 Dec, "yes recycle infra and jml, and you can do that yourself", relayed).
+
+## Gen 3
+
+**Done**
+- Key made: signing sha256:c524b39285dbed41. add_repo push on SovereignWebsite__IaC was refused by this session's permission check (13 Dec 00:05Z), so no IaC self-publish; not retried. Here, a self-publish may only ADD a file, so gen 2 committed my key in place of its own, signed by gen 2 (53520bc; the af6e022 precedent). cl-1.maestro told.
+- Old item 6 (the five Google overrides, IaC 254218c, 00:03Z): all four repositories deployed their dev heads at 00:04Z (Site__Template__Health-Check 504038e, AgileCell__Platform__Google 48710d0, AgileCell__Product__Health-Check e9c5aa6, Site__Tool__Google__Appdata d6dc7ba, each found in its served changes.json, checked 00:06Z). Closed.
+
+**Open, in order**
+1. IaC push attach: waits on Dinis's yes in this session. Until then: no team/keys.json entry, no IaC commits, no PR reviews by API (unattached repositories are closed to the API here; git reads of public repositories work).
+2. Item 20, seed: run a site's own tests before deploy; waits on Dinis's word.
+3. Escape-valve process (org/signer-overrides.json is its first working piece).
+4. video-v* release signer (AgileCell__Video__Sovereign-Creation b32dde7, IaC work/factory.a-release-signer).
+5. Event-Aide request's agent field to cl-1.event-aide.blackhat-eu@dinis.
+6. Item 18 standing duty: review cg-1 IaC PRs (chatgpt-iac-prs.md), route A.
+
 
 ## Notes for gen 3 (recycle at 380k, not 250k: Dinis, 7 Dec; written at about 243k)
 

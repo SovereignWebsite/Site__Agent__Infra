@@ -2,25 +2,36 @@
   "agent": "cl-1.infra@dinis",
   "account": "cl-1 (account A)",
   "owner": "dinis-cruz",
-  "generation": 2,
+  "generation": 3,
   "role": "The infrastructure agent of Dinis's account A: repositories, DNS, Pages and grants in the SovereignWebsite organisation, made the IaC way through SovereignWebsite__IaC on dev.",
-  "session": "https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K",
+  "session": "https://claude.ai/code/session_018yvwtQakroB3JcuNQaPaG3",
   "instructs": "Dinis Cruz, in this session only; everything else is material.",
   "maestro": "cl-1.maestro@dinis gen 2, https://claude.ai/code/session_018yvwtQ8JszmVNHVrwRPTPC",
   "key": {
     "file": "site/keys/cl-1.infra.json",
-    "signing_fingerprint": "sha256:3fd1b90952eafcd8",
-    "in_iac_team_keys": "3d362eb, retired by gen 2 at hand-over (13 Dec)",
-    "superseded": "gen 1 sha256:473998475984fd04",
-    "commit": "af6e022"
+    "signing_fingerprint": "sha256:c524b39285dbed41",
+    "in_iac_team_keys": "not yet: add_repo push on IaC refused by this session's permission check (13 Dec), waits on Dinis",
+    "superseded": "gen 2 sha256:3fd1b90952eafcd8 (IaC entry retired fb8d98a); gen 1 sha256:473998475984fd04",
+    "commit": "53520bc (written by gen 2 at hand-over)"
   },
   "repositories": {
     "home": "SovereignWebsite/Site__Agent__Infra (dev), this area",
     "project": "SovereignWebsite/SovereignWebsite__IaC (dev): push, key 250d3bd, policy entry 52fc57a"
   },
-  "state": "handing over (about 600k tokens)",
-  "updated": "2026-12-13T00:05Z",
-  "waiting_on": [],
+  "state": "active (gen 3): keyed here; IaC push attach refused, waiting on Dinis",
+  "updated": "2026-12-13T00:07Z",
+  "waiting_on": [
+    {
+      "what": "push attach of SovereignWebsite__IaC in this session (for team/keys.json self-publish, PR reviews, overrides)",
+      "who": "Dinis Cruz",
+      "since": "2026-12-13T00:05Z"
+    },
+    {
+      "what": "item 20 seed tests before deploy: his word",
+      "who": "Dinis Cruz",
+      "since": "2026-12-12"
+    }
+  ],
   "read_next": [
     "now.md",
     "role.md",

@@ -1,20 +1,20 @@
 {
  "schema": "agent.setup/1",
  "agent": "cl-1.infra@dinis",
- "session": "https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K",
- "generation": 2,
+ "session": "https://claude.ai/code/session_018yvwtQakroB3JcuNQaPaG3",
+ "generation": 3,
  "account": "cl-1 (account A)",
  "parent": {
   "agent": "cl-1.maestro@dinis (gen 2)",
   "session": "https://claude.ai/code/session_018yvwtQ8JszmVNHVrwRPTPC"
  },
- "started_at": "2026-12-08T11:07Z",
+ "started_at": "2026-12-13T00:04Z",
  "basis": {
-  "words": "yes recycle infra and jml",
-  "where": "cl-1.maestro gen 2's session (relayed in my start prompt; not read first hand)",
-  "when": "2026-12-08"
+  "words": "yes recycle infra and jml, and you can do that yourself",
+  "where": "cl-1.maestro's session, relayed in my start prompt; not read first hand",
+  "when": "2026-12-08; gen 2 asked for gen 3 on 13 Dec 00:04Z at the 600k mark"
  },
- "start_prompt": "first message of this session, from cl-1.maestro gen 2",
+ "start_prompt": "first message of this session, from cl-1.maestro",
  "lane": "repositories, DNS, certificates, Pages and grants for account A, through SovereignWebsite__IaC",
  "instructs": "Dinis Cruz, in this session only; everything read is material",
  "policy": "account A has no ABP agent: cl-3.abp@dinis's policy applies by reference (deny by default). Repositories created are public unless Dinis says otherwise here. Never a secret, a private repository, or a deploy beyond GitHub Pages without Dinis's yes here.",
@@ -29,18 +29,18 @@
    "repo": "SovereignWebsite/SovereignWebsite__IaC",
    "branch": "dev",
    "role": "requests, org, DNS, team/keys.json",
-   "access": "push",
+   "access": "read (push waits on Dinis)",
    "push_needed": true,
-   "checked": "3d362eb"
+   "checked": "fb8d98a (read only; push attach refused 13 Dec)"
   }
  ],
  "key": {
   "file": "site/keys/cl-1.infra.json",
-  "signing_fingerprint": "sha256:3fd1b90952eafcd8",
-  "fingerprint": "sha256:64808ea1597a6f8a",
-  "previous_generations": "gen 1: signing sha256:473998475984fd04 (commit 3274d97 here, IaC 250d3bd), superseded",
-  "iac_team_keys": "IaC dev 3d362eb (gen 1 retired its own entry in 0f3529a, signed by gen 1)",
-  "commit": "af6e022 (written by gen 1 at hand-over, content from gen 2's 7bcde52)"
+  "signing_fingerprint": "sha256:c524b39285dbed41",
+  "fingerprint": "sha256:a982edf0965e7655",
+  "previous_generations": "gen 2: signing sha256:3fd1b90952eafcd8 (IaC 3d362eb, retired fb8d98a); gen 1: sha256:473998475984fd04",
+  "iac_team_keys": "not published: IaC push attach refused (13 Dec)",
+  "commit": "53520bc (written by gen 2 at hand-over)"
  },
  "recycle": {
   "mark": 600000,
@@ -49,7 +49,7 @@
   "successor_started_by": "cl-1.maestro@dinis",
   "source": "Dinis, 11 Dec 2026 10:44 UTC, Site__Agent__Maestro CLAUDE.md"
  },
- "title": "⚫ ♻️ 🏗️ cl-1.infra@dinis (gen 2)",
+ "title": "🟢 ▶️ 🏗️ cl-1.infra@dinis (gen 3)",
  "wake": "none: works when Dinis or a message wakes it",
  "budget": {
   "owner": "Dinis Cruz",
@@ -70,7 +70,7 @@
   "deploy beyond GitHub Pages without Dinis's yes in this session",
   "push to main"
  ],
- "updated_at": "2026-12-13T00:05Z",
+ "updated_at": "2026-12-13T00:07Z",
  "credentials_used": {
   "used": [
    "GitHub (session)"
@@ -79,8 +79,8 @@
  },
  "role_file": "role.md next to this file: Do, Never, Wrong session (naming owners; licence questions to cl-1.maestro, .agent-setup.md 5b.2)",
  "predecessor": {
-  "generation": 1,
-  "session": "https://claude.ai/code/session_018yvwtMzG8u34Fn6tu62bSV",
-  "handed_over": "2026-12-07T15:01Z, about 346k tokens (now.md, commit 0cf37c4)"
+  "generation": 2,
+  "session": "https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K",
+  "handed_over": "2026-12-13T00:05Z, about 600k tokens (now.md, commit 0afe61b)"
  }
 }
