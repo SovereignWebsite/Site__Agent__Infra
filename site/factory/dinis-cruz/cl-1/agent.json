@@ -18,15 +18,9 @@
     "home": "SovereignWebsite/Site__Agent__Infra (dev), this area",
     "project": "SovereignWebsite/SovereignWebsite__IaC (dev): push, key 250d3bd, policy entry 52fc57a"
   },
-  "state": "blocked (🔴): IaC commit of the when-blocked template rule refused by the permission check",
-  "updated": "2026-12-13T00:45Z",
-  "waiting_on": [
-    {
-      "what": "yes in this session to commit and push the when-blocked rule to the IaC agent and home templates (staged, tests pass)",
-      "who": "Dinis Cruz",
-      "since": "2026-12-13T00:45Z"
-    }
-  ],
+  "state": "active (gen 3)",
+  "updated": "2026-12-13T12:59Z",
+  "waiting_on": [],
   "read_next": [
     "now.md",
     "role.md",

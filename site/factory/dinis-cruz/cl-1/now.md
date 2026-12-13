@@ -13,6 +13,8 @@ Updated 2026-12-13T00:43Z (`date -u`). Generation 3, https://claude.ai/code/sess
 - (2) Asset stamping in the seed: IaC dev 62245c3 (from Site__Template__Health-Check 32e5b42, via cl-1.google.conductor): seeded build.mjs (site, cell, gate, agent) calls tools/stamp-assets.mjs when present; all four templates seed the tool; vendor/ untouched; managed-history recorded; test. Existing sites: the sweep adds the tool; build.mjs reaches them only via refresh_managed (not changed; one at a time, since stamping rewrites a site's own scripts outside vendor/).
 - (3) Old item 20, a site's own tests gate its deploy: IaC dev bca0dff: .github/ci/site-tests.sh (npm test when package.json has a test script, else node --test tests/*.test.mjs, else nothing) in the four templates; pages.yml runs it after the signer check and before the build; tools/check.sh runs it. pages.yml is not managed, so existing sites need a refresh to get the step.
 
+- (4) When-blocked rule (Dinis ~00:44Z; wording cl-1.maestro 00:47Z): mine in role.md (5a78e82); IaC dev 0646cc9 adds it to the agent and home template CLAUDE.md (Dinis: "Yes, push that."; the first try was refused by the permission check on a relay alone, title went 🔴, cleared). Agent template CLAUDE.md is managed (v6.md kept); home template's is not.
+
 **Open, in order**
 1. Escape-valve process (org/signer-overrides.json is its first working piece).
 2. video-v* release signer (AgileCell__Video__Sovereign-Creation b32dde7, IaC work/factory.a-release-signer).
