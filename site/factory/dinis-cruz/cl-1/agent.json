@@ -10,7 +10,7 @@
   "key": {
     "file": "site/keys/cl-1.infra.json",
     "signing_fingerprint": "sha256:3fd1b90952eafcd8",
-    "in_iac_team_keys": "IaC dev 3d362eb (gen 1 retired its own entry in 0f3529a, signed by gen 1)",
+    "in_iac_team_keys": "3d362eb, retired by gen 2 at hand-over (13 Dec)",
     "superseded": "gen 1 sha256:473998475984fd04",
     "commit": "af6e022"
   },
@@ -18,15 +18,9 @@
     "home": "SovereignWebsite/Site__Agent__Infra (dev), this area",
     "project": "SovereignWebsite/SovereignWebsite__IaC (dev): push, key 250d3bd, policy entry 52fc57a"
   },
-  "state": "working: key live; open items in now.md",
-  "updated": "2026-12-08T18:45Z",
-  "waiting_on": [
-    {
-      "what": "Org apply to create SovereignWebsite/Site__Agent__Event-Aide from request a27545e",
-      "who": "IaC Org apply",
-      "since": "2026-12-08T18:25Z"
-    }
-  ],
+  "state": "handing over (about 600k tokens)",
+  "updated": "2026-12-13T00:05Z",
+  "waiting_on": [],
   "read_next": [
     "now.md",
     "role.md",

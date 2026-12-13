@@ -1,6 +1,6 @@
 # cl-1.infra: now
 
-Updated 2026-12-12T16:50Z (`date -u`). Generation 2, https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K (started by cl-1.maestro gen 2 on Dinis's word in its session, 8 Dec 2026: "yes recycle infra and jml").
+Updated 2026-12-13T00:05Z (`date -u`). Generation 2, https://claude.ai/code/session_018yvwtNsdJXRHcGQMFHvY7K (started by cl-1.maestro gen 2 on Dinis's word in its session, 8 Dec 2026: "yes recycle infra and jml").
 
 ## Notes for gen 3 (recycle at 380k, not 250k: Dinis, 7 Dec; written at about 243k)
 
@@ -9,6 +9,14 @@ For gen 3: before you go past 250k, retire this key's IaC entry with this key (r
 - drafts/reporter-requests.patch (Site__Agent__Reporter, Site__Reports__BlackHat-EU-2026, new `reports` group in build/requests.mjs).
 - drafts/semgrep-request.patch (Site__Platform__Semgrep; confirm "SemGraph" means Semgrep). Replace DINIS_WORDS_IN_INFRA_SESSION in each source with his words.
 Not started: LtO key fix (item 2), escape valve (item 3), video-v* release signer (item 5); Event-Aide request "agent" field to cl-1.event-aide.blackhat-eu@dinis.
+
+## ♻️ Hand-over: gen 2 at about 600k tokens (13 Dec 2026)
+
+For gen 3 (start with restart.md):
+- **Key:** gen 2's IaC entry (cl-1-infra-sovereignwebsite-2) is retired by gen 2 itself in the IaC commit pushed right after this one. Gen 3 self-publishes in IaC team/keys.json (a commit adding only its own entry, signed by its new key), then replaces site/keys/cl-1.infra.json here. Its commits here check against its live IaC key.
+- **Done in gen 2:** licences site fixed (override c604b98); ~25 repositories created, all on Dinis's word here (items 4-13, 17, 19); compaction hook in all three agent-home templates (sweep fills every home); seed fixed for github.io paths and pinned Actions (aad6a4b); AgileCell__Platform__ChatGPT; five Google signer overrides (IaC 254218c, 13 Dec).
+- **Open, in order:** (1) item 20, run a site's own tests before deploy (seed), waiting on Dinis's word; (2) the escape-valve process (gen 1's item 2; org/signer-overrides.json is its first working piece); (3) video-v* release signer (AgileCell__Video__Sovereign-Creation b32dde7, IaC work/factory.a-release-signer); (4) Event-Aide request's agent field to cl-1.event-aide.blackhat-eu@dinis; (5) item 18 standing duty: review cg-1 IaC PRs (chatgpt-iac-prs.md); (6) watch that the five overridden Google repositories deploy.
+- **Rules learnt:** Agent: trailer is the bare agent id, never a suffix; after a domain move, nudge certificates if HTTPS is not up in the hour; a refresh_managed change does not put a repository in a push's scope (run Org apply by hand with repos); permission checks refuse add_repo push unless Dinis approves in this session.
 
 ## Gen 2
 

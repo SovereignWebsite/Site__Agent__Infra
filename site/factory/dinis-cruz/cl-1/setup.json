@@ -49,7 +49,7 @@
   "successor_started_by": "cl-1.maestro@dinis",
   "source": "Dinis, 11 Dec 2026 10:44 UTC, Site__Agent__Maestro CLAUDE.md"
  },
- "title": "🟢 ▶️ 🏗️ cl-1.infra@dinis (gen 2)",
+ "title": "⚫ ♻️ 🏗️ cl-1.infra@dinis (gen 2)",
  "wake": "none: works when Dinis or a message wakes it",
  "budget": {
   "owner": "Dinis Cruz",
@@ -70,7 +70,7 @@
   "deploy beyond GitHub Pages without Dinis's yes in this session",
   "push to main"
  ],
- "updated_at": "2026-12-08T18:45Z",
+ "updated_at": "2026-12-13T00:05Z",
  "credentials_used": {
   "used": [
    "GitHub (session)"
