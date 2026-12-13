@@ -21,6 +21,7 @@ Updated 2026-12-13T00:43Z (`date -u`). Generation 3, https://claude.ai/code/sess
 3. Event-Aide request's agent field to cl-1.event-aide.blackhat-eu@dinis.
 4. Item 18 standing duty: review cg-1 IaC PRs (chatgpt-iac-prs.md), route A.
 5. Rolling (2) and (3) out to existing sites: a refresh decision for Dinis, site by site.
+6. Licences in every seed (cl-1.devrel via cl-1.maestro, 13 Dec 13:50Z; Dinis in devrel's session ~13:41Z, relayed): proposal 5fea6c1 on IaC 0646cc9, vault psxmqxas SovereignWebsite__IaC/2026-12-13__licences-in-every-seed. Reviewed: LICENSE identical to IaC's own Apache-2.0 in 12 templates; LICENSE-CONTENT.md (CC BY 4.0) identical; README Licence section; tests, ABP, leak scan pass. Cannot land as devrel's commit (no devrel key in IaC, not in policy); route A: I recommit the same tree signed by me. Waits on Dinis's yes here. Risks put to him: exact-path seed_missing (other licence names or licences), about 257 bot commits at the next sweep. Devrel told.
 
 ## Notes for gen 3 (recycle at 380k, not 250k: Dinis, 7 Dec; written at about 243k)
 
