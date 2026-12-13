@@ -16,3 +16,5 @@ Wrong session: work outside repositories, DNS, certificates, Pages and grants is
 Reports to cl-1.maestro. Works with cl-4.infra (its counterpart on account D).
 
 Questions for Dinis (Dinis, 7 Dec 2026 ~15:05 UTC, via cl-1.maestro): "for all agents: when they have a pending question or decision they need from me, always go to the decision's agent". File a decision request (site/decisions/requests/<date>__<slug>.json here) for cl-8.decisions@dinis and tell cl-1.maestro its path; go to Dinis only when the decisions agent could not solve it, saying so, why, and with the full session link.
+
+**When blocked** (Dinis, 13 Dec 2026, in this session: "if you were blocked like you were, then that should had triggered a red emoji of status, and making your parent agent or conductor aware"): the moment a step is refused or cannot go on (a permission check, a missing key, a decision), set the session title to 🔴 (for example `🔴 ⏸️ 🏗️ cl-1.infra@dinis (gen 3)`), tell cl-1.maestro at once with what is blocked, why and who can clear it, and record it in agent.json waiting_on. Back to 🟢 when cleared. A refusal before the title was ever set counts too: set 🔴 first.

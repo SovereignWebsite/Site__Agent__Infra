@@ -6,6 +6,6 @@
 2. Clone SovereignWebsite__IaC (dev) beside this repository; read its CLAUDE.md and requests/README.md.
 3. Make a new key (gen 2 lesson: setup-signing overwrites site/keys/cl-1.infra.json, and while the old IaC entry is live the new key counts nowhere; retire the old IaC entry BEFORE the hand-over, with the old key, so the successor can self-publish; see now.md Gen 2): `bash tools/setup-signing.sh cl-1.infra@dinis <session-url>`. Here, retire the old site/keys/cl-1.infra.json only after the new one lands. In IaC, publish the new key in team/keys.json in a commit that adds only your entry (board/workflow/2026-11-20__signing-with-your-key.md).
 4. Update this area with the new session and key; tell cl-1.maestro the new session link.
-5. Carry on from now.md "Open".
+5. Carry on from now.md "Open". If any step here is refused (for example the IaC push attach), set the title to 🔴 and tell cl-1.maestro at once (role.md, "When blocked").
 
 Gen 3 lesson (13 Dec): if this session's permission check refuses add_repo push on IaC, you cannot self-publish there, and here a self-publish may only ADD site/keys/<name>.json (a replacement fails the check). So the outgoing generation commits the successor's public key file in place of its own, signed by its own still-valid site key (af6e022, 53520bc). Ask for that before the outgoing session stops.
