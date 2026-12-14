@@ -18,9 +18,15 @@
     "home": "SovereignWebsite/Site__Agent__Infra (dev), this area",
     "project": "SovereignWebsite/SovereignWebsite__IaC (dev): push, key 250d3bd, policy entry 52fc57a"
   },
-  "state": "active (gen 3)",
-  "updated": "2026-12-14T00:22Z",
-  "waiting_on": [],
+  "state": "waiting on Dinis (🔴)",
+  "updated": "2026-12-14T12:50Z",
+  "waiting_on": [
+    {
+      "what": "yes to Site__SovereignWeb__Site (and moving sovereignweb.site from SovereignWebsite__Home, option a or b) and Site__SovereignWeb__Org (sovereignweb.org needs its Route 53 zone id)",
+      "who": "Dinis Cruz",
+      "since": "2026-12-14T12:50Z"
+    }
+  ],
   "read_next": [
     "now.md",
     "role.md",
