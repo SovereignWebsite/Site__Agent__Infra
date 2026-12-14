@@ -18,15 +18,9 @@
     "home": "SovereignWebsite/Site__Agent__Infra (dev), this area",
     "project": "SovereignWebsite/SovereignWebsite__IaC (dev): push, key 250d3bd, policy entry 52fc57a"
   },
-  "state": "waiting on Dinis (🔴)",
-  "updated": "2026-12-13T23:28Z",
-  "waiting_on": [
-    {
-      "what": "yes to create Site__Template__Observability (github.io, keeper cl-1.observability@dinis)",
-      "who": "Dinis Cruz",
-      "since": "2026-12-13T23:28Z"
-    }
-  ],
+  "state": "active (gen 3)",
+  "updated": "2026-12-14T00:22Z",
+  "waiting_on": [],
   "read_next": [
     "now.md",
     "role.md",
