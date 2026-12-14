@@ -1,6 +1,6 @@
 # cl-1.infra: now
 
-Updated 2026-12-14T00:36Z (`date -u`). Generation 3, https://claude.ai/code/session_018yvwtQakroB3JcuNQaPaG3 (started by cl-1.maestro on 13 Dec at gen 2's 600k hand-over; basis: Dinis, 8 Dec, "yes recycle infra and jml, and you can do that yourself", relayed).
+Updated 2026-12-14T00:58Z (`date -u`). Generation 3, https://claude.ai/code/session_018yvwtQakroB3JcuNQaPaG3 (started by cl-1.maestro on 13 Dec at gen 2's 600k hand-over; basis: Dinis, 8 Dec, "yes recycle infra and jml, and you can do that yourself", relayed).
 
 ## Gen 3
 
@@ -29,6 +29,7 @@ Updated 2026-12-14T00:36Z (`date -u`). Generation 3, https://claude.ai/code/sess
 11. No scheduled Org apply since the failed 13:23Z run (cron 17 */6; none at ~18:17Z). None at 00:17Z either (checked 00:22Z): if none by the next slot, run Org apply by hand (workflow_dispatch) so the licence and seed files go out.
 12. Visit counts for the health sites (cl-1.health.conductor, 00:28Z): answered; nothing in front of Pages today; CloudFront would be a deploy beyond Pages (quote and Dinis's yes first). No change.
 13. OBSERVATORY_REDACT secret on Site__Agent__Maestro: CLOSED, not needed. Dinis here (14 Dec ~00:37Z): "That was a false positive. It's not needed ... all that data was public in the first place"; same in cl-1.observatory's session. Nothing was generated or attached. His rule recorded: private data lives only in CRMs, clearly marked, and goes into vaults.
+14. Pages served 0-byte files after successful deploys (cl-1.health.conductor, 00:45Z). DONE: IaC e45458a (Dinis here: "yes, add the post-deploy check to the templates"): .github/ci/verify-live.mjs in site, cell, gate and agent templates (deploy manifest in the build; after deploy, check every live file's size and sha256, one re-deploy, then fail). Test added. pages.yml is not managed: existing sites need a refresh or a hand copy (health conductor told for its five).
 
 ## Notes for gen 3 (recycle at 380k, not 250k: Dinis, 7 Dec; written at about 243k)
 
