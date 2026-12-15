@@ -19,12 +19,17 @@
     "project": "SovereignWebsite/SovereignWebsite__IaC (dev): push, key 250d3bd, policy entry 52fc57a"
   },
   "state": "waiting on Dinis (🔴)",
-  "updated": "2026-12-14T12:50Z",
+  "updated": "2026-12-15T15:18Z",
   "waiting_on": [
     {
       "what": "yes to Site__SovereignWeb__Site (and moving sovereignweb.site from SovereignWebsite__Home, option a or b) and Site__SovereignWeb__Org (sovereignweb.org needs its Route 53 zone id)",
       "who": "Dinis Cruz",
       "since": "2026-12-14T12:50Z"
+    },
+    {
+      "what": "yes to create Site__Agent__Health (github.io, keeper cl-1.health.template@dinis)",
+      "who": "Dinis Cruz",
+      "since": "2026-12-15T15:18Z"
     }
   ],
   "read_next": [

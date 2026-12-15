@@ -1,6 +1,6 @@
 # cl-1.infra: now
 
-Updated 2026-12-14T12:50Z (`date -u`). Generation 3, https://claude.ai/code/session_018yvwtQakroB3JcuNQaPaG3 (started by cl-1.maestro on 13 Dec at gen 2's 600k hand-over; basis: Dinis, 8 Dec, "yes recycle infra and jml, and you can do that yourself", relayed).
+Updated 2026-12-15T15:18Z (`date -u`). Generation 3, https://claude.ai/code/session_018yvwtQakroB3JcuNQaPaG3 (started by cl-1.maestro on 13 Dec at gen 2's 600k hand-over; basis: Dinis, 8 Dec, "yes recycle infra and jml, and you can do that yourself", relayed).
 
 ## Gen 3
 
@@ -33,6 +33,7 @@ Updated 2026-12-14T12:50Z (`date -u`). Generation 3, https://claude.ai/code/sess
 15. stamp-assets.mjs stamped inside released API folders and G17 copies (cl-1.health.site via the health conductor, 01:25Z). Fixed IaC 2832f7b (fix only, from Site__Template__Health-Check 3172831; its module-preload injection is a feature not seeded). Under Dinis's 13 Dec "yes to 2".
 16. sovereignweb.site certificate error (Dinis, via cl-1.health.template 12:50Z): GitHub had never issued one (state "none"). Org apply nudge limited to SovereignWebsite__Home, run 49289249443 (12:45Z); Let's Encrypt certificate for sovereignweb.site and www now in CT, to 14 Mar 2027. FIXED.
 17. Site__SovereignWeb__Site and Site__SovereignWeb__Org (cl-1.maestro 12:50Z; Dinis named them in its session). Put to Dinis here: sovereignweb.site is SovereignWebsite__Home's domain (move it; new site from seed (a) or from Home's content (b), I recommend b); sovereignweb.org is delegated to Route 53 but not an IaC zone (needs its zone id as a new dns-apply variable, from someone with AWS access, plus a build/ change). Waiting on Dinis.
+18. Site__Agent__Health (cl-1.health.template 15:18Z; Dinis in its session, read at source: "so your agent home should be Site__Agent__Health ... if that repo doesn't exist, ask Maestro and infra to create it"). Drafted in my IaC clone (requests/2026-12-15__health, agents group, github.io); tests pass. Waits on Dinis's yes here.
 
 ## Notes for gen 3 (recycle at 380k, not 250k: Dinis, 7 Dec; written at about 243k)
 
