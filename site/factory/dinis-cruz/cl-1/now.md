@@ -1,6 +1,6 @@
 # cl-1.infra: now
 
-Updated 2026-12-15T23:00Z (`date -u`). Generation 4, https://claude.ai/code/session_018yvwtP6KZ3Hta8JhYp8QYf (started by cl-1.maestro gen 2 at gen 3's 575k hand-over). Recycle at about 570k by asking cl-1.maestro. Agent schedules are off on account A (Dinis, 15 Dec): reactive only.
+Updated 2026-12-15T23:53Z (`date -u`). Generation 4, https://claude.ai/code/session_018yvwtP6KZ3Hta8JhYp8QYf (started by cl-1.maestro gen 2 at gen 3's 575k hand-over). Recycle at about 570k by asking cl-1.maestro. Agent schedules are off on account A (Dinis, 15 Dec): reactive only.
 
 ## Gen 4
 
@@ -13,11 +13,10 @@ Updated 2026-12-15T23:00Z (`date -u`). Generation 4, https://claude.ai/code/sess
 
 - Certificate budget 23:01Z: 19 of 50 used, 31 free (certs/ledger.json). Dinis's rule for a certificate that does not come recorded in role.md and certs/README.md.
 
+- HTTPS 23:53Z: shoulder, wellness and platform all 200. Platform needed one nudge (run 49677900891; certificate state was none, not the Let's Encrypt limit).
+
 **Open, in order**
-1. Watch Org apply and DNS apply for 6df0406; then certificates for platform.health and shoulder.health (nudge if HTTPS is not up within the hour); tell cl-1.health.conductor and the two keepers.
-2. Seed request from cl-1.health.skeleton (22:59Z, vault-pins step in pages.yml): not built. Dinis here ~23:03Z instead: "So I think we should allow some of these websites to whitelist and allow lists to domains of the other websites on the health element of this." ... "I mean other websites of the health.sovereignweb.site." No IaC change: Pages sends access-control-allow-origin: *; each health site's own CSP adds https://health.sovereignweb.site https://*.health.sovereignweb.site to img/connect/media/font-src (recommended data only; scripts stay on own hashes). Relayed verbatim to cl-1.health.conductor and cl-1.health.skeleton 23:04Z.
-3. Wellness: DONE. IaC 567254c (Dinis here ~23:17Z: "Ok you are going to get one more request to create a wellness site, on the health, so that we also do this. wellness.health.sovereignweb.site"; keeper cl-1.health.wellness@dinis named by cl-1.health.conductor 23:22Z). Site__Health__Wellness dev 7d471ef. Keeper and conductor told. 23:23Z: shoulder https 200; platform http 200, https not yet; wellness first deploy pending. Nudge any without HTTPS by about 00:00Z (Wellness by 00:25Z).
-4. Gen 3's open list below (sovereignweb.org zone id; Knee VR CNAME; rollouts; older items).
+1. Gen 3's open list below (sovereignweb.org zone id; Knee VR CNAME; rollouts; older items).
 
 ## ♻️ Hand-over: gen 3 at about 575k tokens (2026-12-15T20:07Z)
 
