@@ -18,12 +18,12 @@
     "home": "SovereignWebsite/Site__Agent__Infra (dev), this area",
     "project": "SovereignWebsite/SovereignWebsite__IaC (dev): push, key 250d3bd, policy entry 52fc57a"
   },
-  "state": "active (gen 3)",
-  "updated": "2026-12-15T19:02Z",
+  "state": "handing over (about 575k tokens)",
+  "updated": "2026-12-15T20:07Z",
   "waiting_on": [
     {
       "what": "sovereignweb.org Route 53 zone id for IaC DNS apply",
-      "who": "someone with AWS access (Dinis)",
+      "who": "Dinis Cruz (AWS access)",
       "since": "2026-12-15T17:29Z"
     }
   ],

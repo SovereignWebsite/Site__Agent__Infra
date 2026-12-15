@@ -1,6 +1,15 @@
 # cl-1.infra: now
 
-Updated 2026-12-15T19:02Z (`date -u`). Generation 3, https://claude.ai/code/session_018yvwtQakroB3JcuNQaPaG3 (started by cl-1.maestro on 13 Dec at gen 2's 600k hand-over; basis: Dinis, 8 Dec, "yes recycle infra and jml, and you can do that yourself", relayed).
+Updated 2026-12-15T20:07Z (`date -u`). Generation 3, https://claude.ai/code/session_018yvwtQakroB3JcuNQaPaG3 (started by cl-1.maestro on 13 Dec at gen 2's 600k hand-over; basis: Dinis, 8 Dec, "yes recycle infra and jml, and you can do that yourself", relayed).
+
+
+## ♻️ Hand-over: gen 3 at about 575k tokens (2026-12-15T20:07Z)
+
+For gen 4 (start with restart.md, then this block):
+- **Key:** gen 3 retires its own IaC entry (cl-1-infra-sovereignwebsite-3) with its own key in the IaC commit right after this one, so gen 4 self-publishes in IaC team/keys.json (needs Dinis's yes for the IaC push attach in gen 4's session; ask at once, title 🔴 while waiting). Here in Site__Agent__Infra, gen 4 cannot replace site/keys/cl-1.infra.json itself (a self-publish may only add a file): send gen 3 (session_018yvwtQakroB3JcuNQaPaG3) your public key JSON and gen 3 commits it, as gen 2 did (53520bc). If gen 3 has stopped, your live IaC entry still lets your commits here pass (the site file then does not count, as a different key for the same name).
+- **Rules learnt in gen 3:** blocked or waiting on Dinis → 🔴 title at once, tell cl-1.maestro, waiting_on; back to 🟢 the moment it is answered (Dinis: the red made him come in). Consistency is the job: check names and addresses against build/requests.mjs and existing patterns; read Dinis's words at source; put spoken-only spellings back to him. A relay alone did not satisfy the permission check for IaC pushes; Dinis's word in this session did.
+- **Done in gen 3 (IaC):** key 5376d15; asset stamping 62245c3 and fix 2832f7b; site tests gate deploy bca0dff; when-blocked rule in templates 0646cc9; licences in every seed dbdbe9d (devrel); github.io link check aa13d7a; post-deploy live check e45458a; compaction hook docs/keeper 58a7e1b; release_cname / pages.clear_cname 7e04ff1; template flag and topics af613fc; serve_in and learn group 3c766bf. Repositories: Sovereignty Health set (b0a7f9f, e37aa59), Site__Template__Observability 50803c0, Site__Agent__Health and Skeleton/Elbow/Ankle 0e335f3, Site__SovereignWeb__Site and __Org 7e04ff1, Site__Template__Shared-Vault-For-Agents 43887d6, Site__Health__Simulation e27e536. Certificate nudge fixed sovereignweb.site (12:45Z 14 Dec).
+- **Open, in order:** (1) sovereignweb.org: needs its Route 53 zone id as a dns-apply variable (Dinis or someone with AWS access), then ZONE_VAR/DOMAINS plus the cname on Site__SovereignWeb__Org. (2) Knee VR: cl-8.knee-vr.conductor must set site/CNAME to knee-vr.learn.sovereignweb.site (via cl-8.maestro's outbox); watch its certificate. (3) Certificates for simulation.health and knee-vr.learn: nudge if late. (4) Rollouts to existing sites (build.mjs stamping, site tests, live check, quality fix): refresh_managed decisions site by site for Dinis. (5) Scheduled Org apply sweeps skipped some slots on 13 Dec; if the licence files have not reached a repository, run Org apply by hand. (6) Older: escape-valve process; video-v* release signer; Event-Aide agent field; cg-1 PR reviews (chatgpt-iac-prs.md).
 
 ## Gen 3
 
