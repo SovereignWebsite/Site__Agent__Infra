@@ -11,6 +11,8 @@ Updated 2026-12-15T23:00Z (`date -u`). Generation 4, https://claude.ai/code/sess
 - Requests IaC 6df0406: Site__Health__Platform (platform.health.sovereignweb.site, keeper cl-1.health.platform@dinis) and Site__Health__Shoulder (shoulder.health.sovereignweb.site, keeper cl-1.health.shoulder@dinis), asked by cl-1.health.conductor (Dinis's words relayed, 22:52Z). Org apply and DNS apply running.
 - Elbow: already exists (Site__Health__Elbow, IaC 0e335f3, gen 3, elbow.health.sovereignweb.site); not created again.
 
+- Certificate budget 23:01Z: 19 of 50 used, 31 free (certs/ledger.json). Dinis's rule for a certificate that does not come recorded in role.md and certs/README.md.
+
 **Open, in order**
 1. Watch Org apply and DNS apply for 6df0406; then certificates for platform.health and shoulder.health (nudge if HTTPS is not up within the hour); tell cl-1.health.conductor and the two keepers.
 2. Gen 3's open list below (sovereignweb.org zone id; Knee VR CNAME; rollouts; older items).

@@ -1,133 +1,43 @@
 {
   "about": "New Let's Encrypt certificates for sovereignweb.site in the rolling 7 days, from Cert Spotter. Limit 50; renewals exempt.",
-  "checked": "2026-12-13T18:38Z",
+  "checked": "2026-12-15T23:01Z",
   "domain": "sovereignweb.site",
   "limit": 50,
   "used": 19,
   "free": 31,
   "next_frees": [
     {
-      "at": "2026-12-14T02:39Z",
+      "at": "2026-12-16T15:08Z",
       "names": [
-        "maestro.agent.sovereignweb.site"
+        "catalog.services.sovereignweb.site"
       ]
     },
     {
-      "at": "2026-12-14T02:39Z",
+      "at": "2026-12-16T15:14Z",
       "names": [
-        "infra.agent.sovereignweb.site"
+        "devin.platform.sovereignweb.site"
       ]
     },
     {
-      "at": "2026-12-14T02:40Z",
+      "at": "2026-12-17T23:33Z",
       "names": [
-        "infra.agents.sovereignweb.site"
+        "jml.agents.sovereignweb.site"
       ]
     },
     {
-      "at": "2026-12-14T03:11Z",
+      "at": "2026-12-17T23:33Z",
       "names": [
-        "copywriter.agent.sovereignweb.site"
+        "elevenlabs.agent.sovereignweb.site"
       ]
     },
     {
-      "at": "2026-12-14T03:12Z",
+      "at": "2026-12-17T23:33Z",
       "names": [
-        "editor.agent.sovereignweb.site"
+        "workshop.studio.cells.sovereignweb.site"
       ]
     }
   ],
   "issued": [
-    {
-      "at": "2026-12-07T02:39:39Z",
-      "names": [
-        "maestro.agent.sovereignweb.site"
-      ],
-      "issuer": "Let's Encrypt",
-      "renewal": false,
-      "frees_at": "2026-12-14T02:39Z"
-    },
-    {
-      "at": "2026-12-07T02:39:40Z",
-      "names": [
-        "infra.agent.sovereignweb.site"
-      ],
-      "issuer": "Let's Encrypt",
-      "renewal": false,
-      "frees_at": "2026-12-14T02:39Z"
-    },
-    {
-      "at": "2026-12-07T02:40:05Z",
-      "names": [
-        "infra.agents.sovereignweb.site"
-      ],
-      "issuer": "Let's Encrypt",
-      "renewal": false,
-      "frees_at": "2026-12-14T02:40Z"
-    },
-    {
-      "at": "2026-12-07T03:11:47Z",
-      "names": [
-        "copywriter.agent.sovereignweb.site"
-      ],
-      "issuer": "Let's Encrypt",
-      "renewal": false,
-      "frees_at": "2026-12-14T03:11Z"
-    },
-    {
-      "at": "2026-12-07T03:12:08Z",
-      "names": [
-        "editor.agent.sovereignweb.site"
-      ],
-      "issuer": "Let's Encrypt",
-      "renewal": false,
-      "frees_at": "2026-12-14T03:12Z"
-    },
-    {
-      "at": "2026-12-07T03:12:28Z",
-      "names": [
-        "journalist.agent.sovereignweb.site"
-      ],
-      "issuer": "Let's Encrypt",
-      "renewal": false,
-      "frees_at": "2026-12-14T03:12Z"
-    },
-    {
-      "at": "2026-12-07T03:12:49Z",
-      "names": [
-        "researcher.agent.sovereignweb.site"
-      ],
-      "issuer": "Let's Encrypt",
-      "renewal": false,
-      "frees_at": "2026-12-14T03:12Z"
-    },
-    {
-      "at": "2026-12-07T03:13:08Z",
-      "names": [
-        "webgl.agent.sovereignweb.site"
-      ],
-      "issuer": "Let's Encrypt",
-      "renewal": false,
-      "frees_at": "2026-12-14T03:13Z"
-    },
-    {
-      "at": "2026-12-07T04:51:18Z",
-      "names": [
-        "higgsfield.agent.sovereignweb.site"
-      ],
-      "issuer": "Let's Encrypt",
-      "renewal": false,
-      "frees_at": "2026-12-14T04:51Z"
-    },
-    {
-      "at": "2026-12-07T13:00:07Z",
-      "names": [
-        "licences-to-operate.sovereignweb.site"
-      ],
-      "issuer": "Let's Encrypt",
-      "renewal": false,
-      "frees_at": "2026-12-14T13:00Z"
-    },
     {
       "at": "2026-12-09T15:08:23Z",
       "names": [
@@ -253,6 +163,97 @@
       "issuer": "Let's Encrypt",
       "renewal": false,
       "frees_at": "2026-12-18T23:42Z"
+    },
+    {
+      "at": "2026-12-13T17:41:50Z",
+      "names": [
+        "health.sovereignweb.site"
+      ],
+      "issuer": "Let's Encrypt",
+      "renewal": false,
+      "frees_at": "2026-12-20T17:41Z"
+    },
+    {
+      "at": "2026-12-13T17:42:38Z",
+      "names": [
+        "mykneescore.health.sovereignweb.site"
+      ],
+      "issuer": "Let's Encrypt",
+      "renewal": false,
+      "frees_at": "2026-12-20T17:42Z"
+    },
+    {
+      "at": "2026-12-13T17:43:02Z",
+      "names": [
+        "supplements.health.sovereignweb.site"
+      ],
+      "issuer": "Let's Encrypt",
+      "renewal": false,
+      "frees_at": "2026-12-20T17:43Z"
+    },
+    {
+      "at": "2026-12-13T17:43:48Z",
+      "names": [
+        "metrics.health.sovereignweb.site"
+      ],
+      "issuer": "Let's Encrypt",
+      "renewal": false,
+      "frees_at": "2026-12-20T17:43Z"
+    },
+    {
+      "at": "2026-12-14T11:47:13Z",
+      "names": [
+        "sovereignweb.site",
+        "www.sovereignweb.site"
+      ],
+      "issuer": "Let's Encrypt",
+      "renewal": false,
+      "frees_at": "2026-12-21T11:47Z"
+    },
+    {
+      "at": "2026-12-15T00:50:46Z",
+      "names": [
+        "audo.agent.sovereignweb.site"
+      ],
+      "issuer": "Let's Encrypt",
+      "renewal": false,
+      "frees_at": "2026-12-22T00:50Z"
+    },
+    {
+      "at": "2026-12-15T00:51:09Z",
+      "names": [
+        "pa.agent.sovereignweb.site"
+      ],
+      "issuer": "Let's Encrypt",
+      "renewal": false,
+      "frees_at": "2026-12-22T00:51Z"
+    },
+    {
+      "at": "2026-12-15T16:25:44Z",
+      "names": [
+        "ankle.health.sovereignweb.site"
+      ],
+      "issuer": "Let's Encrypt",
+      "renewal": false,
+      "frees_at": "2026-12-22T16:25Z"
+    },
+    {
+      "at": "2026-12-15T16:26:09Z",
+      "names": [
+        "elbow.health.sovereignweb.site"
+      ],
+      "issuer": "Let's Encrypt",
+      "renewal": false,
+      "frees_at": "2026-12-22T16:26Z"
+    },
+    {
+      "at": "2026-12-15T16:27:01Z",
+      "names": [
+        "skeleton.health.sovereignweb.site"
+      ],
+      "issuer": "Let's Encrypt",
+      "renewal": false,
+      "frees_at": "2026-12-22T16:27Z"
     }
   ]
 }
