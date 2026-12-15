@@ -20,12 +20,17 @@
     "project": "SovereignWebsite/SovereignWebsite__IaC (dev): push, key 250d3bd, policy entry 52fc57a"
   },
   "state": "starting gen 4: blocked on the IaC push attach",
-  "updated": "2026-12-15T20:11Z",
+  "updated": "2026-12-15T22:55Z",
   "waiting_on": [
     {
       "what": "yes to attach SovereignWebsite__IaC with push, to self-publish gen 4's key in team/keys.json",
       "who": "Dinis Cruz, in session_018yvwtP6KZ3Hta8JhYp8QYf",
       "since": "2026-12-15T20:10Z"
+    },
+    {
+      "what": "yes for Site__Health__Platform (platform.health.sovereignweb.site, keeper cl-1.health.platform@dinis) and Site__Health__Shoulder (shoulder.health.sovereignweb.site, keeper cl-1.health.shoulder@dinis), asked by cl-1.health.conductor 22:54Z; confirm 'Charles' means Shoulder; then the certificate nudge for Site__Health__Simulation (https has no certificate, 22:55Z)",
+      "who": "Dinis Cruz, in session_018yvwtP6KZ3Hta8JhYp8QYf",
+      "since": "2026-12-15T22:55Z"
     },
     {
       "what": "sovereignweb.org Route 53 zone id for IaC DNS apply",
