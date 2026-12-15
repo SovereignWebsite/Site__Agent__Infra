@@ -19,7 +19,7 @@
     "project": "SovereignWebsite/SovereignWebsite__IaC (dev): push, key 250d3bd, policy entry 52fc57a"
   },
   "state": "waiting on Dinis (🔴)",
-  "updated": "2026-12-15T17:15Z",
+  "updated": "2026-12-15T17:18Z",
   "waiting_on": [
     {
       "what": "yes to Site__SovereignWeb__Site (and moving sovereignweb.site from SovereignWebsite__Home, option a or b) and Site__SovereignWeb__Org (sovereignweb.org needs its Route 53 zone id)",
@@ -37,7 +37,7 @@
       "since": "2026-12-15T17:15Z"
     },
     {
-      "what": "yes to create Site__Health__Skeleton (skeleton.health.sovereignweb.site)",
+      "what": "yes to create Site__Health__Skeleton, __Elbow and __Ankle (<label>.health.sovereignweb.site)",
       "who": "Dinis Cruz",
       "since": "2026-12-15T17:15Z"
     }
