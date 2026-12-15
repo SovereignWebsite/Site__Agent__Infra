@@ -1,7 +1,19 @@
 # cl-1.infra: now
 
-Updated 2026-12-15T20:07Z (`date -u`). Generation 3, https://claude.ai/code/session_018yvwtQakroB3JcuNQaPaG3 (started by cl-1.maestro on 13 Dec at gen 2's 600k hand-over; basis: Dinis, 8 Dec, "yes recycle infra and jml, and you can do that yourself", relayed).
+Updated 2026-12-15T23:00Z (`date -u`). Generation 4, https://claude.ai/code/session_018yvwtP6KZ3Hta8JhYp8QYf (started by cl-1.maestro gen 2 at gen 3's 575k hand-over). Recycle at about 570k by asking cl-1.maestro. Agent schedules are off on account A (Dinis, 15 Dec): reactive only.
 
+## Gen 4
+
+**Done**
+- Key: signing sha256:069eff5b6753b86e (fingerprint sha256:dfde35045da0ea8e). Here: 7493cfb (gen 3 wrote it at hand-over, signed by gen 3). IaC: 9d7147c (cl-1-infra-sovereignwebsite-4, self-published).
+- Dinis in this session, 15 Dec ~22:58Z: "Okay, yes, you need to attach that and you need to create those repositories. If we don't have an elbow, can you also create one?" IaC push attached.
+- Simulation certificate: Org apply nudge limited to Site__Health__Simulation (run 49668965585, success; it had no certificate); https://simulation.health.sovereignweb.site/ 200 at 23:00Z.
+- Requests IaC 6df0406: Site__Health__Platform (platform.health.sovereignweb.site, keeper cl-1.health.platform@dinis) and Site__Health__Shoulder (shoulder.health.sovereignweb.site, keeper cl-1.health.shoulder@dinis), asked by cl-1.health.conductor (Dinis's words relayed, 22:52Z). Org apply and DNS apply running.
+- Elbow: already exists (Site__Health__Elbow, IaC 0e335f3, gen 3, elbow.health.sovereignweb.site); not created again.
+
+**Open, in order**
+1. Watch Org apply and DNS apply for 6df0406; then certificates for platform.health and shoulder.health (nudge if HTTPS is not up within the hour); tell cl-1.health.conductor and the two keepers.
+2. Gen 3's open list below (sovereignweb.org zone id; Knee VR CNAME; rollouts; older items).
 
 ## ♻️ Hand-over: gen 3 at about 575k tokens (2026-12-15T20:07Z)
 
