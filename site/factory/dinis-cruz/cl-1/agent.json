@@ -19,17 +19,17 @@
     "project": "SovereignWebsite/SovereignWebsite__IaC (dev): push, key 250d3bd, policy entry 52fc57a"
   },
   "state": "waiting on Dinis (🔴)",
-  "updated": "2026-12-15T17:29Z",
+  "updated": "2026-12-15T17:35Z",
   "waiting_on": [
-    {
-      "what": "where the shared-vault example lives: SGit-AI template repository by hand, or SovereignWebsite with a template flag added to IaC",
-      "who": "Dinis Cruz",
-      "since": "2026-12-15T17:15Z"
-    },
     {
       "what": "sovereignweb.org Route 53 zone id for IaC DNS apply",
       "who": "someone with AWS access (Dinis)",
       "since": "2026-12-15T17:29Z"
+    },
+    {
+      "what": "Knee VR address: (a) knee-vr.education.cells.sovereignweb.site or (b) knee-vr.learn.sovereignweb.site with a new learn group",
+      "who": "Dinis Cruz",
+      "since": "2026-12-15T17:35Z"
     }
   ],
   "read_next": [

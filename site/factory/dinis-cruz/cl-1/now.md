@@ -1,6 +1,6 @@
 # cl-1.infra: now
 
-Updated 2026-12-15T17:29Z (`date -u`). Generation 3, https://claude.ai/code/session_018yvwtQakroB3JcuNQaPaG3 (started by cl-1.maestro on 13 Dec at gen 2's 600k hand-over; basis: Dinis, 8 Dec, "yes recycle infra and jml, and you can do that yourself", relayed).
+Updated 2026-12-15T17:35Z (`date -u`). Generation 3, https://claude.ai/code/session_018yvwtQakroB3JcuNQaPaG3 (started by cl-1.maestro on 13 Dec at gen 2's 600k hand-over; basis: Dinis, 8 Dec, "yes recycle infra and jml, and you can do that yourself", relayed).
 
 ## Gen 3
 
@@ -33,7 +33,8 @@ Updated 2026-12-15T17:29Z (`date -u`). Generation 3, https://claude.ai/code/sess
 15. stamp-assets.mjs stamped inside released API folders and G17 copies (cl-1.health.site via the health conductor, 01:25Z). Fixed IaC 2832f7b (fix only, from Site__Template__Health-Check 3172831; its module-preload injection is a feature not seeded). Under Dinis's 13 Dec "yes to 2".
 16. sovereignweb.site certificate error (Dinis, via cl-1.health.template 12:50Z): GitHub had never issued one (state "none"). Org apply nudge limited to SovereignWebsite__Home, run 49289249443 (12:45Z); Let's Encrypt certificate for sovereignweb.site and www now in CT, to 14 Mar 2027. FIXED.
 17-20. DONE on Dinis's "Yes to all of them" (15 Dec): IaC 0e335f3 (Site__Agent__Health cf4ab0f github.io; Site__Health__Skeleton a4fbab1, __Elbow 953a680, __Ankle 4226766 at <label>.health.sovereignweb.site) and 7e04ff1 (Site__SovereignWeb__Site d85c417 seeded from Home's seed, sovereignweb.site released from SovereignWebsite__Home by the new release_cname / pages.clear_cname step and set on it in the same run; Site__SovereignWeb__Org 8fef056 on github.io). Agents told. Open: sovereignweb.org needs its Route 53 zone id (someone with AWS access) plus ZONE_VAR/DOMAINS; watch the four new certificates (sovereignweb.site re-issues for the new repository).
-19. Shared-vault example: devrel proposes SGit-AI/SGit-AI__Shared-Vault-For-Agents. Dinis asked whether it should be a template; recommended a GitHub template repository, created by hand on SGit-AI (IaC cannot reach SGit-AI nor set is_template). Waits on Dinis.
+19. Shared-vault example: DONE as Site__Template__Shared-Vault-For-Agents (IaC 43887d6, dev 679eef9, github.io, keeper cl-1.devrel; Dinis: "For now can you name it as a template here in our org"). Compaction hook docs/keeper/ fix: IaC 58a7e1b (cl-1.maestro's ask). cl-1.maestro asked to nudge every new repository's session (Dinis's word).
+21. Knee VR address (Dinis: "add a full DNS entry to the knew VR release ... classroom section or learn?"): AgileCell__Education__Knee-VR (cl-8's cell, github.io). Put to Dinis: (a) knee-vr.education.cells.sovereignweb.site (no build change) or (b) knee-vr.learn.sovereignweb.site in a new learn group (IaC change so a cell can take an address in another group). Either way its keeper updates site/CNAME; tell cl-8.infra.
 
 ## Notes for gen 3 (recycle at 380k, not 250k: Dinis, 7 Dec; written at about 243k)
 
