@@ -8,14 +8,15 @@ Updated 2026-12-15T23:00Z (`date -u`). Generation 4, https://claude.ai/code/sess
 - Key: signing sha256:069eff5b6753b86e (fingerprint sha256:dfde35045da0ea8e). Here: 7493cfb (gen 3 wrote it at hand-over, signed by gen 3). IaC: 9d7147c (cl-1-infra-sovereignwebsite-4, self-published).
 - Dinis in this session, 15 Dec ~22:58Z: "Okay, yes, you need to attach that and you need to create those repositories. If we don't have an elbow, can you also create one?" IaC push attached.
 - Simulation certificate: Org apply nudge limited to Site__Health__Simulation (run 49668965585, success; it had no certificate); https://simulation.health.sovereignweb.site/ 200 at 23:00Z.
-- Requests IaC 6df0406: Site__Health__Platform (platform.health.sovereignweb.site, keeper cl-1.health.platform@dinis) and Site__Health__Shoulder (shoulder.health.sovereignweb.site, keeper cl-1.health.shoulder@dinis), asked by cl-1.health.conductor (Dinis's words relayed, 22:52Z). Org apply and DNS apply running.
+- Requests IaC 6df0406: Site__Health__Platform (platform.health.sovereignweb.site, keeper cl-1.health.platform@dinis) and Site__Health__Shoulder (shoulder.health.sovereignweb.site, keeper cl-1.health.shoulder@dinis), asked by cl-1.health.conductor (Dinis's words relayed, 22:52Z). Org apply and DNS apply success: Site__Health__Platform dev 5ec71c2, Site__Health__Shoulder dev def3f2d; DNS resolves to Pages. cl-1.health.conductor told.
 - Elbow: already exists (Site__Health__Elbow, IaC 0e335f3, gen 3, elbow.health.sovereignweb.site); not created again.
 
 - Certificate budget 23:01Z: 19 of 50 used, 31 free (certs/ledger.json). Dinis's rule for a certificate that does not come recorded in role.md and certs/README.md.
 
 **Open, in order**
 1. Watch Org apply and DNS apply for 6df0406; then certificates for platform.health and shoulder.health (nudge if HTTPS is not up within the hour); tell cl-1.health.conductor and the two keepers.
-2. Gen 3's open list below (sovereignweb.org zone id; Knee VR CNAME; rollouts; older items).
+2. Seed request from cl-1.health.skeleton (22:59Z): optional pages.yml step that pulls sha256-pinned files from a public sgit vault into _site/ when site/vault-pins.json exists (health "cast" 3D models, same-origin under CSP). Seed .github change: waits on Dinis's word here. Replied: pin the sgit version, fail closed.
+3. Gen 3's open list below (sovereignweb.org zone id; Knee VR CNAME; rollouts; older items).
 
 ## ♻️ Hand-over: gen 3 at about 575k tokens (2026-12-15T20:07Z)
 

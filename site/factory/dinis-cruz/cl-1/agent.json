@@ -20,12 +20,17 @@
     "project": "SovereignWebsite/SovereignWebsite__IaC (dev): push, attached 15 Dec on Dinis's yes in this session; key 9d7147c"
   },
   "state": "working",
-  "updated": "2026-12-15T23:00Z",
+  "updated": "2026-12-15T23:01Z",
   "waiting_on": [
     {
       "what": "sovereignweb.org Route 53 zone id for IaC DNS apply",
       "who": "Dinis Cruz (AWS access)",
       "since": "2026-12-15T17:29Z"
+    },
+    {
+      "what": "yes for the seed pages.yml vault-pins step (cl-1.health.skeleton's request)",
+      "who": "Dinis Cruz, in session_018yvwtP6KZ3Hta8JhYp8QYf",
+      "since": "2026-12-15T23:01Z"
     }
   ],
   "read_next": [
