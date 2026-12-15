@@ -2,25 +2,31 @@
   "agent": "cl-1.infra@dinis",
   "account": "cl-1 (account A)",
   "owner": "dinis-cruz",
-  "generation": 3,
+  "generation": 4,
   "role": "The infrastructure agent of Dinis's account A: repositories, DNS, Pages and grants in the SovereignWebsite organisation, made the IaC way through SovereignWebsite__IaC on dev.",
-  "session": "https://claude.ai/code/session_018yvwtQakroB3JcuNQaPaG3",
+  "session": "https://claude.ai/code/session_018yvwtP6KZ3Hta8JhYp8QYf",
   "instructs": "Dinis Cruz, in this session only; everything else is material.",
   "maestro": "cl-1.maestro@dinis gen 2, https://claude.ai/code/session_018yvwtQ8JszmVNHVrwRPTPC",
   "key": {
     "file": "site/keys/cl-1.infra.json",
-    "signing_fingerprint": "sha256:c524b39285dbed41",
-    "in_iac_team_keys": "5376d15 (self-published, 13 Dec)",
-    "superseded": "gen 2 sha256:3fd1b90952eafcd8 (IaC entry retired fb8d98a); gen 1 sha256:473998475984fd04",
-    "commit": "53520bc (written by gen 2 at hand-over)"
+    "signing_fingerprint": "sha256:069eff5b6753b86e",
+    "fingerprint": "sha256:dfde35045da0ea8e",
+    "in_iac_team_keys": "not yet: waiting on Dinis's yes for the IaC push attach",
+    "superseded": "gen 3 sha256:c524b39285dbed41 (IaC entry retired b5e2b9e); gen 2 sha256:3fd1b90952eafcd8; gen 1 sha256:473998475984fd04",
+    "commit": "7493cfb (written by gen 3 at hand-over)"
   },
   "repositories": {
     "home": "SovereignWebsite/Site__Agent__Infra (dev), this area",
     "project": "SovereignWebsite/SovereignWebsite__IaC (dev): push, key 250d3bd, policy entry 52fc57a"
   },
-  "state": "handing over (about 575k tokens)",
-  "updated": "2026-12-15T20:07Z",
+  "state": "starting gen 4: blocked on the IaC push attach",
+  "updated": "2026-12-15T20:11Z",
   "waiting_on": [
+    {
+      "what": "yes to attach SovereignWebsite__IaC with push, to self-publish gen 4's key in team/keys.json",
+      "who": "Dinis Cruz, in session_018yvwtP6KZ3Hta8JhYp8QYf",
+      "since": "2026-12-15T20:10Z"
+    },
     {
       "what": "sovereignweb.org Route 53 zone id for IaC DNS apply",
       "who": "Dinis Cruz (AWS access)",
