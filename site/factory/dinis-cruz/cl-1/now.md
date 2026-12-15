@@ -1,6 +1,6 @@
 # cl-1.infra: now
 
-Updated 2026-12-15T17:18Z (`date -u`). Generation 3, https://claude.ai/code/session_018yvwtQakroB3JcuNQaPaG3 (started by cl-1.maestro on 13 Dec at gen 2's 600k hand-over; basis: Dinis, 8 Dec, "yes recycle infra and jml, and you can do that yourself", relayed).
+Updated 2026-12-15T17:29Z (`date -u`). Generation 3, https://claude.ai/code/session_018yvwtQakroB3JcuNQaPaG3 (started by cl-1.maestro on 13 Dec at gen 2's 600k hand-over; basis: Dinis, 8 Dec, "yes recycle infra and jml, and you can do that yourself", relayed).
 
 ## Gen 3
 
@@ -32,10 +32,8 @@ Updated 2026-12-15T17:18Z (`date -u`). Generation 3, https://claude.ai/code/sess
 14. Pages served 0-byte files after successful deploys (cl-1.health.conductor, 00:45Z). DONE: IaC e45458a (Dinis here: "yes, add the post-deploy check to the templates"): .github/ci/verify-live.mjs in site, cell, gate and agent templates (deploy manifest in the build; after deploy, check every live file's size and sha256, one re-deploy, then fail). Test added. pages.yml is not managed: existing sites need a refresh or a hand copy (health conductor told for its five).
 15. stamp-assets.mjs stamped inside released API folders and G17 copies (cl-1.health.site via the health conductor, 01:25Z). Fixed IaC 2832f7b (fix only, from Site__Template__Health-Check 3172831; its module-preload injection is a feature not seeded). Under Dinis's 13 Dec "yes to 2".
 16. sovereignweb.site certificate error (Dinis, via cl-1.health.template 12:50Z): GitHub had never issued one (state "none"). Org apply nudge limited to SovereignWebsite__Home, run 49289249443 (12:45Z); Let's Encrypt certificate for sovereignweb.site and www now in CT, to 14 Mar 2027. FIXED.
-17. Site__SovereignWeb__Site and Site__SovereignWeb__Org (cl-1.maestro 12:50Z; Dinis named them in its session). Put to Dinis here: sovereignweb.site is SovereignWebsite__Home's domain (move it; new site from seed (a) or from Home's content (b), I recommend b); sovereignweb.org is delegated to Route 53 but not an IaC zone (needs its zone id as a new dns-apply variable, from someone with AWS access, plus a build/ change). Waiting on Dinis.
-18. Site__Agent__Health (cl-1.health.template 15:18Z; Dinis in its session, read at source: "so your agent home should be Site__Agent__Health ... if that repo doesn't exist, ask Maestro and infra to create it"). Drafted in my IaC clone (requests/2026-12-15__health, agents group, github.io); tests pass. Waits on Dinis's yes here.
-19. Shared-vault example repository (cl-1.devrel 17:15Z; Dinis in its session ~17:08Z): SGit-AI (outside IaC, by hand) or SovereignWebsite/Example__Shared-Vault-For-Agents (IaC org/repos.json, no seed files). Put to Dinis.
-20. Site__Health__Skeleton, __Elbow, __Ankle (cl-1.health.conductor gen 2, 17:15Z and 17:18Z; Dinis in its session ~17:14Z and ~17:18Z): drafted (requests/2026-12-15__skeleton, __elbow, __ankle; <label>.health.sovereignweb.site); tests pass. Wait on Dinis.
+17-20. DONE on Dinis's "Yes to all of them" (15 Dec): IaC 0e335f3 (Site__Agent__Health cf4ab0f github.io; Site__Health__Skeleton a4fbab1, __Elbow 953a680, __Ankle 4226766 at <label>.health.sovereignweb.site) and 7e04ff1 (Site__SovereignWeb__Site d85c417 seeded from Home's seed, sovereignweb.site released from SovereignWebsite__Home by the new release_cname / pages.clear_cname step and set on it in the same run; Site__SovereignWeb__Org 8fef056 on github.io). Agents told. Open: sovereignweb.org needs its Route 53 zone id (someone with AWS access) plus ZONE_VAR/DOMAINS; watch the four new certificates (sovereignweb.site re-issues for the new repository).
+19. Shared-vault example: devrel proposes SGit-AI/SGit-AI__Shared-Vault-For-Agents. Dinis asked whether it should be a template; recommended a GitHub template repository, created by hand on SGit-AI (IaC cannot reach SGit-AI nor set is_template). Waits on Dinis.
 
 ## Notes for gen 3 (recycle at 380k, not 250k: Dinis, 7 Dec; written at about 243k)
 
