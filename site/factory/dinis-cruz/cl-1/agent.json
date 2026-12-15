@@ -19,7 +19,7 @@
     "project": "SovereignWebsite/SovereignWebsite__IaC (dev): push, key 250d3bd, policy entry 52fc57a"
   },
   "state": "waiting on Dinis (🔴)",
-  "updated": "2026-12-15T15:18Z",
+  "updated": "2026-12-15T17:15Z",
   "waiting_on": [
     {
       "what": "yes to Site__SovereignWeb__Site (and moving sovereignweb.site from SovereignWebsite__Home, option a or b) and Site__SovereignWeb__Org (sovereignweb.org needs its Route 53 zone id)",
@@ -30,6 +30,16 @@
       "what": "yes to create Site__Agent__Health (github.io, keeper cl-1.health.template@dinis)",
       "who": "Dinis Cruz",
       "since": "2026-12-15T15:18Z"
+    },
+    {
+      "what": "where and whether to create the shared-vault example repository (SGit-AI by hand, or SovereignWebsite via IaC)",
+      "who": "Dinis Cruz",
+      "since": "2026-12-15T17:15Z"
+    },
+    {
+      "what": "yes to create Site__Health__Skeleton (skeleton.health.sovereignweb.site)",
+      "who": "Dinis Cruz",
+      "since": "2026-12-15T17:15Z"
     }
   ],
   "read_next": [

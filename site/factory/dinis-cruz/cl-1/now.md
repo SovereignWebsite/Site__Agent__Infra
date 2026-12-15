@@ -1,6 +1,6 @@
 # cl-1.infra: now
 
-Updated 2026-12-15T15:18Z (`date -u`). Generation 3, https://claude.ai/code/session_018yvwtQakroB3JcuNQaPaG3 (started by cl-1.maestro on 13 Dec at gen 2's 600k hand-over; basis: Dinis, 8 Dec, "yes recycle infra and jml, and you can do that yourself", relayed).
+Updated 2026-12-15T17:15Z (`date -u`). Generation 3, https://claude.ai/code/session_018yvwtQakroB3JcuNQaPaG3 (started by cl-1.maestro on 13 Dec at gen 2's 600k hand-over; basis: Dinis, 8 Dec, "yes recycle infra and jml, and you can do that yourself", relayed).
 
 ## Gen 3
 
@@ -34,6 +34,8 @@ Updated 2026-12-15T15:18Z (`date -u`). Generation 3, https://claude.ai/code/sess
 16. sovereignweb.site certificate error (Dinis, via cl-1.health.template 12:50Z): GitHub had never issued one (state "none"). Org apply nudge limited to SovereignWebsite__Home, run 49289249443 (12:45Z); Let's Encrypt certificate for sovereignweb.site and www now in CT, to 14 Mar 2027. FIXED.
 17. Site__SovereignWeb__Site and Site__SovereignWeb__Org (cl-1.maestro 12:50Z; Dinis named them in its session). Put to Dinis here: sovereignweb.site is SovereignWebsite__Home's domain (move it; new site from seed (a) or from Home's content (b), I recommend b); sovereignweb.org is delegated to Route 53 but not an IaC zone (needs its zone id as a new dns-apply variable, from someone with AWS access, plus a build/ change). Waiting on Dinis.
 18. Site__Agent__Health (cl-1.health.template 15:18Z; Dinis in its session, read at source: "so your agent home should be Site__Agent__Health ... if that repo doesn't exist, ask Maestro and infra to create it"). Drafted in my IaC clone (requests/2026-12-15__health, agents group, github.io); tests pass. Waits on Dinis's yes here.
+19. Shared-vault example repository (cl-1.devrel 17:15Z; Dinis in its session ~17:08Z): SGit-AI (outside IaC, by hand) or SovereignWebsite/Example__Shared-Vault-For-Agents (IaC org/repos.json, no seed files). Put to Dinis.
+20. Site__Health__Skeleton (cl-1.health.conductor gen 2, 17:15Z; Dinis in its session ~17:14Z): drafted (requests/2026-12-15__skeleton, skeleton.health.sovereignweb.site); tests pass. Waits on Dinis.
 
 ## Notes for gen 3 (recycle at 380k, not 250k: Dinis, 7 Dec; written at about 243k)
 
