@@ -16,7 +16,8 @@ Updated 2026-12-15T23:00Z (`date -u`). Generation 4, https://claude.ai/code/sess
 **Open, in order**
 1. Watch Org apply and DNS apply for 6df0406; then certificates for platform.health and shoulder.health (nudge if HTTPS is not up within the hour); tell cl-1.health.conductor and the two keepers.
 2. Seed request from cl-1.health.skeleton (22:59Z, vault-pins step in pages.yml): not built. Dinis here ~23:03Z instead: "So I think we should allow some of these websites to whitelist and allow lists to domains of the other websites on the health element of this." ... "I mean other websites of the health.sovereignweb.site." No IaC change: Pages sends access-control-allow-origin: *; each health site's own CSP adds https://health.sovereignweb.site https://*.health.sovereignweb.site to img/connect/media/font-src (recommended data only; scripts stay on own hashes). Relayed verbatim to cl-1.health.conductor and cl-1.health.skeleton 23:04Z.
-3. Gen 3's open list below (sovereignweb.org zone id; Knee VR CNAME; rollouts; older items).
+3. Wellness: Dinis here ~23:17Z: "Ok you are going to get one more request to create a wellness site, on the health, so that we also do this. wellness.health.sovereignweb.site". Site__Health__Wellness at wellness.health.sovereignweb.site; waiting for the request (keeper, description) from the health family, then create on these words.
+4. Gen 3's open list below (sovereignweb.org zone id; Knee VR CNAME; rollouts; older items).
 
 ## ♻️ Hand-over: gen 3 at about 575k tokens (2026-12-15T20:07Z)
 
