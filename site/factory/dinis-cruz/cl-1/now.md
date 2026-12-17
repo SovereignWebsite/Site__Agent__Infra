@@ -1,6 +1,6 @@
 # cl-1.infra: now
 
-Updated 2026-12-15T23:53Z (`date -u`). Generation 4, https://claude.ai/code/session_018yvwtP6KZ3Hta8JhYp8QYf (started by cl-1.maestro gen 2 at gen 3's 575k hand-over). Recycle at about 570k by asking cl-1.maestro. Agent schedules are off on account A (Dinis, 15 Dec): reactive only.
+Updated 2026-12-17T11:26Z (`date -u`). Generation 4, https://claude.ai/code/session_018yvwtP6KZ3Hta8JhYp8QYf (started by cl-1.maestro gen 2 at gen 3's 575k hand-over). Recycle at about 570k by asking cl-1.maestro. Agent schedules are off on account A (Dinis, 15 Dec): reactive only.
 
 ## Gen 4
 
@@ -15,9 +15,10 @@ Updated 2026-12-15T23:53Z (`date -u`). Generation 4, https://claude.ai/code/sess
 
 - HTTPS 23:53Z: shoulder, wellness and platform all 200. Platform needed one nudge (run 49677900891; certificate state was none, not the Let's Encrypt limit).
 
+- F-0043 DONE (Dinis here, 17 Dec ~11:24Z: "Yes"): IaC 2f67159, Org apply success; SovereignWeb-Site/Site__Delivery__F-0043__Past-Dev dev b02b123, github.io. cl-1.services.conductor and cl-1.maestro told.
+
 **Open, in order**
-1. F-0043 (past.dev; cl-1.services.conductor gen 3, 11:23Z; Dinis in cl-1.maestro's session 11:21:17Z, event 2147159c, read at source by the conductor: "Yes you need to create a delivery repo"): SovereignWeb-Site/Site__Delivery__F-0043__Past-Dev, github.io, F-0030 shape, account A's existing access. Prepared on IaC 5e36473 as drafts/f-0043-past-dev.patch (checks pass), not pushed: touches .github/ and policy/, waits on Dinis's yes here (title 🔴). Replace DINIS_WORDS_IN_INFRA_SESSION with his words before committing.
-2. Gen 3's open list below (sovereignweb.org zone id; Knee VR CNAME; rollouts; older items).
+1. Gen 3's open list below (sovereignweb.org zone id; Knee VR CNAME; rollouts; older items).
 
 ## ♻️ Hand-over: gen 3 at about 575k tokens (2026-12-15T20:07Z)
 
