@@ -1,0 +1,46 @@
+diff --git a/.github/workflows/org-apply.yml b/.github/workflows/org-apply.yml
+index 3049cb9..4c4fae8 100644
+--- a/.github/workflows/org-apply.yml
++++ b/.github/workflows/org-apply.yml
+@@ -161,7 +161,7 @@ jobs:
+           app-id: ${{ vars.FACTORY_APP_ID }}
+           private-key: ${{ secrets.FACTORY_APP_PRIVATE_KEY }}
+           owner: SovereignWeb-Site
+-          repositories: Site__Factory,Site__Delivery__F-0002__First-Deliveries,Site__Delivery__F-0012__Bookvault,Site__Delivery__F-0013__Audio-Genius,Site__Delivery__F-0014__Team-Visualisation,Site__Delivery__F-0015__SG-Send,Site__Delivery__F-0021__Black-Hat-Presentation,Site__Delivery__F-0028__Marcelo-Capitani,Site__Delivery__F-0033__Controlled-Language,Site__Delivery__F-0034__Suno-Video-Analysis,Site__Delivery__F-0030__Yours-To-Keep,Site__Delivery__F-0032__Refund-Desk,Site__Delivery__F-0035__Secure-File-Transfer,Site__Delivery__F-0036__Predictions-2027,Site__Delivery__F-0042__ChatGPT-Blender,Site__Delivery__F-0041__Healthcare-GTM-Videos,Site__Delivery__F-0038__Portugal-by-Region
++          repositories: Site__Factory,Site__Delivery__F-0002__First-Deliveries,Site__Delivery__F-0012__Bookvault,Site__Delivery__F-0013__Audio-Genius,Site__Delivery__F-0014__Team-Visualisation,Site__Delivery__F-0015__SG-Send,Site__Delivery__F-0021__Black-Hat-Presentation,Site__Delivery__F-0028__Marcelo-Capitani,Site__Delivery__F-0033__Controlled-Language,Site__Delivery__F-0034__Suno-Video-Analysis,Site__Delivery__F-0030__Yours-To-Keep,Site__Delivery__F-0032__Refund-Desk,Site__Delivery__F-0035__Secure-File-Transfer,Site__Delivery__F-0036__Predictions-2027,Site__Delivery__F-0042__ChatGPT-Blender,Site__Delivery__F-0041__Healthcare-GTM-Videos,Site__Delivery__F-0038__Portugal-by-Region,Site__Delivery__F-0043__Past-Dev
+       - name: SovereignWeb-Site
+         env:
+           GH_TOKEN: ${{ steps.sovereignweb-site.outputs.token }}
+diff --git a/org/external-pages.json b/org/external-pages.json
+index 45ab1ea..6bbbaad 100644
+--- a/org/external-pages.json
++++ b/org/external-pages.json
+@@ -155,6 +155,14 @@
+       },
+       "seed": "signers",
+       "source": "Dinis Cruz, 12 Dec 2026 11:36:26Z, typed in cl-8.services.conductor gen 5's session (event 1e976654, read at source by cl-8.infra gen 8), answering \"Do you want me to start F-0038, Portugal by region, with a 50 USD first-week cap, the new agent and the two repositories?\": \"Yes, start the 3 services. The 3 deliveries, right?\". Plan: Site__Agent__Conductor a07cec0, site/factory/dinis-cruz/cl-8/services/brief-portugal-by-region.md. Asked of cl-8.infra by cl-8.maestro gen 15. Pages on github.io, as F-0035. Contents pushed by cl-8.services.regions@dinis and cl-8.services.conductor."
++    },
++    {
++      "repository": "SovereignWeb-Site/Site__Delivery__F-0043__Past-Dev",
++      "create": {
++        "description": "F-0043: past.dev, a proof of concept, benchmark and joint go-to-market delivery: public working files only, text, links and vault references; the originals stay in the vaults."
++      },
++      "seed": "signers",
++      "source": "Dinis Cruz, 17 Dec 2026 11:21:17 UTC, in cl-1.maestro's session (event 2147159c-6119-8391-a23d-0957ba7022eb, read at source by cl-1.services.conductor gen 3), answering \"Shall I start the past.dev delivery through cl-1.services.conductor?\": \"Yes you need to create a delivery repo\". F-0043 filed in Site__Factory 0bd57be. Pages on github.io (no custom domain), as F-0002. Contents pushed by cl-1.services.conductor and its F-0043 worker (account A's existing SovereignWeb-Site access; no collaborator entry). DINIS_WORDS_IN_INFRA_SESSION"
+     }
+   ]
+ }
+diff --git a/policy/abp.json b/policy/abp.json
+index 67f8267..4e972c6 100644
+--- a/policy/abp.json
++++ b/policy/abp.json
+@@ -577,7 +577,8 @@
+           "SovereignWeb-Site/Site__Delivery__F-0036__Predictions-2027",
+           "SovereignWeb-Site/Site__Delivery__F-0042__ChatGPT-Blender",
+           "SovereignWeb-Site/Site__Delivery__F-0041__Healthcare-GTM-Videos",
+-          "SovereignWeb-Site/Site__Delivery__F-0038__Portugal-by-Region"
++          "SovereignWeb-Site/Site__Delivery__F-0038__Portugal-by-Region",
++          "SovereignWeb-Site/Site__Delivery__F-0043__Past-Dev"
+         ],
+         "renames": [
+           {

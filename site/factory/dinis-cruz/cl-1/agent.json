@@ -19,8 +19,8 @@
     "home": "SovereignWebsite/Site__Agent__Infra (dev), this area",
     "project": "SovereignWebsite/SovereignWebsite__IaC (dev): push, attached 15 Dec on Dinis's yes in this session; key 9d7147c"
   },
-  "state": "working: reactive, nothing in flight",
-  "updated": "2026-12-17T11:22Z",
+  "state": "waiting on Dinis (F-0043)",
+  "updated": "2026-12-17T11:24Z",
   "waiting_on": [
     {
       "what": "sovereignweb.org Route 53 zone id for IaC DNS apply",
@@ -28,9 +28,9 @@
       "since": "2026-12-15T17:29Z"
     },
     {
-      "what": "F-number, exact name and push grantee for the past.dev delivery repository",
-      "who": "cl-1.services.conductor",
-      "since": "2026-12-17T11:21Z"
+      "what": "yes to create SovereignWeb-Site/Site__Delivery__F-0043__Past-Dev (touches .github/ and policy/ in IaC)",
+      "who": "Dinis Cruz, in session_018yvwtP6KZ3Hta8JhYp8QYf",
+      "since": "2026-12-17T11:24Z"
     }
   ],
   "read_next": [

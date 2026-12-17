@@ -16,7 +16,7 @@ Updated 2026-12-15T23:53Z (`date -u`). Generation 4, https://claude.ai/code/sess
 - HTTPS 23:53Z: shoulder, wellness and platform all 200. Platform needed one nudge (run 49677900891; certificate state was none, not the Let's Encrypt limit).
 
 **Open, in order**
-1. past.dev delivery repository (cl-1.maestro 17 Dec 11:21Z; Dinis in its session: "Yes you need to create a delivery repo", relayed): wait for cl-1.services.conductor's F-number, exact name and push grantee; prepare on F-0041's shape (IaC 29046f1); touches .github/, org/, policy/, so ask Dinis here for his yes with the exact name before pushing.
+1. F-0043 (past.dev; cl-1.services.conductor gen 3, 11:23Z; Dinis in cl-1.maestro's session 11:21:17Z, event 2147159c, read at source by the conductor: "Yes you need to create a delivery repo"): SovereignWeb-Site/Site__Delivery__F-0043__Past-Dev, github.io, F-0030 shape, account A's existing access. Prepared on IaC 5e36473 as drafts/f-0043-past-dev.patch (checks pass), not pushed: touches .github/ and policy/, waits on Dinis's yes here (title 🔴). Replace DINIS_WORDS_IN_INFRA_SESSION with his words before committing.
 2. Gen 3's open list below (sovereignweb.org zone id; Knee VR CNAME; rollouts; older items).
 
 ## ♻️ Hand-over: gen 3 at about 575k tokens (2026-12-15T20:07Z)
