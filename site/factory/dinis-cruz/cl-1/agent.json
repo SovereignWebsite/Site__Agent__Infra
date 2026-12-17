@@ -20,12 +20,17 @@
     "project": "SovereignWebsite/SovereignWebsite__IaC (dev): push, attached 15 Dec on Dinis's yes in this session; key 9d7147c"
   },
   "state": "working: reactive, nothing in flight",
-  "updated": "2026-12-15T23:53Z",
+  "updated": "2026-12-17T11:22Z",
   "waiting_on": [
     {
       "what": "sovereignweb.org Route 53 zone id for IaC DNS apply",
       "who": "Dinis Cruz (AWS access)",
       "since": "2026-12-15T17:29Z"
+    },
+    {
+      "what": "F-number, exact name and push grantee for the past.dev delivery repository",
+      "who": "cl-1.services.conductor",
+      "since": "2026-12-17T11:21Z"
     }
   ],
   "read_next": [
