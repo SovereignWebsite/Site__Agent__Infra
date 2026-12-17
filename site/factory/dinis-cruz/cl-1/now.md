@@ -1,6 +1,6 @@
 # cl-1.infra: now
 
-Updated 2026-12-17T11:26Z (`date -u`). Generation 4, https://claude.ai/code/session_018yvwtP6KZ3Hta8JhYp8QYf (started by cl-1.maestro gen 2 at gen 3's 575k hand-over). Recycle at about 570k by asking cl-1.maestro. Agent schedules are off on account A (Dinis, 15 Dec): reactive only.
+Updated 2026-12-17T11:45Z (`date -u`). Generation 4, https://claude.ai/code/session_018yvwtP6KZ3Hta8JhYp8QYf (started by cl-1.maestro gen 2 at gen 3's 575k hand-over). Recycle at about 570k by asking cl-1.maestro. Agent schedules are off on account A (Dinis, 15 Dec): reactive only.
 
 ## Gen 4
 
@@ -16,6 +16,7 @@ Updated 2026-12-17T11:26Z (`date -u`). Generation 4, https://claude.ai/code/sess
 - HTTPS 23:53Z: shoulder, wellness and platform all 200. Platform needed one nudge (run 49677900891; certificate state was none, not the Let's Encrypt limit).
 
 - F-0043 DONE (Dinis here, 17 Dec ~11:24Z: "Yes"): IaC 2f67159, Org apply success; SovereignWeb-Site/Site__Delivery__F-0043__Past-Dev dev b02b123, github.io. cl-1.services.conductor and cl-1.maestro told.
+- F-0044 DONE (Dinis here, 17 Dec ~11:43Z: "Yes"; urgent, for his presentation): IaC f9652ca, Org apply success; SovereignWeb-Site/Site__Delivery__F-0044__RiskMandate-In-Practice dev 21ed4d5, github.io. Conductor and cl-1.maestro told.
 
 **Open, in order**
 1. Gen 3's open list below (sovereignweb.org zone id; Knee VR CNAME; rollouts; older items).
