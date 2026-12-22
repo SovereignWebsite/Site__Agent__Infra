@@ -20,7 +20,7 @@
     "project": "SovereignWebsite/SovereignWebsite__IaC (dev): push, attached 15 Dec on Dinis's yes in this session; key 9d7147c"
   },
   "state": "working: reactive",
-  "updated": "2026-12-22T17:06Z",
+  "updated": "2026-12-22T23:09Z",
   "waiting_on": [
     {
       "what": "sovereignweb.org Route 53 zone id for IaC DNS apply",
@@ -28,7 +28,7 @@
       "since": "2026-12-15T17:29Z"
     },
     {
-      "what": "Dinis sets Issues__Send issues to Collaborators only in the web settings (no API)",
+      "what": "Dinis sets Issues__Send issues to Collaborators only in the web settings (no API); and switches on private vulnerability reporting (the API write is refused by this session's proxy)",
       "who": "Dinis Cruz",
       "since": "2026-12-22T17:06Z"
     }
