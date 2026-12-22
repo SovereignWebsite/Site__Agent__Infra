@@ -19,8 +19,8 @@
     "home": "SovereignWebsite/Site__Agent__Infra (dev), this area",
     "project": "SovereignWebsite/SovereignWebsite__IaC (dev): push, attached 15 Dec on Dinis's yes in this session; key 9d7147c"
   },
-  "state": "waiting on Dinis (cl-1.send.conductor's four items)",
-  "updated": "2026-12-22T14:50Z",
+  "state": "working: reactive",
+  "updated": "2026-12-22T17:06Z",
   "waiting_on": [
     {
       "what": "sovereignweb.org Route 53 zone id for IaC DNS apply",
@@ -28,9 +28,9 @@
       "since": "2026-12-15T17:29Z"
     },
     {
-      "what": "yes for Issues__Send collaborators-only, Issues__Send Pages, GitHub-Issues-FS repository, reusable release workflow",
-      "who": "Dinis Cruz, in session_018yvwtP6KZ3Hta8JhYp8QYf",
-      "since": "2026-12-22T14:14Z"
+      "what": "Dinis sets Issues__Send issues to Collaborators only in the web settings (no API)",
+      "who": "Dinis Cruz",
+      "since": "2026-12-22T17:06Z"
     }
   ],
   "read_next": [
