@@ -20,7 +20,7 @@ Updated 2026-12-22T17:06Z (`date -u`). Generation 4, https://claude.ai/code/sess
 - Send conductor's items, Dinis here 22 Dec ~16:52Z: "Yes all four". IaC 9503811 (Issues__Send pages on; GitHub-Issues-FS created, dev ffca7fd) and e0f790c (reusable .github/workflows/release.yml, untested until send.sgit.ai uses it); Issues__Send a434c2f site.yml, run 51118073923 success, v0.1.0, https://sovereignwebsite.github.io/Issues__Send/ 200. Collaborators-only: not settable by API.
 
 **Open, in order**
-1. Issues__Send "Collaborators only": no REST field (GraphQL refused here), so Dinis sets it in the web settings himself; asked 17:06Z. Private vulnerability reporting (Dinis here 22 Dec: "Yes, switch on private vulnerability reporting for Issues__Send."): PUT refused by this session's proxy (403, 23:08Z), so Dinis sets it by hand too.
+1. Issues__Send "Collaborators only": no REST field (GraphQL refused here), so Dinis sets it in the web settings himself; asked 17:06Z. Private vulnerability reporting (Dinis here 22 Dec: "Yes, switch on private vulnerability reporting for Issues__Send."): PUT refused by this session's proxy (403, 23:08Z), so Dinis sets it by hand too. Other security features (Dinis 23:08Z: "Can you also switch on the other security features that we should have enabled for that repo?"): all off; secret scanning, push protection, Dependabot alerts and security updates, CodeQL default setup each refused by the proxy (403). Proposed: an Org apply step in IaC (the GitHub App can) for every public repository, on Dinis's word.
 2. Gen 3's open list below (sovereignweb.org zone id; Knee VR CNAME; rollouts; older items).
 
 ## ♻️ Hand-over: gen 3 at about 575k tokens (2026-12-15T20:07Z)
