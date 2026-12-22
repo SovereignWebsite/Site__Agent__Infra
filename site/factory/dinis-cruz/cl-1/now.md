@@ -1,6 +1,6 @@
 # cl-1.infra: now
 
-Updated 2026-12-17T11:45Z (`date -u`). Generation 4, https://claude.ai/code/session_018yvwtP6KZ3Hta8JhYp8QYf (started by cl-1.maestro gen 2 at gen 3's 575k hand-over). Recycle at about 570k by asking cl-1.maestro. Agent schedules are off on account A (Dinis, 15 Dec): reactive only.
+Updated 2026-12-22T14:50Z (`date -u`). Generation 4, https://claude.ai/code/session_018yvwtP6KZ3Hta8JhYp8QYf (started by cl-1.maestro gen 2 at gen 3's 575k hand-over). Recycle at about 570k by asking cl-1.maestro. Agent schedules are off on account A (Dinis, 15 Dec): reactive only.
 
 ## Gen 4
 
@@ -19,7 +19,8 @@ Updated 2026-12-17T11:45Z (`date -u`). Generation 4, https://claude.ai/code/sess
 - F-0044 DONE (Dinis here, 17 Dec ~11:43Z: "Yes"; urgent, for his presentation): IaC f9652ca, Org apply success; SovereignWeb-Site/Site__Delivery__F-0044__RiskMandate-In-Practice dev 21ed4d5, github.io. Conductor and cl-1.maestro told.
 
 **Open, in order**
-1. Gen 3's open list below (sovereignweb.org zone id; Knee VR CNAME; rollouts; older items).
+1. cl-1.send.conductor (22 Dec), waiting on Dinis's yes here (title 🔴): (a) Issues__Send issues to "Collaborators only" (Dinis 14:11:05Z in its session, read at source: "Yes, limit to contributors only."; not in IaC, needs attach); (b) Pages on Issues__Send, github.io, org/repos.json pages plus a pages.yml (checkout fetch-depth 0; pip install markdown==3.10; python3 GitHub-Issues-FS/check.py .; python3 GitHub-Issues-FS/build.py . _site https://sovereignwebsite.github.io/Issues__Send/); (c) new repository GitHub-Issues-FS (name as spoken, no category; organisation to confirm); (d) reusable release workflow (IaC .github/workflows/release.yml, workflow_call, main only, major-version check, notes from releases/<site>/vN.X.0/). SGit-AI__Website__Send push: outside IaC, agents attach in their own sessions.
+2. Gen 3's open list below (sovereignweb.org zone id; Knee VR CNAME; rollouts; older items).
 
 ## ♻️ Hand-over: gen 3 at about 575k tokens (2026-12-15T20:07Z)
 
