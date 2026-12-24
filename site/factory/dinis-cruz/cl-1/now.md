@@ -1,6 +1,6 @@
 # cl-1.infra: now
 
-Updated 2026-12-22T17:06Z (`date -u`). Generation 4, https://claude.ai/code/session_018yvwtP6KZ3Hta8JhYp8QYf (started by cl-1.maestro gen 2 at gen 3's 575k hand-over). Recycle at about 570k by asking cl-1.maestro. Agent schedules are off on account A (Dinis, 15 Dec): reactive only.
+Updated 2026-12-24T10:24Z (`date -u`). Generation 4, https://claude.ai/code/session_018yvwtP6KZ3Hta8JhYp8QYf (started by cl-1.maestro gen 2 at gen 3's 575k hand-over). Recycle at about 570k by asking cl-1.maestro. Agent schedules are off on account A (Dinis, 15 Dec): reactive only.
 
 ## Gen 4
 
@@ -20,7 +20,8 @@ Updated 2026-12-22T17:06Z (`date -u`). Generation 4, https://claude.ai/code/sess
 - Send conductor's items, Dinis here 22 Dec ~16:52Z: "Yes all four". IaC 9503811 (Issues__Send pages on; GitHub-Issues-FS created, dev ffca7fd) and e0f790c (reusable .github/workflows/release.yml, untested until send.sgit.ai uses it); Issues__Send a434c2f site.yml, run 51118073923 success, v0.1.0, https://sovereignwebsite.github.io/Issues__Send/ 200. Collaborators-only: not settable by API.
 
 **Open, in order**
-1. after-compact.sh area bug (cl-1.send.conductor, 23 Dec 19:18Z): the hook takes the first setup.json containing the session id anywhere, so a parent matches its child's "parent.session". Fix in the four IaC seed copies: match the top-level "session" field only. Seed change: waits on Dinis's word here. This home's own tools/after-compact.sh has the same line (22).
+1. Licence (cl-1.licence-to-operate gen 4, 24 Dec 10:23Z; carry-forward check Site__Agent__Licence-to-Operate cb8660a): answered with the 15 Dec ~22:58Z words (event id to be read at source by time) and the 570k basis (cl-1.maestro's gen 4 start prompt; below the 600k cap); asked cl-1.maestro to confirm the mark and route account C's review; JML review via cl-1.jml. No new work changes beyond today's until settled.
+2. after-compact.sh area bug (cl-1.send.conductor, 23 Dec 19:18Z): the hook takes the first setup.json containing the session id anywhere, so a parent matches its child's "parent.session". Fix in the four IaC seed copies: match the top-level "session" field only. Seed change: waits on Dinis's word here. This home's own tools/after-compact.sh has the same line (22).
 2. Issues__Send "Collaborators only": no REST field (GraphQL refused here), so Dinis sets it in the web settings himself; asked 17:06Z. Private vulnerability reporting (Dinis here 22 Dec: "Yes, switch on private vulnerability reporting for Issues__Send."): PUT refused by this session's proxy (403, 23:08Z), so Dinis sets it by hand too. Other security features (Dinis 23:08Z: "Can you also switch on the other security features that we should have enabled for that repo?"): all off; secret scanning, push protection, Dependabot alerts and security updates, CodeQL default setup each refused by the proxy (403). Proposed: an Org apply step in IaC (the GitHub App can) for every public repository, on Dinis's word.
 2. Gen 3's open list below (sovereignweb.org zone id; Knee VR CNAME; rollouts; older items).
 
