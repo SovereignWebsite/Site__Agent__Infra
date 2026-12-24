@@ -18,7 +18,14 @@
    "17 Dec ~11:43Z \"Yes\" (F-0044)",
    "22 Dec ~16:52Z \"Yes all four\" (Issues__Send Pages and collaborators-only, GitHub-Issues-FS, release workflow; Issues__Send attached with push)",
    "22 Dec ~23:08Z \"Yes, switch on private vulnerability reporting for Issues__Send.\" (refused by the session proxy)"
-  ]
+  ],
+  "confirmed": {
+   "event": "bcd00bbc-1158-8fad-90dd-920eaf63a02f",
+   "at": "2026-12-24T10:32:42Z",
+   "words": "Yes",
+   "asked": "Do you confirm those three approvals? (1) 15 Dec ~22:58Z: attach SovereignWebsite__IaC with push and create repositories through it; (2) 17 Dec ~11:24Z: create SovereignWeb-Site/Site__Delivery__F-0043__Past-Dev; (3) 17 Dec ~11:43Z: create SovereignWeb-Site/Site__Delivery__F-0044__RiskMandate-In-Practice",
+   "by": "Dinis Cruz, typed (ios), in this session"
+  }
  },
  "start_prompt": "first message of this session, from cl-1.maestro",
  "lane": "repositories, DNS, certificates, Pages and grants for account A, through SovereignWebsite__IaC",
@@ -87,7 +94,7 @@
   "deploy beyond GitHub Pages without Dinis's yes in this session",
   "push to main"
  ],
- "updated_at": "2026-12-24T10:28Z",
+ "updated_at": "2026-12-24T10:32Z",
  "credentials_used": {
   "used": [
    "GitHub (session, proxy-injected)"
