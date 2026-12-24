@@ -87,7 +87,7 @@
   "deploy beyond GitHub Pages without Dinis's yes in this session",
   "push to main"
  ],
- "updated_at": "2026-12-24T10:30Z",
+ "updated_at": "2026-12-24T10:28Z",
  "credentials_used": {
   "used": [
    "GitHub (session, proxy-injected)"
@@ -105,7 +105,7 @@
    "AWS_SECRET_ACCESS_KEY",
    "CLOUDSDK_AUTH_ACCESS_TOKEN"
   ],
-  "how": "placeholder test [ \"$VAR\" = proxy-injected ] on credential-like names, 24 Dec 2026 10:30Z; values never printed or read"
+  "how": "placeholder test [ \"$VAR\" = proxy-injected ] on credential-like names, 24 Dec 2026 10:27Z; values never printed or read"
  },
  "role_file": "role.md next to this file: Do, Never, Wrong session (naming owners; licence questions to cl-1.maestro, .agent-setup.md 5b.2)",
  "predecessor": {
