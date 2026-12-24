@@ -9,3 +9,9 @@
 5. Carry on from now.md "Open". If any step here is refused (for example the IaC push attach), set the title to 🔴 and tell cl-1.maestro at once (role.md, "When blocked").
 
 Gen 4: read now.md "♻️ Hand-over: gen 3" first. Gen 3 lesson (13 Dec): if this session's permission check refuses add_repo push on IaC, you cannot self-publish there, and here a self-publish may only ADD site/keys/<name>.json (a replacement fails the check). So the outgoing generation commits the successor's public key file in place of its own, signed by its own still-valid site key (af6e022, 53520bc). Ask for that before the outgoing session stops.
+
+## Key
+Each generation makes its own key with `bash tools/setup-signing.sh cl-1.infra@dinis <session-url>` and keeps the public JSON aside (git checkout the key file). Swap in place: the outgoing generation commits the successor's public key as site/keys/cl-1.infra.json and moves its own to site/keys/retired/cl-1.infra-gen<N>.json, signed by its own key, trailer "Agent: cl-1.infra@dinis" (a self-publish here may only add a file). In SovereignWebsite__IaC, the outgoing generation retires its team/keys.json entry with its own key; the successor self-publishes its entry (needs the IaC push attach, Dinis's yes in its session).
+
+## Recycle
+Mark 600k (Dinis, 11 Dec 2026, Site__Agent__Maestro CLAUDE.md, event fcfe734a). Ask cl-1.maestro to start the hand-over from about 570k. Before the mark: update now.md, agent.json and setup.json, do the key swap above, then tell cl-1.maestro.
