@@ -1,6 +1,6 @@
 # Restarting cl-1.infra
 
-♻️ Hand-over at about 570k tokens by asking cl-1.maestro (its start prompt for gen 4, 15 Dec 2026; earlier marks 600k, 380k, 250k/300k superseded). This home has the SessionStart compact hook (.claude/settings.json, tools/after-compact.sh). The successor is started by cl-1.maestro@dinis, which reads this file. Before the mark: update now.md, agent.json and setup.json, retire this key's IaC entry with this key, then tell cl-1.maestro.
+♻️ Recycle mark 600k (Dinis, 11 Dec 2026, Site__Agent__Maestro CLAUDE.md, event fcfe734a). Ask cl-1.maestro to start the hand-over from about 570k, so it is finished in time (cl-1.maestro, 24 Dec 2026). This home has the SessionStart compact hook (.claude/settings.json, tools/after-compact.sh). The successor is started by cl-1.maestro@dinis, which reads this file. Before the mark: update now.md, agent.json and setup.json, retire this key's IaC entry with this key, then tell cl-1.maestro.
 
 1. Read agent.json, setup.json, now.md and role.md here, and drafts/.
 2. Clone SovereignWebsite__IaC (dev) beside this repository; read its CLAUDE.md and requests/README.md.

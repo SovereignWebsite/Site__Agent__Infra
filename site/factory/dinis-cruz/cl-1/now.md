@@ -1,6 +1,6 @@
 # cl-1.infra: now
 
-Updated 2026-12-24T10:24Z (`date -u`). Generation 4, https://claude.ai/code/session_018yvwtP6KZ3Hta8JhYp8QYf (started by cl-1.maestro gen 2 at gen 3's 575k hand-over). Recycle at about 570k by asking cl-1.maestro. Agent schedules are off on account A (Dinis, 15 Dec): reactive only.
+Updated 2026-12-24T10:24Z (`date -u`). Generation 4, https://claude.ai/code/session_018yvwtP6KZ3Hta8JhYp8QYf (started by cl-1.maestro gen 2 at gen 3's 575k hand-over). Recycle mark 600k; ask cl-1.maestro to start the hand-over from about 570k. Agent schedules are off on account A (Dinis, 15 Dec): reactive only.
 
 ## Gen 4
 

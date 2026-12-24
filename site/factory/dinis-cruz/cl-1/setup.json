@@ -10,9 +10,15 @@
  },
  "started_at": "2026-12-15T20:09Z",
  "basis": {
-  "words": "Okay, yes, you need to attach that and you need to create those repositories.",
-  "where": "Dinis Cruz in this session (IaC push attach); started by cl-1.maestro gen 2 at gen 3's hand-over",
-  "when": "2026-12-15 ~22:58Z"
+  "words": "Yes, can you create those? A new one? Sorry, I'm confused. Oh, you generation 3. Okay, yes, you need to attach that and you need to create those repositories. If we don't have an elbow, can you also create one?",
+  "where": "Dinis Cruz, typed, in this session (https://claude.ai/code/session_018yvwtP6KZ3Hta8JhYp8QYf): the IaC push attach (SovereignWebsite__IaC) and creating repositories through it",
+  "when": "2026-12-15 ~22:58Z; event id not yet looked up (read at source by time)",
+  "later": [
+   "17 Dec ~11:24Z \"Yes\" (F-0043)",
+   "17 Dec ~11:43Z \"Yes\" (F-0044)",
+   "22 Dec ~16:52Z \"Yes all four\" (Issues__Send Pages and collaborators-only, GitHub-Issues-FS, release workflow; Issues__Send attached with push)",
+   "22 Dec ~23:08Z \"Yes, switch on private vulnerability reporting for Issues__Send.\" (refused by the session proxy)"
+  ]
  },
  "start_prompt": "first message of this session, from cl-1.maestro",
  "lane": "repositories, DNS, certificates, Pages and grants for account A, through SovereignWebsite__IaC",
@@ -32,6 +38,13 @@
    "access": "push",
    "push_needed": true,
    "checked": "6df0406"
+  },
+  {
+   "repo": "SovereignWebsite/Issues__Send",
+   "branch": "dev",
+   "role": "site.yml workflow (Pages, version)",
+   "access": "push",
+   "attached": "2026-12-22 on Dinis's \"Yes all four\""
   }
  ],
  "key": {
@@ -43,11 +56,12 @@
   "commit": "7493cfb (written by gen 3 at hand-over)"
  },
  "recycle": {
-  "mark": 570000,
-  "recycle_by": 570000,
+  "mark": 600000,
+  "recycle_by": 600000,
+  "start_handover_at": 570000,
   "handover_file": "restart.md",
   "successor_started_by": "cl-1.maestro@dinis",
-  "source": "cl-1.maestro's start prompt for gen 4, 15 Dec 2026: recycle at about 570k by asking it"
+  "source": "Dinis, 11 Dec 2026, Site__Agent__Maestro CLAUDE.md \"Recycle at 600k\" (event fcfe734a); cl-1.maestro, 24 Dec 2026 10:24Z: start the hand-over from about 570k by asking it, so it is finished in time (the 570k in gen 4's start prompt was cl-1.maestro's, not Dinis's)"
  },
  "title": "🟢 ▶️ 🏗️ cl-1.infra@dinis (gen 4)",
  "wake": "none: works when Dinis or a message wakes it",
@@ -70,7 +84,7 @@
   "deploy beyond GitHub Pages without Dinis's yes in this session",
   "push to main"
  ],
- "updated_at": "2026-12-15T23:00Z",
+ "updated_at": "2026-12-24T10:24Z",
  "credentials_used": {
   "used": [
    "GitHub (session)"
