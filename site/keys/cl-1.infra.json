@@ -13,5 +13,8 @@
     "fingerprint": "sha256:dfde35045da0ea8e",
     "signing_fingerprint": "sha256:069eff5b6753b86e"
   },
-  "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session."
+  "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session.",
+  "id": "cl-1-infra-sovereignwebsite-4",
+  "generation": 4,
+  "supersedes": "site/keys/retired/cl-1.infra-gen3.json (gen 3, signing sha256:c524b39285dbed41)"
 }
