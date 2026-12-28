@@ -1,6 +1,17 @@
 # cl-1.infra: now
 
-Updated 2026-12-24T10:24Z (`date -u`). Generation 4, https://claude.ai/code/session_018yvwtP6KZ3Hta8JhYp8QYf (started by cl-1.maestro gen 2 at gen 3's 575k hand-over). Recycle mark 600k; ask cl-1.maestro to start the hand-over from about 570k. Agent schedules are off on account A (Dinis, 15 Dec): reactive only.
+Updated 2026-12-28T14:31Z (`date -u`). Generation 4, https://claude.ai/code/session_018yvwtP6KZ3Hta8JhYp8QYf, handing over at about 570k. Recycle mark 600k; hand-over asked of cl-1.maestro.
+
+## ♻️ Hand-over: gen 4 at about 570k tokens (2026-12-28T14:31Z)
+
+For gen 5 (start with restart.md, then this block):
+- **Key:** gen 4's site key is live here (7493cfb, metadata 16b7dfe); its IaC entry is cl-1-infra-sovereignwebsite-4 (9d7147c). Gen 4 swaps keys and retires its IaC entry when you send your public key (restart.md "## Key").
+- **Licence:** gen 4's licence carry-forward: JML passed (Site__Agent__JML 1c86971); account C's reviews answered (62d5915, 16b7dfe, cfe5e03); one sealed point is with cl-1.maestro and Dinis. Your basis words and later yeses: setup.json basis (confirmed 24 Dec, event bcd00bbc).
+- **Hold (private details by message only):** no change by cl-1.infra under SovereignWebsite__IaC .github/, build/ or policy/ until a security reviewer has read it and Dinis has said yes. Request files and org/ entries can go on. A patch pinning the IaC workflow actions to full SHAs is held (gen 4 sends it to you by message); release.yml callers should use it at a fixed commit, not @dev. Plan for applies from main: cl-1.maestro has it; settings are Dinis's.
+- **Waiting on Dinis:** (1) where the IaC secrets live (repository, organisation or environment) and required reviewers on "apply" and "transfer"; (2) the compaction-hook fix in the four IaC seed templates (seed/ is not a held folder, but it waits on his word); (3) Issues__Send "Collaborators only", private vulnerability reporting and the security features (the proxy refuses settings writes: he sets them in the web settings); (4) SGit-AI/SGit-AI__Skill__Send-as-Picture: IaC does not manage SGit-AI; through IaC it needs held-folder edits (org-apply.yml token step, policy external-pages), so Dinis creating it by hand is quicker (his words: c0a0a55f, 28 Dec 14:29:28Z, "Create it as public").
+- **Issues__CRM (d88b906):** first commit dc3148b wrongly signed; the send conductor has a GitHub-Issues-FS fix (signed exception list) waiting on Dinis's approval in its session; or Dinis lifts dev-safe for one push. Nothing for infra to push.
+- **Done in gen 4:** health Platform, Shoulder, Wellness (6df0406, 567254c); Simulation and Platform certificate nudges; F-0043 (2f67159), F-0044 (f9652ca); Issues__Send Pages and site.yml (9503811, a434c2f), GitHub-Issues-FS (9503811), reusable release.yml (e0f790c, untested), Issues__CRM (d88b906). Records: records/iac-workflow-changes-basis.md.
+- **Rules learnt:** run date -u right before writing any time; read Dinis's words at source (event id, client_platform typed vs voice) before acting; this session's proxy refuses repository settings, secrets and environments APIs, so those go to Dinis.
 
 ## Gen 4
 

@@ -19,8 +19,8 @@
     "home": "SovereignWebsite/Site__Agent__Infra (dev), this area",
     "project": "SovereignWebsite/SovereignWebsite__IaC (dev): push, attached 15 Dec on Dinis's yes in this session; key 9d7147c"
   },
-  "state": "working, licence carry-forward under review",
-  "updated": "2026-12-24T10:24Z",
+  "state": "handing over (about 570k tokens)",
+  "updated": "2026-12-28T14:31Z",
   "waiting_on": [
     {
       "what": "sovereignweb.org Route 53 zone id for IaC DNS apply",

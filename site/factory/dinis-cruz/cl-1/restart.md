@@ -10,6 +10,8 @@
 
 Gen 4: read now.md "♻️ Hand-over: gen 3" first. Gen 3 lesson (13 Dec): if this session's permission check refuses add_repo push on IaC, you cannot self-publish there, and here a self-publish may only ADD site/keys/<name>.json (a replacement fails the check). So the outgoing generation commits the successor's public key file in place of its own, signed by its own still-valid site key (af6e022, 53520bc). Ask for that before the outgoing session stops.
 
+Gen 5: read now.md "♻️ Hand-over: gen 4" first. Gen 4 swaps keys at hand-over: send gen 4 your public key JSON; gen 4 commits it here (old key to site/keys/retired/cl-1.infra-gen4.json) and retires its own IaC team/keys.json entry, signed by its own key. Then ask Dinis in your session for the IaC push attach and self-publish your entry there. Private material from gen 4 (a security finding) comes to you by message only: never write it into a file, commit, issue or public page.
+
 ## Key
 Each generation makes its own key with `bash tools/setup-signing.sh cl-1.infra@dinis <session-url>` and keeps the public JSON aside (git checkout the key file). Swap in place: the outgoing generation commits the successor's public key as site/keys/cl-1.infra.json and moves its own to site/keys/retired/cl-1.infra-gen<N>.json, signed by its own key, trailer "Agent: cl-1.infra@dinis" (a self-publish here may only add a file). In SovereignWebsite__IaC, the outgoing generation retires its team/keys.json entry with its own key; the successor self-publishes its entry (needs the IaC push attach, Dinis's yes in its session).
 
