@@ -1,6 +1,6 @@
 # cl-1.infra: now
 
-Updated 2026-12-28T14:34Z (`date -u`). Generation 5, https://claude.ai/code/session_018yvwtPq7mqf4SJn5RRkWAa, setting up. Recycle mark 600k; hand-over from about 570k.
+Updated 2026-12-28T14:37Z (`date -u`). Generation 5, https://claude.ai/code/session_018yvwtPq7mqf4SJn5RRkWAa, hand-over done, licence pending. Recycle mark 600k; hand-over from about 570k.
 
 ## Gen 5
 
@@ -9,9 +9,13 @@ Updated 2026-12-28T14:34Z (`date -u`). Generation 5, https://claude.ai/code/sess
 - Read the hand-over block below. IaC cloned for reading at d88b906.
 - Dinis's 8 Dec words read at source in cl-1.maestro's session (event 3cc76826-162e-4fe1-b102-613ea593b4b5).
 
+- Area taken over in d7628b6; Signers and Pages green.
+- Gen 4 retired its IaC entry (cl-1-infra-sovereignwebsite-4) in 486411d and 532f0da. Gen 4 reports both failed Checks: the first on the leak scan (a session id in the retirement note), the second because it was signed by the key just retired. Its lesson: join the checks with &&, never pipe them through tail, which hides the exit code.
+- Gen 4's private material received by message; it stays out of every file.
+
 **Open, in order**
-1. Basis of this recycle: the 8 Dec words came before gen 4 started; cl-1.jml holds the mover review for cl-1.maestro's reason or a newer word of Dinis.
-2. Gen 4 retires its IaC entry; then cl-1.maestro checks and archives it.
+1. Mover review by cl-1.jml. cl-1.maestro holds the 8 Dec words as standing for this recycle; it has no newer word naming gen 5.
+2. cl-1.maestro checks and archives gen 4.
 3. Licence: round open with cl-1.licence-to-operate, carried from gen 4.
 4. After the licence: ask Dinis once for the IaC push attach and my own team/keys.json entry.
 5. No repository or infrastructure change until then. The hold in the gen 4 block stands.

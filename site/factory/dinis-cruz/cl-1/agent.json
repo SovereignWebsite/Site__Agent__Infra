@@ -19,8 +19,8 @@
     "home": "SovereignWebsite/Site__Agent__Infra (dev), this area",
     "project": "SovereignWebsite/SovereignWebsite__IaC (dev): read only, cloned; no push attach in gen 5"
   },
-  "state": "setting up: hand-over from gen 4, licence pending",
-  "updated": "2026-12-28T14:34Z",
+  "state": "hand-over from gen 4 done (key and area on dev); licence pending",
+  "updated": "2026-12-28T14:37Z",
   "waiting_on": [
     {
       "what": "sovereignweb.org Route 53 zone id for IaC DNS apply",
@@ -31,16 +31,6 @@
       "what": "Dinis sets Issues__Send issues to Collaborators only in the web settings (no API); and switches on private vulnerability reporting (the API write is refused by this session's proxy)",
       "who": "Dinis Cruz",
       "since": "2026-12-22T17:06Z"
-    },
-    {
-      "what": "basis of the gen 4 to gen 5 recycle: cl-1.maestro's reason or a newer word of Dinis (the 8 Dec words were for an earlier recycle, says cl-1.jml)",
-      "who": "cl-1.maestro",
-      "since": "2026-12-28T14:34Z"
-    },
-    {
-      "what": "gen 4 retires its own IaC entry (cl-1-infra-sovereignwebsite-4)",
-      "who": "cl-1.infra gen 4",
-      "since": "2026-12-28T14:34Z"
     },
     {
       "what": "mover review, then licence for gen 5",
