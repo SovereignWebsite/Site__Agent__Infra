@@ -20,7 +20,7 @@
     "project": "SovereignWebsite/SovereignWebsite__IaC (dev): read only, cloned; no push attach in gen 5"
   },
   "state": "hand-over from gen 4 done (key and area on dev); licence pending",
-  "updated": "2026-12-28T14:37Z",
+  "updated": "2026-12-28T14:40Z",
   "waiting_on": [
     {
       "what": "sovereignweb.org Route 53 zone id for IaC DNS apply",
@@ -33,8 +33,8 @@
       "since": "2026-12-22T17:06Z"
     },
     {
-      "what": "mover review, then licence for gen 5",
-      "who": "cl-1.jml, cl-1.licence-to-operate",
+      "what": "licence for gen 5 (mover check passed, Site__Agent__JML fe2ded2)",
+      "who": "cl-1.licence-to-operate",
       "since": "2026-12-28T14:34Z"
     }
   ],

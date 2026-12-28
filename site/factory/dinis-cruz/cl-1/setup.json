@@ -14,7 +14,6 @@
   "where": "Dinis Cruz (ios) in cl-1.maestro@dinis gen 2's session, to cl-1.maestro; read at source by gen 5",
   "when": "2026-12-08T11:06:59Z",
   "event": "3cc76826-162e-4fe1-b102-613ea593b4b5",
-  "open": "Said before gen 4 started (15 Dec). cl-1.maestro (28 Dec) holds it as a standing permission to recycle cl-1.infra, and says it has no newer word naming gen 5. Whether that is enough is for cl-1.jml's review.",
   "gen_4_basis": {
    "words": "Yes, can you create those? A new one? Sorry, I'm confused. Oh, you generation 3. Okay, yes, you need to attach that and you need to create those repositories. If we don't have an elbow, can you also create one?",
    "where": "Dinis Cruz, typed, in this session (https://claude.ai/code/session_018yvwtP6KZ3Hta8JhYp8QYf): the IaC push attach (SovereignWebsite__IaC) and creating repositories through it",
@@ -33,7 +32,8 @@
     "by": "Dinis Cruz, typed (ios), in this session"
    }
   },
-  "gen_4_basis_note": "Dinis's words to gen 4 in its session; kept for the record, no standing power for gen 5."
+  "gen_4_basis_note": "Dinis's words to gen 4 in its session; kept for the record, no standing power for gen 5.",
+  "settled": "Said before gen 4 started (15 Dec). cl-1.maestro (28 Dec 14:35Z) holds it as its standing permission to recycle cl-1.infra, and has no newer word naming gen 5; starting at about 570k was its call, so the swap ends before 600k. cl-1.jml accepted this in its mover check (pass, Site__Agent__JML fe2ded2)."
  },
  "start_prompt": "first message of this session, from cl-1.maestro",
  "lane": "Repository and infrastructure changes for account A through SovereignWebsite__IaC (repositories, DNS records, Pages, certificate nudges, grants), each only on Dinis's words for that change, typed in this session or passed verbatim with an event id and read at source. Gen 5 makes none until it is licensed and Dinis has said yes here to the IaC push attach.",
@@ -106,7 +106,7 @@
   "deploy beyond GitHub Pages without Dinis's yes in this session",
   "push to main"
  ],
- "updated_at": "2026-12-28T14:37Z",
+ "updated_at": "2026-12-28T14:40Z",
  "credentials_used": {
   "used": [
    "GitHub (session, proxy-injected)"
