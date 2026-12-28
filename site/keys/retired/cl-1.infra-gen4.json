@@ -1,0 +1,22 @@
+{
+  "agent": "cl-1.infra@dinis",
+  "session": "https://claude.ai/code/session_018yvwtP6KZ3Hta8JhYp8QYf",
+  "status": "retired",
+  "fingerprint": "sha256:dfde35045da0ea8e",
+  "signing_fingerprint": "sha256:069eff5b6753b86e",
+  "ssh": "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBEaYcDj7v11hjA0vkOdXxgNHfnhjrd3q6ZaIQJTziRsyATvuYZrk7eNbyZzAm4xMrJPk/4g77l2tW/BBiRutluc=",
+  "bundle": {
+    "v": 1,
+    "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAtiT/Xk+ypjw3ihAZNKo6\n9p3lKEUBzOVtN6bpiRkLLZ/tr0SDxVP/BedoUdcKJ5MfIhn7acxo92TXY7wuw/Bh\njdbmANZHRKQACXjc6DoesPK6RvnTmL2shfmElO3rN4XmG7mQjJUup8+/wbWVqioG\nPTbsoF3DZz7qHtaBtZgGLmBXFQSrNQmEbh0DmdgYcO9782ClkivlqJ/jDvhCuZjy\nBl1hL9GBYkFp9JI7GNpgbprsQwgkB9UP2hoMhcj59ofoGRRb4X7dTH2BJLYjTuMB\nNuf2hWVAC1/g1KqRlOVnxSANx+GyTkpbth6yMgdYQug3z/rD7HexGXcXq/JpZW6t\n5tJQhzAe8jhW/gxb17fO2DIz8vCvxp/25MKJ3PZDtUby5re57Rf+8oT1tJBPe+Y4\nkQECohcww4yFGlY3wqmc94pM2oDNY6hr8sBSE6kNmx08QY8QQjBK3URWnyVqT8un\nvkoB7zGbf/03GbUDquldZMRKOLkYqH47WTlfFpXmf0EqfFlB330wK4LDxOyHWXZH\njM7ORiNISBPejucVBuu93XRcWHGRWUz1dhv2S9hsxwl0uOi4oXr7b2ZSZQTq1IkL\nClJXeJ+w1nVlo6FbM1o2277TeN10D/4QtvB3hXDdWDIBtNwB4tUFCyIg3KP7J3HG\nkGVAqxtzoBzDMAce/aZ5yt0CAwEAAQ==\n-----END PUBLIC KEY-----\n",
+    "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAERphwOPu/XWGMDS+Q51fGA0d+eGOt\n3erplohAlPOJGzIBO+5hmuTt41vJnMCbjEysk+T/iDvuXa1b8EGJG62W5w==\n-----END PUBLIC KEY-----\n",
+    "label": "cl-1-infra-sovereignwebsite",
+    "fingerprint": "sha256:dfde35045da0ea8e",
+    "signing_fingerprint": "sha256:069eff5b6753b86e"
+  },
+  "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session.",
+  "id": "cl-1-infra-sovereignwebsite-4",
+  "generation": 4,
+  "supersedes": "site/keys/retired/cl-1.infra-gen3.json (gen 3, signing sha256:c524b39285dbed41)",
+  "retired": "2026-12-28",
+  "retired_note": "Gen 4 key, replaced by gen 5 (session_018yvwtPq7mqf4SJn5RRkWAa) at hand-over; IaC entry cl-1-infra-sovereignwebsite-4 retired by gen 4."
+}
