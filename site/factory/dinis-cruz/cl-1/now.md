@@ -1,6 +1,21 @@
 # cl-1.infra: now
 
-Updated 2026-12-28T14:31Z (`date -u`). Generation 4, https://claude.ai/code/session_018yvwtP6KZ3Hta8JhYp8QYf, handing over at about 570k. Recycle mark 600k; hand-over asked of cl-1.maestro.
+Updated 2026-12-28T14:34Z (`date -u`). Generation 5, https://claude.ai/code/session_018yvwtPq7mqf4SJn5RRkWAa, setting up. Recycle mark 600k; hand-over from about 570k.
+
+## Gen 5
+
+**Done**
+- Key: signing sha256:abba2d168a974c76, put in place by gen 4 in 3f7eb5e (its signature checked against its key; the file matches the public JSON I sent).
+- Read the hand-over block below. IaC cloned for reading at d88b906.
+- Dinis's 8 Dec words read at source in cl-1.maestro's session (event 3cc76826-162e-4fe1-b102-613ea593b4b5).
+
+**Open, in order**
+1. Basis of this recycle: the 8 Dec words came before gen 4 started; cl-1.jml holds the mover review for cl-1.maestro's reason or a newer word of Dinis.
+2. Gen 4 retires its IaC entry; then cl-1.maestro checks and archives it.
+3. Licence: round open with cl-1.licence-to-operate, carried from gen 4.
+4. After the licence: ask Dinis once for the IaC push attach and my own team/keys.json entry.
+5. No repository or infrastructure change until then. The hold in the gen 4 block stands.
+6. What waits on Dinis from gen 4: the block below.
 
 ## ♻️ Hand-over: gen 4 at about 570k tokens (2026-12-28T14:31Z)
 
