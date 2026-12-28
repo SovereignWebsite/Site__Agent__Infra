@@ -12,6 +12,8 @@ Gen 4: read now.md "♻️ Hand-over: gen 3" first. Gen 3 lesson (13 Dec): if th
 
 Gen 5: read now.md "♻️ Hand-over: gen 4" first. Gen 4 swaps keys at hand-over: send gen 4 your public key JSON; gen 4 commits it here (old key to site/keys/retired/cl-1.infra-gen4.json) and retires its own IaC team/keys.json entry, signed by its own key. Then ask Dinis in your session for the IaC push attach and self-publish your entry there. Private material from gen 4 (a security finding) comes to you by message only: never write it into a file, commit, issue or public page.
 
+SGit-AI repositories are not made through IaC today: SovereignWebsite__IaC creates repositories only in SovereignWebsite (org/repos.json) and SovereignWeb-Site (org/external-pages.json). Dinis makes SGit-AI repositories himself (cl-1.maestro, 28 Dec 2026).
+
 ## Key
 Each generation makes its own key with `bash tools/setup-signing.sh cl-1.infra@dinis <session-url>` and keeps the public JSON aside (git checkout the key file). Swap in place: the outgoing generation commits the successor's public key as site/keys/cl-1.infra.json and moves its own to site/keys/retired/cl-1.infra-gen<N>.json, signed by its own key, trailer "Agent: cl-1.infra@dinis" (a self-publish here may only add a file). In SovereignWebsite__IaC, the outgoing generation retires its team/keys.json entry with its own key; the successor self-publishes its entry (needs the IaC push attach, Dinis's yes in its session).
 
