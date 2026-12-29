@@ -1,6 +1,6 @@
 # cl-1.infra: now
 
-Updated 2026-12-29T23:49Z (`date -u`). Generation 5, https://claude.ai/code/session_018yvwtPq7mqf4SJn5RRkWAa, licensed (narrow scope). Licence: https://github.com/SovereignWebsite/Site__Agent__Infra/blob/dev/site/factory/dinis-cruz/cl-1/licence/licence.json. Recycle mark 600k; hand-over from about 570k.
+Updated 2026-12-29T23:59Z (`date -u`). Generation 5, https://claude.ai/code/session_018yvwtPq7mqf4SJn5RRkWAa, licensed (narrow scope). Licence: https://github.com/SovereignWebsite/Site__Agent__Infra/blob/dev/site/factory/dinis-cruz/cl-1/licence/licence.json. Recycle mark 600k; hand-over from about 570k.
 
 ## Gen 5
 
@@ -38,7 +38,7 @@ Updated 2026-12-29T23:49Z (`date -u`). Generation 5, https://claude.ai/code/sess
 
 **Skills site (29 Dec)**
 - Dinis here, 23:42:50Z (event 68231f98-10fe-80d8-baea-b23008768708): "Yes create a skills site in sovereign web.site", after the question that named Site__Skills, skills.sovereignweb.site and the keeper cl-1.send.tools@dinis.
-- Pushed 23:46Z: IaC 07a074c (drafts/skills-home.patch). Security's yes: cl-1.security.semgrep, 23:44Z. Amendment 02e8af7. Repository Site__Skills, dev d172249. HTTPS was still pending when this was written.
+- Pushed 23:46Z: IaC 07a074c (drafts/skills-home.patch). Security's yes: cl-1.security.semgrep, 23:44Z. Amendment 02e8af7. Repository Site__Skills, dev d172249. No certificate after ten minutes (state none), so the one allowed nudge was sent at 23:57Z (Org apply run 52641378077).
 
 **Certificate of uk-driving-test.tool.sovereignweb.site (29 Dec)**
 - Dinis here, 23:42:08Z (event 49459096-d48b-8840-a6d5-e505f6eda72b): "Yes can you nudge it, it should work now". Amendment 729f54a: one nudge only.
@@ -47,7 +47,7 @@ Updated 2026-12-29T23:49Z (`date -u`). Generation 5, https://claude.ai/code/sess
 
 **Skills team and two Agile Cells (29 Dec)**
 - Dinis here, 23:48:50Z (event 438559d0-322c-82ba-b0c5-e98255288673): "Yes create those repos for skiils and missing agile cells"; first asked in cl-1.maestro's session, 23:45:04Z (event 82f2b35d-61a7-8bcd-bd92-275a833d62f2).
-- The change is drafts/skills-team-and-cells.patch, on IaC 07a074c: Issues__Skills, AgileCell__Product__RiskMandate, AgileCell__Service__Skills ("Service" is my choice, on the pattern of the Health cell). Not pushed: waits for the licence amendment.
+- Pushed 23:54Z: IaC 199f61a (drafts/skills-team-and-cells.patch), amendment e62f92c; all runs green. Created: Issues__Skills 1be186d, AgileCell__Product__RiskMandate f45f8d7, AgileCell__Service__Skills e643d9b. "Service" is cl-1.maestro's and my choice, on the pattern of the Health cell. Keepers told (cl-1.rm.conductor, cl-1.skills.conductor).
 
 **Open, in order**
 1. Mover review: passed (cl-1.jml, Site__Agent__JML fe2ded2); it accepted the 8 Dec words as cl-1.maestro's standing permission.

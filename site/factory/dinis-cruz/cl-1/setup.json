@@ -70,6 +70,12 @@
     "where": "Dinis Cruz, in this session",
     "when": "2026-12-29T23:42:50Z",
     "event": "68231f98-10fe-80d8-baea-b23008768708"
+   },
+   {
+    "words": "Yes create those repos for skiils and missing agile cells",
+    "where": "Dinis Cruz, in this session",
+    "when": "2026-12-29T23:48:50Z",
+    "event": "438559d0-322c-82ba-b0c5-e98255288673"
    }
   ]
  },
@@ -90,7 +96,7 @@
    "role": "requests, org, DNS, team/keys.json",
    "access": "push (attached 29 Dec; each push needs Dinis's yes and a licence amendment)",
    "push_needed": true,
-   "checked": "07a074c"
+   "checked": "199f61a"
   },
   {
    "repo": "SovereignWebsite/Issues__Send",
@@ -135,8 +141,8 @@
  },
  "licence": {
   "file": "licence/licence.json",
-  "commit": "Site__Agent__Maestro__Claude__1 02e8af7 (issued ba3c959)",
-  "state": "licensed with conditions, narrow scope, amended 29 Dec 2026 for the six Site__Tool__* repositories, Site__Tool, Issues__RiskMandate, one certificate nudge and Site__Skills"
+  "commit": "Site__Agent__Maestro__Claude__1 e62f92c (issued ba3c959)",
+  "state": "licensed with conditions, narrow scope, amended job by job on 29 Dec 2026 (licence/licence.json, \"amended\")"
  },
  "never": [
   "create a private repository (standing condition 8.1: every repository I create is public; the request schema and Org apply never make one private)",
@@ -144,7 +150,7 @@
   "deploy beyond GitHub Pages without Dinis's yes in this session",
   "push to main"
  ],
- "updated_at": "2026-12-29T23:47Z",
+ "updated_at": "2026-12-29T23:59Z",
  "credentials_used": {
   "used": [
    "GitHub (session, proxy-injected)"
