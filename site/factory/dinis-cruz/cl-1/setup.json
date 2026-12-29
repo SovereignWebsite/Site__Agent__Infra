@@ -58,6 +58,18 @@
     "where": "Dinis Cruz, in this session (Issues__RiskMandate, public)",
     "when": "2026-12-29T23:27:08Z",
     "event": "81ac8daf-25e9-85b0-af66-98fadeecc8e4"
+   },
+   {
+    "words": "Yes can you nudge it, it should work now",
+    "where": "Dinis Cruz, in this session (certificate of uk-driving-test.tool.sovereignweb.site)",
+    "when": "2026-12-29T23:42:08Z",
+    "event": "49459096-d48b-8840-a6d5-e505f6eda72b"
+   },
+   {
+    "words": "Yes create a skills site in sovereign web.site",
+    "where": "Dinis Cruz, in this session",
+    "when": "2026-12-29T23:42:50Z",
+    "event": "68231f98-10fe-80d8-baea-b23008768708"
    }
   ]
  },
@@ -78,7 +90,7 @@
    "role": "requests, org, DNS, team/keys.json",
    "access": "push (attached 29 Dec; each push needs Dinis's yes and a licence amendment)",
    "push_needed": true,
-   "checked": "7f5f4f9"
+   "checked": "07a074c"
   },
   {
    "repo": "SovereignWebsite/Issues__Send",
@@ -123,8 +135,8 @@
  },
  "licence": {
   "file": "licence/licence.json",
-  "commit": "Site__Agent__Maestro__Claude__1 019cee3 (issued ba3c959)",
-  "state": "licensed with conditions, narrow scope, amended 29 Dec 2026 for the six Site__Tool__* repositories, Site__Tool and Issues__RiskMandate"
+  "commit": "Site__Agent__Maestro__Claude__1 02e8af7 (issued ba3c959)",
+  "state": "licensed with conditions, narrow scope, amended 29 Dec 2026 for the six Site__Tool__* repositories, Site__Tool, Issues__RiskMandate, one certificate nudge and Site__Skills"
  },
  "never": [
   "create a private repository (standing condition 8.1: every repository I create is public; the request schema and Org apply never make one private)",
@@ -132,7 +144,7 @@
   "deploy beyond GitHub Pages without Dinis's yes in this session",
   "push to main"
  ],
- "updated_at": "2026-12-29T23:29Z",
+ "updated_at": "2026-12-29T23:47Z",
  "credentials_used": {
   "used": [
    "GitHub (session, proxy-injected)"
