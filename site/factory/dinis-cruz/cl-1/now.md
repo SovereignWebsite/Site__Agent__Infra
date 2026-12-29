@@ -1,6 +1,6 @@
 # cl-1.infra: now
 
-Updated 2026-12-29T14:52Z (`date -u`). Generation 5, https://claude.ai/code/session_018yvwtPq7mqf4SJn5RRkWAa, hand-over done, licence pending. Recycle mark 600k; hand-over from about 570k.
+Updated 2026-12-29T14:53Z (`date -u`). Generation 5, https://claude.ai/code/session_018yvwtPq7mqf4SJn5RRkWAa, hand-over done, licence pending. Recycle mark 600k; hand-over from about 570k.
 
 ## Gen 5
 
@@ -13,9 +13,9 @@ Updated 2026-12-29T14:52Z (`date -u`). Generation 5, https://claude.ai/code/sess
 - Gen 4 retired its IaC entry (cl-1-infra-sovereignwebsite-4) in 486411d and 532f0da. Gen 4 reports both failed Checks: the first on the leak scan (a session id in the retirement note), the second because it was signed by the key just retired. Its lesson: join the checks with &&, never pipe them through tail, which hides the exit code.
 - Gen 4's private material received by message; it stays out of every file.
 
-**Blocked (29 Dec)**
+**Routed elsewhere (29 Dec)**
 - Six repositories asked by cl-1.send.tools: Site__Tool__Kit, Video-Recorder, Images, Transcribe, LLM, Narrated-Review. Dinis typed "Create all six" in its session (29 Dec 14:49:06Z, event a6056008-5245-479e-9d2e-264c021c2d51, read at source). Request files: Site__Agent__Conductor d266f19; they load without errors in a scratch copy of IaC b38bf54.
-- Not done: the licence is not issued and its draft covers no IaC push or new repository, and there is no IaC push attach. cl-1.maestro and cl-1.send.tools told.
+- Not done by me: the licence is not issued and its draft covers no IaC push or new repository, and there is no IaC push attach. cl-1.maestro routed it to cl-2.infra through b.maestro (cl-8 if account B cannot); nothing left here.
 - Certificate count for this week unknown: Cert Spotter answered 503 on four tries at about 14:51Z.
 
 **Open, in order**
