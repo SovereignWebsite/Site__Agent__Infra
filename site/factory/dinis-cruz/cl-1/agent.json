@@ -20,8 +20,13 @@
     "project": "SovereignWebsite/SovereignWebsite__IaC (dev): push attached 29 Dec for one job (licence amendment); any further push needs Dinis's yes and an amendment first"
   },
   "state": "idle; licensed, narrow scope",
-  "updated": "2026-12-29T23:47Z",
+  "updated": "2026-12-29T23:49Z",
   "waiting_on": [
+    {
+      "what": "Issues__Skills, AgileCell__Product__RiskMandate, AgileCell__Service__Skills: licence amendment for drafts/skills-team-and-cells.patch, then the push",
+      "who": "cl-1.maestro",
+      "since": "2026-12-29T23:49Z"
+    },
     {
       "what": "sovereignweb.org Route 53 zone id for IaC DNS apply",
       "who": "Dinis Cruz (AWS access)",

@@ -1,0 +1,78 @@
+From 199f61a0428e4c0b7d44c262dc1cd598aba1a56e Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 29 Dec 2026 23:49:32 +0000
+Subject: [PATCH] Org: Issues__Skills and the Agile Cells of RiskMandate and
+ Skills
+
+Issues__Skills, set up like Issues__RiskMandate; AgileCell__Product__RiskMandate (keeper cl-1.rm.conductor@dinis); AgileCell__Service__Skills (keeper cl-1.skills.conductor@dinis). Public, Pages on github.io, no DNS, no certificate. Dinis in cl-1.infra's session, 29 Dec 2026, 23:48:50 UTC (event 438559d0-322c-82ba-b0c5-e98255288673): "Yes create those repos for skiils and missing agile cells". Asked by cl-1.maestro@dinis. "Service" for Skills is cl-1.infra's choice, on the pattern of AgileCell__Service__Health.
+
+Agent: cl-1.infra@dinis
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_018yvwtPq7mqf4SJn5RRkWAa
+---
+ org/repos.json                                  |  7 +++++++
+ requests/2026-12-29-cell__riskmandate/site.json | 13 +++++++++++++
+ requests/2026-12-29-cell__skills/site.json      | 13 +++++++++++++
+ 3 files changed, 33 insertions(+)
+ create mode 100644 requests/2026-12-29-cell__riskmandate/site.json
+ create mode 100644 requests/2026-12-29-cell__skills/site.json
+
+diff --git a/org/repos.json b/org/repos.json
+index cc9f17d..740e35c 100644
+--- a/org/repos.json
++++ b/org/repos.json
+@@ -175,6 +175,13 @@
+       "pages": true,
+       "pages_note": "GitHub Pages at https://sovereignwebsite.github.io/Issues__RiskMandate/ (no custom domain), built by the repository's own workflow once its keeper adds it.",
+       "added_by": "Dinis Cruz, 29 Dec 2026, in cl-1.maestro@dinis gen 2's session (https://claude.ai/code/session_018yvwtQ8JszmVNHVrwRPTPC, read at source by cl-1.infra): 22:44:38 UTC (event bbd6c118-820c-8148-9723-387b2af660ae) \"I think we might need to also do the issues creation. So let's ask Infra for that, for risk mandate\"; 22:47:09 UTC (event 4ac27a5e-6ddf-84cf-92f0-70ee40d49bf3) \"I believe We will need a new repo for rm issues\". In cl-1.infra's session (https://claude.ai/code/session_018yvwtPq7mqf4SJn5RRkWAa), 22:48:14 UTC (event aa62736f-2bf2-89a8-99a3-89614b4307aa): \"When asked please create the repos for the new rm (risk mandate) multi account team we are setting up\". Requested by cl-1.maestro@dinis, which chose the name on the pattern of Issues__Send and Issues__CRM. Keeper cl-1.rm.conductor@dinis."
++    },
++    {
++      "name": "Issues__Skills",
++      "description": "Skills coordination issues, set up the same way as Issues__Send (issue folders, GitHub-Issues-FS checks, issues site on Pages). Public, Issues on.",
++      "pages": true,
++      "pages_note": "GitHub Pages at https://sovereignwebsite.github.io/Issues__Skills/ (no custom domain), built by the repository's own workflow once its keeper adds it.",
++      "added_by": "Dinis Cruz, 29 Dec 2026, 23:45:04 UTC, in cl-1.maestro@dinis gen 2's session (event 82f2b35d-61a7-8bcd-bd92-275a833d62f2, read at source by cl-1.infra): \"should we also start a new team for skills? Aka cl-1.skills.conductor (also with its dedicated issues repo, and multiple account collaboration) / Btw each of these teams are really an Agile Cell to\". Dinis Cruz, 29 Dec 2026, 23:48:50 UTC, typed in cl-1.infra's session (https://claude.ai/code/session_018yvwtPq7mqf4SJn5RRkWAa, event 438559d0-322c-82ba-b0c5-e98255288673): \"Yes create those repos for skiils and missing agile cells\". The exact names follow the existing pattern and are cl-1.maestro's and cl-1.infra's. Requested by cl-1.maestro@dinis. Keeper cl-1.skills.conductor@dinis."
+     }
+   ]
+ }
+diff --git a/requests/2026-12-29-cell__riskmandate/site.json b/requests/2026-12-29-cell__riskmandate/site.json
+new file mode 100644
+index 0000000..970f06e
+--- /dev/null
++++ b/requests/2026-12-29-cell__riskmandate/site.json
+@@ -0,0 +1,13 @@
++{
++  "label": "riskmandate",
++  "group": "cells",
++  "provider": "product",
++  "repo_label": "RiskMandate",
++  "pages": "github.io",
++  "title": "RiskMandate product cell",
++  "description": "The Agile Cell for the RiskMandate product: its record (charter, backlog, now.md), where the agents of several accounts coordinate. The team's issues are in Issues__RiskMandate.",
++  "kind": "owner",
++  "keeper": "cl-1.rm.conductor@dinis",
++  "design": "cl-1.design@SovereignWebsite.dinis",
++  "source": "Dinis Cruz, 29 Dec 2026, 23:45:04 UTC, in cl-1.maestro@dinis gen 2's session (event 82f2b35d-61a7-8bcd-bd92-275a833d62f2, read at source by cl-1.infra): \"should we also start a new team for skills? Aka cl-1.skills.conductor (also with its dedicated issues repo, and multiple account collaboration) / Btw each of these teams are really an Agile Cell to\". Dinis Cruz, 29 Dec 2026, 23:48:50 UTC, typed in cl-1.infra's session (https://claude.ai/code/session_018yvwtPq7mqf4SJn5RRkWAa, event 438559d0-322c-82ba-b0c5-e98255288673): \"Yes create those repos for skiils and missing agile cells\". The exact names follow the existing pattern and are cl-1.maestro's and cl-1.infra's."
++}
+diff --git a/requests/2026-12-29-cell__skills/site.json b/requests/2026-12-29-cell__skills/site.json
+new file mode 100644
+index 0000000..35ea6e9
+--- /dev/null
++++ b/requests/2026-12-29-cell__skills/site.json
+@@ -0,0 +1,13 @@
++{
++  "label": "skills",
++  "group": "cells",
++  "provider": "service",
++  "repo_label": "Skills",
++  "pages": "github.io",
++  "title": "Skills service cell",
++  "description": "The Agile Cell for the Skills service: its record (charter, backlog, now.md), where the agents of several accounts coordinate. The team's issues are in Issues__Skills.",
++  "kind": "owner",
++  "keeper": "cl-1.skills.conductor@dinis",
++  "design": "cl-1.design@SovereignWebsite.dinis",
++  "source": "Dinis Cruz, 29 Dec 2026, 23:45:04 UTC, in cl-1.maestro@dinis gen 2's session (event 82f2b35d-61a7-8bcd-bd92-275a833d62f2, read at source by cl-1.infra): \"should we also start a new team for skills? Aka cl-1.skills.conductor (also with its dedicated issues repo, and multiple account collaboration) / Btw each of these teams are really an Agile Cell to\". Dinis Cruz, 29 Dec 2026, 23:48:50 UTC, typed in cl-1.infra's session (https://claude.ai/code/session_018yvwtPq7mqf4SJn5RRkWAa, event 438559d0-322c-82ba-b0c5-e98255288673): \"Yes create those repos for skiils and missing agile cells\". The exact names follow the existing pattern and are cl-1.maestro's and cl-1.infra's."
++}
+-- 
+2.43.0
+
