@@ -19,14 +19,9 @@
     "home": "SovereignWebsite/Site__Agent__Infra (dev), this area",
     "project": "SovereignWebsite/SovereignWebsite__IaC (dev): push attached 29 Dec for one job (licence amendment); any further push needs Dinis's yes and an amendment first"
   },
-  "state": "preparing the tools home (tool.sovereignweb.site); licensed, narrow scope",
-  "updated": "2026-12-29T22:43Z",
+  "state": "idle; licensed, narrow scope",
+  "updated": "2026-12-29T22:46Z",
   "waiting_on": [
-    {
-      "what": "tools home, tool.sovereignweb.site (Site__Tool): security reading of drafts/tool-home.patch, then a licence amendment, then the push",
-      "who": "cl-1.security.semgrep, then cl-1.maestro",
-      "since": "2026-12-29T22:43Z"
-    },
     {
       "what": "sovereignweb.org Route 53 zone id for IaC DNS apply",
       "who": "Dinis Cruz (AWS access)",

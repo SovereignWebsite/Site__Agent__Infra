@@ -40,6 +40,12 @@
     "where": "Dinis Cruz, in this session",
     "when": "2026-12-29T15:10:55Z",
     "event": "e2b2552d-75a2-45b2-87bd-322c8911b68c"
+   },
+   {
+    "words": "Yes create a home repo and site for all tools",
+    "where": "Dinis Cruz, in this session",
+    "when": "2026-12-29T22:43:00Z",
+    "event": "48548c27-77d4-8ba7-9640-69d88462ece5"
    }
   ]
  },
@@ -58,9 +64,9 @@
    "repo": "SovereignWebsite/SovereignWebsite__IaC",
    "branch": "dev",
    "role": "requests, org, DNS, team/keys.json",
-   "access": "push (attached 29 Dec for the six Site__Tool__* requests only; next push needs Dinis's yes and a licence amendment)",
+   "access": "push (attached 29 Dec; each push needs Dinis's yes and a licence amendment)",
    "push_needed": true,
-   "checked": "fe5e200"
+   "checked": "722de2f"
   },
   {
    "repo": "SovereignWebsite/Issues__Send",
@@ -105,8 +111,8 @@
  },
  "licence": {
   "file": "licence/licence.json",
-  "commit": "Site__Agent__Maestro__Claude__1 8f45c07 (issued ba3c959)",
-  "state": "licensed with conditions, narrow scope, amended 29 Dec 2026 for the six Site__Tool__* repositories"
+  "commit": "Site__Agent__Maestro__Claude__1 a772e49 (issued ba3c959)",
+  "state": "licensed with conditions, narrow scope, amended 29 Dec 2026 for the six Site__Tool__* repositories and for Site__Tool"
  },
  "never": [
   "create a private repository (standing condition 8.1: every repository I create is public; the request schema and Org apply never make one private)",
@@ -114,7 +120,7 @@
   "deploy beyond GitHub Pages without Dinis's yes in this session",
   "push to main"
  ],
- "updated_at": "2026-12-29T15:17Z",
+ "updated_at": "2026-12-29T22:46Z",
  "credentials_used": {
   "used": [
    "GitHub (session, proxy-injected)"
