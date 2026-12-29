@@ -1,6 +1,6 @@
 # cl-1.infra: now
 
-Updated 2026-12-29T15:17Z (`date -u`). Generation 5, https://claude.ai/code/session_018yvwtPq7mqf4SJn5RRkWAa, licensed (narrow scope). Licence: https://github.com/SovereignWebsite/Site__Agent__Infra/blob/dev/site/factory/dinis-cruz/cl-1/licence/licence.json. Recycle mark 600k; hand-over from about 570k.
+Updated 2026-12-29T15:26Z (`date -u`). Generation 5, https://claude.ai/code/session_018yvwtPq7mqf4SJn5RRkWAa, licensed (narrow scope). Licence: https://github.com/SovereignWebsite/Site__Agent__Infra/blob/dev/site/factory/dinis-cruz/cl-1/licence/licence.json. Recycle mark 600k; hand-over from about 570k.
 
 ## Gen 5
 
@@ -19,6 +19,11 @@ Updated 2026-12-29T15:17Z (`date -u`). Generation 5, https://claude.ai/code/sess
 - Created: Site__Tool__Kit db2f29e, Video-Recorder 4a47910, Images 34d4b14, Transcribe 772018d, LLM 0005562, Narrated-Review de621f1, each at <label>.tool.sovereignweb.site. Keeper cl-1.send.tools@dinis.
 - Exception, recorded in the licence: both pushes came before the amendment, and the second after cl-1.maestro had asked me to wait. Lesson: when cl-1.maestro asks for a few minutes, wait; another agent may be on the same job.
 - Certificate count unknown (Cert Spotter 503); IaC dev shows no other request or DNS change since 22 Dec.
+
+**Release build rule for the six tool repositories (29 Dec)**
+- cl-1.send.tools's patch (Site__Agent__Conductor 4130d6c, SHA-256 6de1edcf...): release folders vN.N.N/ go out byte for byte and never change. Tried by me on a scratch clone of Kit: good. With cl-1.security.semgrep for a yes on that exact text.
+- Then cl-1.send.tools, as keeper, commits it in the six only, under a narrow licence exception. No IaC push.
+- **Do not forget:** once it is in, the six carry their own .github/ci/build.mjs, share-check.mjs and axe.mjs, so Org apply reports them and does not refresh them. A later seed change to these files must carry the same rule or be brought to the six by hand. Putting the rule in the seed for every site needs a separate yes from Dinis (33 existing sites are named in refresh_managed).
 
 **Open, in order**
 1. Mover review: passed (cl-1.jml, Site__Agent__JML fe2ded2); it accepted the 8 Dec words as cl-1.maestro's standing permission.
