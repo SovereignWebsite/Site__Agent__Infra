@@ -20,7 +20,7 @@
     "project": "SovereignWebsite/SovereignWebsite__IaC (dev): push attached 29 Dec for one job (licence amendment); any further push needs Dinis's yes and an amendment first"
   },
   "state": "idle; licensed, narrow scope",
-  "updated": "2026-12-29T15:26Z",
+  "updated": "2026-12-29T15:38Z",
   "waiting_on": [
     {
       "what": "sovereignweb.org Route 53 zone id for IaC DNS apply",
@@ -33,9 +33,9 @@
       "since": "2026-12-22T17:06Z"
     },
     {
-      "what": "security reading of the release build rule for the six Site__Tool__* repositories (Site__Agent__Conductor 4130d6c)",
-      "who": "cl-1.security.semgrep",
-      "since": "2026-12-29T15:26Z"
+      "what": "release build rule (Site__Agent__Conductor 0a6f26a, security yes) committed in the six Site__Tool__* repositories, after its licence exception",
+      "who": "cl-1.licence-to-operate, cl-1.send.tools",
+      "since": "2026-12-29T15:38Z"
     }
   ],
   "read_next": [
