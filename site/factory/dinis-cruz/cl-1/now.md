@@ -1,6 +1,6 @@
 # cl-1.infra: now
 
-Updated 2026-12-29T22:57Z (`date -u`). Generation 5, https://claude.ai/code/session_018yvwtPq7mqf4SJn5RRkWAa, licensed (narrow scope). Licence: https://github.com/SovereignWebsite/Site__Agent__Infra/blob/dev/site/factory/dinis-cruz/cl-1/licence/licence.json. Recycle mark 600k; hand-over from about 570k.
+Updated 2026-12-29T23:29Z (`date -u`). Generation 5, https://claude.ai/code/session_018yvwtPq7mqf4SJn5RRkWAa, licensed (narrow scope). Licence: https://github.com/SovereignWebsite/Site__Agent__Infra/blob/dev/site/factory/dinis-cruz/cl-1/licence/licence.json. Recycle mark 600k; hand-over from about 570k.
 
 ## Gen 5
 
@@ -33,7 +33,8 @@ Updated 2026-12-29T22:57Z (`date -u`). Generation 5, https://claude.ai/code/sess
 
 **RiskMandate team (29 Dec)**
 - Dinis here, 22:48:14Z (event aa62736f-2bf2-89a8-99a3-89614b4307aa): "When asked please create the repos for the new rm (risk mandate) multi account team we are setting up". First request, from cl-1.maestro: Issues__RiskMandate, keeper cl-1.rm.conductor@dinis.
-- The change is drafts/issues-riskmandate.patch, on IaC 722de2f: one entry in org/repos.json. Not pushed: amendment 019cee3 is signed and becomes valid when Dinis confirms the name and "public".
+- Created: SovereignWebsite/Issues__RiskMandate (33fe942), public, Pages on, dev-safe and main-locked. IaC 7f5f4f9 (drafts/issues-riskmandate.patch), 23:27Z; Org apply and Checks green. Dinis here, 23:27:08Z (event 81ac8daf-25e9-85b0-af66-98fadeecc8e4): "Yes please create that repo", after the question that named it and said public. Licence amendment 019cee3.
+- Further repositories for this team: his "when asked" stands; each needs a request through cl-1.maestro and an amendment.
 
 **Open, in order**
 1. Mover review: passed (cl-1.jml, Site__Agent__JML fe2ded2); it accepted the 8 Dec words as cl-1.maestro's standing permission.

@@ -20,13 +20,8 @@
     "project": "SovereignWebsite/SovereignWebsite__IaC (dev): push attached 29 Dec for one job (licence amendment); any further push needs Dinis's yes and an amendment first"
   },
   "state": "idle; licensed, narrow scope",
-  "updated": "2026-12-29T22:57Z",
+  "updated": "2026-12-29T23:29Z",
   "waiting_on": [
-    {
-      "what": "Issues__RiskMandate: Dinis confirms the name and \"public\"; then the push (amendment 019cee3)",
-      "who": "Dinis Cruz",
-      "since": "2026-12-29T22:49Z"
-    },
     {
       "what": "sovereignweb.org Route 53 zone id for IaC DNS apply",
       "who": "Dinis Cruz (AWS access)",
@@ -36,6 +31,11 @@
       "what": "Dinis sets Issues__Send issues to Collaborators only in the web settings (no API); and switches on private vulnerability reporting (the API write is refused by this session's proxy)",
       "who": "Dinis Cruz",
       "since": "2026-12-22T17:06Z"
+    },
+    {
+      "what": "yes or no to a certificate nudge for uk-driving-test.tool.sovereignweb.site (no valid certificate)",
+      "who": "Dinis Cruz",
+      "since": "2026-12-29T22:58Z"
     }
   ],
   "read_next": [
