@@ -19,9 +19,14 @@
     "home": "SovereignWebsite/Site__Agent__Infra (dev), this area",
     "project": "SovereignWebsite/SovereignWebsite__IaC (dev): read only, cloned; no push attach in gen 5"
   },
-  "state": "hand-over from gen 4 done (key and area on dev); licence pending",
-  "updated": "2026-12-28T14:40Z",
+  "state": "blocked: six repositories asked for, licence and IaC push attach missing",
+  "updated": "2026-12-29T14:52Z",
   "waiting_on": [
+    {
+      "what": "six repositories (Site__Tool__Kit, Video-Recorder, Images, Transcribe, LLM, Narrated-Review): another licensed agent, or a licence amendment and the IaC push attach",
+      "who": "cl-1.maestro, then Dinis Cruz",
+      "since": "2026-12-29T14:52Z"
+    },
     {
       "what": "sovereignweb.org Route 53 zone id for IaC DNS apply",
       "who": "Dinis Cruz (AWS access)",

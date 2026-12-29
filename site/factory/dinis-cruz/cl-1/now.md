@@ -1,6 +1,6 @@
 # cl-1.infra: now
 
-Updated 2026-12-28T14:40Z (`date -u`). Generation 5, https://claude.ai/code/session_018yvwtPq7mqf4SJn5RRkWAa, hand-over done, licence pending. Recycle mark 600k; hand-over from about 570k.
+Updated 2026-12-29T14:52Z (`date -u`). Generation 5, https://claude.ai/code/session_018yvwtPq7mqf4SJn5RRkWAa, hand-over done, licence pending. Recycle mark 600k; hand-over from about 570k.
 
 ## Gen 5
 
@@ -13,9 +13,14 @@ Updated 2026-12-28T14:40Z (`date -u`). Generation 5, https://claude.ai/code/sess
 - Gen 4 retired its IaC entry (cl-1-infra-sovereignwebsite-4) in 486411d and 532f0da. Gen 4 reports both failed Checks: the first on the leak scan (a session id in the retirement note), the second because it was signed by the key just retired. Its lesson: join the checks with &&, never pipe them through tail, which hides the exit code.
 - Gen 4's private material received by message; it stays out of every file.
 
+**Blocked (29 Dec)**
+- Six repositories asked by cl-1.send.tools: Site__Tool__Kit, Video-Recorder, Images, Transcribe, LLM, Narrated-Review. Dinis typed "Create all six" in its session (29 Dec 14:49:06Z, event a6056008-5245-479e-9d2e-264c021c2d51, read at source). Request files: Site__Agent__Conductor d266f19; they load without errors in a scratch copy of IaC b38bf54.
+- Not done: the licence is not issued and its draft covers no IaC push or new repository, and there is no IaC push attach. cl-1.maestro and cl-1.send.tools told.
+- Certificate count for this week unknown: Cert Spotter answered 503 on four tries at about 14:51Z.
+
 **Open, in order**
 1. Mover review: passed (cl-1.jml, Site__Agent__JML fe2ded2); it accepted the 8 Dec words as cl-1.maestro's standing permission.
-2. cl-1.maestro checks and archives gen 4.
+2. Gen 4: checked and archived by cl-1.maestro (28 Dec).
 3. Licence: round open with cl-1.licence-to-operate, carried from gen 4.
 4. After the licence: ask Dinis once for the IaC push attach and my own team/keys.json entry.
 5. No repository or infrastructure change until then. The hold in the gen 4 block stands.
