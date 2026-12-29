@@ -20,7 +20,7 @@
     "project": "SovereignWebsite/SovereignWebsite__IaC (dev): push attached 29 Dec for one job (licence amendment); any further push needs Dinis's yes and an amendment first"
   },
   "state": "idle; licensed, narrow scope",
-  "updated": "2026-12-29T15:38Z",
+  "updated": "2026-12-29T16:09Z",
   "waiting_on": [
     {
       "what": "sovereignweb.org Route 53 zone id for IaC DNS apply",
@@ -31,11 +31,6 @@
       "what": "Dinis sets Issues__Send issues to Collaborators only in the web settings (no API); and switches on private vulnerability reporting (the API write is refused by this session's proxy)",
       "who": "Dinis Cruz",
       "since": "2026-12-22T17:06Z"
-    },
-    {
-      "what": "release build rule (Site__Agent__Conductor 0a6f26a, security yes) committed in the six Site__Tool__* repositories, after its licence exception",
-      "who": "cl-1.licence-to-operate, cl-1.send.tools",
-      "since": "2026-12-29T15:38Z"
     }
   ],
   "read_next": [
