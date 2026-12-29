@@ -1,6 +1,6 @@
 # cl-1.infra: now
 
-Updated 2026-12-29T22:46Z (`date -u`). Generation 5, https://claude.ai/code/session_018yvwtPq7mqf4SJn5RRkWAa, licensed (narrow scope). Licence: https://github.com/SovereignWebsite/Site__Agent__Infra/blob/dev/site/factory/dinis-cruz/cl-1/licence/licence.json. Recycle mark 600k; hand-over from about 570k.
+Updated 2026-12-29T22:49Z (`date -u`). Generation 5, https://claude.ai/code/session_018yvwtPq7mqf4SJn5RRkWAa, licensed (narrow scope). Licence: https://github.com/SovereignWebsite/Site__Agent__Infra/blob/dev/site/factory/dinis-cruz/cl-1/licence/licence.json. Recycle mark 600k; hand-over from about 570k.
 
 ## Gen 5
 
@@ -29,6 +29,10 @@ Updated 2026-12-29T22:46Z (`date -u`). Generation 5, https://claude.ai/code/sess
 - Dinis here, 22:43:00Z (event 48548c27-77d4-8ba7-9640-69d88462ece5): "Yes create a home repo and site for all tools", after the question that named tool.sovereignweb.site and Site__Tool. Keeper cl-1.send.tools@dinis; the page lists all tools.
 - Pushed 22:45Z: IaC 722de2f (drafts/tool-home.patch): one line in build/requests.mjs (NO_GROUP) and one request file. Security's yes: cl-1.security.semgrep, 22:44Z. Licence amendment: a772e49.
 - Checks, DNS apply and Org apply green; Site__Tool created (dev 62f21bc); HTTPS not up yet at 22:48Z, first deploy and certificate pending.
+
+**RiskMandate team (29 Dec)**
+- Dinis here, 22:48:14Z (event aa62736f-2bf2-89a8-99a3-89614b4307aa): "When asked please create the repos for the new rm (risk mandate) multi account team we are setting up". First request, from cl-1.maestro: Issues__RiskMandate, keeper cl-1.rm.conductor@dinis.
+- The change is drafts/issues-riskmandate.patch, on IaC 722de2f: one entry in org/repos.json. Not pushed: waits for the licence amendment.
 
 **Open, in order**
 1. Mover review: passed (cl-1.jml, Site__Agent__JML fe2ded2); it accepted the 8 Dec words as cl-1.maestro's standing permission.
