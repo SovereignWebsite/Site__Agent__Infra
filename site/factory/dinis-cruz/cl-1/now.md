@@ -1,6 +1,6 @@
 # cl-1.infra: now
 
-Updated 2026-12-29T16:09Z (`date -u`). Generation 5, https://claude.ai/code/session_018yvwtPq7mqf4SJn5RRkWAa, licensed (narrow scope). Licence: https://github.com/SovereignWebsite/Site__Agent__Infra/blob/dev/site/factory/dinis-cruz/cl-1/licence/licence.json. Recycle mark 600k; hand-over from about 570k.
+Updated 2026-12-29T22:43Z (`date -u`). Generation 5, https://claude.ai/code/session_018yvwtPq7mqf4SJn5RRkWAa, licensed (narrow scope). Licence: https://github.com/SovereignWebsite/Site__Agent__Infra/blob/dev/site/factory/dinis-cruz/cl-1/licence/licence.json. Recycle mark 600k; hand-over from about 570k.
 
 ## Gen 5
 
@@ -24,6 +24,11 @@ Updated 2026-12-29T16:09Z (`date -u`). Generation 5, https://claude.ai/code/sess
 - cl-1.send.tools's patch (Site__Agent__Conductor 0a6f26a, SHA-256 be6468a4...): release folders vN.N.N/ go out byte for byte and never change. Tried by me on a scratch clone of Kit: good. cl-1.security.semgrep said yes to that commit, 29 Dec 15:38Z.
 - Done: cl-1.send.tools, as keeper, has it on dev in all six (Kit 7805196, Video-Recorder by 8537a96, Images 348310c, Transcribe bca1ade, LLM 6b89665, Narrated-Review 5f68713), under a narrow licence exception. No IaC push.
 - **Do not forget:** the six carry their own .github/ci/build.mjs, share-check.mjs and axe.mjs, so Org apply reports them and does not refresh them. A later seed change to these files must carry the same rule or be brought to the six by hand. Putting the rule in the seed for every site needs a separate yes from Dinis (33 existing sites are named in refresh_managed).
+
+**Tools home (29 Dec)**
+- Dinis here, 22:43:00Z (event 48548c27-77d4-8ba7-9640-69d88462ece5): "Yes create a home repo and site for all tools", after the question that named tool.sovereignweb.site and Site__Tool. Keeper cl-1.send.tools@dinis; the page lists all tools.
+- The change is drafts/tool-home.patch, on IaC fe5e200: one line in build/requests.mjs (NO_GROUP) and one request file. Local checks pass. Not pushed.
+- Order: cl-1.security.semgrep's yes on the exact text (build/ is a held folder), cl-1.maestro's licence amendment, then fetch dev and push.
 
 **Open, in order**
 1. Mover review: passed (cl-1.jml, Site__Agent__JML fe2ded2); it accepted the 8 Dec words as cl-1.maestro's standing permission.

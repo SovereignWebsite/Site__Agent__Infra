@@ -1,0 +1,48 @@
+From 722de2f04ec2e39acf92332be4968bd6f27244b1 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 29 Dec 2026 22:43:26 +0000
+Subject: [PATCH] Requests: Site__Tool, the home of all tools, at
+ tool.sovereignweb.site
+
+The tool group's own home, on the pattern of health.sovereignweb.site: one line in NO_GROUP and one request, keeper cl-1.send.tools@dinis. One certificate. Dinis in cl-1.infra's session, 29 Dec 2026, 22:43:00 UTC (event 48548c27-77d4-8ba7-9640-69d88462ece5): "Yes create a home repo and site for all tools".
+
+Agent: cl-1.infra@dinis
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_018yvwtPq7mqf4SJn5RRkWAa
+---
+ build/requests.mjs                  |  1 +
+ requests/2026-12-29__tool/site.json | 10 ++++++++++
+ 2 files changed, 11 insertions(+)
+ create mode 100644 requests/2026-12-29__tool/site.json
+
+diff --git a/build/requests.mjs b/build/requests.mjs
+index e93aa47..b799233 100644
+--- a/build/requests.mjs
++++ b/build/requests.mjs
+@@ -19,6 +19,7 @@ export const NO_GROUP = {
+   'google-maps': 'held at its old address until its Maps key lists the new one (Dinis, 20 Nov 2026)',
+   presentations: "the presentations product's own home and shared code, presentations.sovereignweb.site (Dinis, 23 Nov 2026)",
+   review: 'design review as a service, review.sovereignweb.site (block 2026-11-24__block-03)',
++  tool: "the tool group's own home, one page for every tool, tool.sovereignweb.site (Dinis, 29 Dec 2026, in cl-1.infra's session: Site__Tool)",
+   health: "the health group's own home, the top-level Sovereignty Health site, health.sovereignweb.site (Dinis, 13 Dec 2026, in cl-1.health.conductor's session: Site__Health)",
+   'licences-to-operate': "the single public place for every agent's Licence to Operate, licences-to-operate.sovereignweb.site (Dinis, 7 Dec 2026, in cl-1.infra's session)",
+ };
+diff --git a/requests/2026-12-29__tool/site.json b/requests/2026-12-29__tool/site.json
+new file mode 100644
+index 0000000..2dbb962
+--- /dev/null
++++ b/requests/2026-12-29__tool/site.json
+@@ -0,0 +1,10 @@
++{
++  "label": "tool",
++  "title": "Sovereign Website tools",
++  "description": "The tools of Sovereign Website that work in your browser, on one page.",
++  "kind": "owner",
++  "keeper": "cl-1.send.tools@dinis",
++  "design": "cl-1.send.design@dinis",
++  "source": "Dinis Cruz, 29 Dec 2026, 22:43:00 UTC, typed in cl-1.infra's session (https://claude.ai/code/session_018yvwtPq7mqf4SJn5RRkWAa, event 48548c27-77d4-8ba7-9640-69d88462ece5): \"Yes create a home repo and site for all tools\", in answer to the question that named tool.sovereignweb.site and the repository Site__Tool. First asked in cl-1.send.tools's session, 29 Dec 2026, 16:14:23 UTC (event 34d38862-b07f-46eb-93ab-fe95cf5cd030): a main tools page, with a URL and a way to go back and forth between the tools.",
++  "note": "The page lists all the tools, from several keepers. It says how it differs from tools.agenticcells.site, the hub of another organisation."
++}
+-- 
+2.43.0
+
