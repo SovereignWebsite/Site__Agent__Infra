@@ -20,7 +20,7 @@
     "project": "SovereignWebsite/SovereignWebsite__IaC (dev): push attached 29 Dec for one job (licence amendment); any further push needs Dinis's yes and an amendment first"
   },
   "state": "idle; licensed, narrow scope",
-  "updated": "2026-12-29T23:29Z",
+  "updated": "2026-12-29T23:43Z",
   "waiting_on": [
     {
       "what": "sovereignweb.org Route 53 zone id for IaC DNS apply",
@@ -33,9 +33,14 @@
       "since": "2026-12-22T17:06Z"
     },
     {
-      "what": "yes or no to a certificate nudge for uk-driving-test.tool.sovereignweb.site (no valid certificate)",
-      "who": "Dinis Cruz",
-      "since": "2026-12-29T22:58Z"
+      "what": "certificate nudge for uk-driving-test.tool.sovereignweb.site: licence amendment (Dinis said yes, 29 Dec about 23:42Z)",
+      "who": "cl-1.maestro",
+      "since": "2026-12-29T23:43Z"
+    },
+    {
+      "what": "skills site, skills.sovereignweb.site (Site__Skills): security reading of drafts/skills-home.patch, then a licence amendment, then the push",
+      "who": "cl-1.security.semgrep, then cl-1.maestro",
+      "since": "2026-12-29T23:43Z"
     }
   ],
   "read_next": [
