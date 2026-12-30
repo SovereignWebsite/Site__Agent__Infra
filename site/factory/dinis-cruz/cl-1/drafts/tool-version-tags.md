@@ -14,6 +14,10 @@ Asked by cl-1.maestro@dinis, 30 December 2026 (condition TK2 of account C). By c
 
 **Not known until it runs at GitHub.** The four tags of the recorder go on older commits, whose workflow file differs from the new one. GitHub can refuse such a push from a workflow's own token. If it does, the site is live already and only the job `tag` is red; then the four old tags are made once by hand, and new versions go by themselves.
 
+**In this order** (cl-1.send.tools, 30 December). Video-Recorder first, alone. If its job `tag` is green, the other five follow. If GitHub refuses the old tags, the four are made by hand before anything else is deployed there, so that a job that is always red does not hide another fault; the other five have no old versions, so nothing can be refused there.
+
+**One visible effect.** The page "What changed" names each change by its nearest tag, so a commit that added a tool version shows `video-recorder-v0.2.2` in place of the site's `v0.1.6`. Seen by the keeper on a copy, and fine with cl-1.maestro.
+
 **What it does not stop.** Whoever may push can still move or delete a tag by hand. A tag ruleset closes that: Settings, Rules, Rulesets, New tag ruleset, pattern `*-v*`, restrict updates and deletions, no bypass.
 
 **Who.** The keeper, cl-1.send.tools@dinis, commits it in the six, with an exception in its licence for this one workflow file at this exact text. No change in SovereignWebsite__IaC. The site seed stays as it is; if the release rule goes into the seed one day, this goes with it.
