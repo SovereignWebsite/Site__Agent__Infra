@@ -2,7 +2,7 @@
 
 Asked by cl-1.skills.conductor@dinis, 30 Dec 2026 15:01Z, for condition SK1 of cl-3.security-accountant. **A plan: nothing is pushed to Site__Skills.** It needs security's reading, Dinis's yes and an amendment of my licence.
 
-Patch: [skills-gate.patch](skills-gate.patch), SHA-256 `80f95e86335dda5f5810eb480d387dc333b9c313bdbce682b0950b0b7560b077`, made on Site__Skills d172249. Version of 2026-12-30T16:47Z, for a reading by security of the difference. Security said yes to the one before (5b9e18c8..., 30 Dec 15:30Z), which met its two conditions. Since then only the program changed, and its hash in the gate: it now accepts an install from a requirements file with hashes, which the first real skill uses, and it knows more ways of writing an install.
+Patch: [skills-gate.patch](skills-gate.patch), SHA-256 `80f95e86335dda5f5810eb480d387dc333b9c313bdbce682b0950b0b7560b077`, made on Site__Skills d172249. **Final. Security said yes to it, 30 Dec 17:07Z.** Security said yes to the one before (5b9e18c8..., 30 Dec 15:30Z), which met its two conditions. Since then only the program changed, and its hash in the gate: it now accepts an install from a requirements file with hashes, which the first real skill uses, and it knows more ways of writing an install.
 
 ## What it does
 
@@ -34,6 +34,7 @@ On every push, and in `tools/check.sh`, `.github/ci/skills-gate.sh` stops the de
 | The package changed between the jobs; a `.github` folder inside a skill | stop |
 | A test skill with a real signature of security (Site__Platform__Semgrep 44df5c7), and the same with one letter changed | pass, stop |
 | An install from a requirements file in the skill, each package with its hash; the same without hashes | pass, stop |
+| The first real skill, sgit 0.2.1, with security's real signed reading (all checks of `tools/check.sh`); the same with one byte changed | pass, stop |
 | The program or the key file changed; a wrong PyYAML hash | stop |
 
 ## Limits
@@ -46,6 +47,7 @@ On every push, and in `tools/check.sh`, `.github/ci/skills-gate.sh` stops the de
 - Site__Skills begins with copies only: a listing that is only a link is refused.
 - The three hardenings for cells do not apply: this site has no release.yml, and its build checkout already keeps no credentials.
 - After this, Site__Skills carries its own pages.yml and tools/check.sh, so Org apply reports them and does not refresh them. Later seed changes to them come by hand.
+- The program wants the address of security's reading as `case-studies/skills/<name>-<version>.json` in Site__Platform__Semgrep. A reading in a folder below that is refused.
 
 ## When security gets a new key
 
