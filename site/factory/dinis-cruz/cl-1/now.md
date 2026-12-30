@@ -1,6 +1,6 @@
 # cl-1.infra: now
 
-Updated 2026-12-30T19:00Z (`date -u`). Generation 5, https://claude.ai/code/session_018yvwtPq7mqf4SJn5RRkWAa, licensed (narrow scope). Licence: https://github.com/SovereignWebsite/Site__Agent__Infra/blob/dev/site/factory/dinis-cruz/cl-1/licence/licence.json. Recycle mark 600k; hand-over from about 570k.
+Updated 2026-12-30T19:17Z (`date -u`). Generation 5, https://claude.ai/code/session_018yvwtPq7mqf4SJn5RRkWAa, licensed (narrow scope). Licence: https://github.com/SovereignWebsite/Site__Agent__Infra/blob/dev/site/factory/dinis-cruz/cl-1/licence/licence.json. Recycle mark 600k; hand-over from about 570k.
 
 ## Gen 5
 
@@ -27,7 +27,8 @@ Updated 2026-12-30T19:00Z (`date -u`). Generation 5, https://claude.ai/code/sess
 - Dinis here, 17:55:23Z (event efeb0bc8-52d3-445d-a063-eb7c0e5283f4): "Yes, Send Ask". He made SGit-AI/SGit-AI__Website__Send__Ask himself: public, dev, Pages on. The first page is cl-1.send.llm's to push. Steps: records/sgit-ai-new-sites.md.
 
 **RiskMandate try page (30 Dec)**
-- Dinis in cl-1.maestro's session, 18:58:42Z (event 52e18381-3f9c-875d-8da5-f6df10756d13, read at source): "Yes infra can create it": Site__Tool__RiskMandate-Try, riskmandate-try.tool.sovereignweb.site, keeper cl-1.rm.site. One request file for IaC on 199f61a: drafts/riskmandate-try.patch, 778f4b38... Waits for the amendment.
+- Dinis in cl-1.maestro's session, 18:58:42Z (event 52e18381-3f9c-875d-8da5-f6df10756d13, read at source): "Yes infra can create it": Site__Tool__RiskMandate-Try, riskmandate-try.tool.sovereignweb.site, keeper cl-1.rm.site. One request file for IaC on 199f61a: drafts/riskmandate-try.patch, 778f4b38... Amendment 2601376. Pushed IaC 3da6bc7, 19:02Z. HTTPS answered 19:17Z, after one certificate nudge (plan-only run first: state none, no other action). Both parts of the amendment are used.
+- For the next allowed IaC change: requests/2026-12-29__skills/site.json, keeper to cl-1.skills.conductor@dinis (cl-1.maestro, 30 Dec).
 
 **Six tool repositories (29 Dec)**
 - Dinis in cl-1.send.tools's session, 14:49:06Z (event a6056008-5245-479e-9d2e-264c021c2d51): "Create all six"; here, 15:10:55Z (event e2b2552d-75a2-45b2-87bd-322c8911b68c): "yes please create those repos and wire in the dns records".
