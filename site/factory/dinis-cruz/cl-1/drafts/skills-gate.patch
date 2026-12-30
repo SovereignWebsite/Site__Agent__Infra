@@ -360,15 +360,15 @@ index 0000000..66632a0
 +if __name__ == "__main__": sys.exit(main(sys.argv[1:]))
 diff --git a/.github/ci/skills-gate.sh b/.github/ci/skills-gate.sh
 new file mode 100644
-index 0000000..840a7c9
+index 0000000..a1d3be5
 --- /dev/null
 +++ b/.github/ci/skills-gate.sh
-@@ -0,0 +1,41 @@
+@@ -0,0 +1,44 @@
 +#!/usr/bin/env bash
 +# Every skill that this site publishes is exactly the one that its security reading names, or nothing is published
 +# (condition SK1 of cl-3.security-accountant, 30 Dec 2026). Run after build.mjs, on _site: what is checked is what is
-+# published. Called twice by .github/workflows/pages.yml and tools/check.sh: after the build, and last, as npm tools run on
-+# _site in between. The program is cl-1.skills.conductor's; PyYAML comes by its hash, into a folder of its own.
++# published. Called by .github/workflows/pages.yml, in the job that publishes and that runs nothing from npm, and by
++# tools/check.sh. The program is cl-1.skills.conductor's; PyYAML comes by its hash, into a folder of its own.
 +set -euo pipefail
 +cd "$(dirname "$0")/../.."
 +stop() { echo "::error::skills: $1"; exit 1; }
@@ -397,6 +397,9 @@ index 0000000..840a7c9
 +  echo "No skills yet (site/skills)."; exit 0
 +fi
 +[ -d site/skills ] && [ ! -L site/skills ] || stop "site/skills is not a folder"
++# upload-pages-artifact leaves these out without a word, so the skill would go out with a part missing.
++left=$(find site/skills \( -name .git -o -name .github \) -print -quit)
++[ -z "$left" ] || stop "a skill has a folder or file that the upload leaves out: $left"
 +# The build puts a bar, a chip and ?v= in pages and scripts. A skill goes out as it was read: the source again, byte for byte.
 +rm -rf _site/skills
 +cp -RP site/skills _site/skills
@@ -512,32 +515,108 @@ index 0000000..4da59bb
 +    --hash=sha256:fa160448684b4e94d80416c0fa4aac48967a969efe22931448d853ada8baf926 \
 +    --hash=sha256:fc09d0aa354569bc501d4e787133afc08552722d3ab34836a80547331bb5d4a0
 diff --git a/.github/workflows/pages.yml b/.github/workflows/pages.yml
-index f36466c..16db66b 100644
+index f36466c..8de4832 100644
 --- a/.github/workflows/pages.yml
 +++ b/.github/workflows/pages.yml
-@@ -51,6 +51,8 @@ jobs:
+@@ -3,6 +3,8 @@ name: Pages
+ # AgentiCCells site pipeline. Any failed check stops the run before anything is deployed or tagged.
+ # The version is made here from the git tags (major and minor below, set by a person; the patch is the
+ # last tag's plus one) and shown on every page from version.json. It is never typed by hand.
++# The build job makes what is published and runs nothing from npm. The checks job, with npm, looks at a copy of it. The
++# deploy job publishes only what the build job made, by its SHA-256 (cl-1.security.semgrep, 30 Dec 2026).
+ on:
+   push:
+     branches: [dev]
+@@ -22,6 +24,7 @@ jobs:
+     runs-on: ubuntu-latest
+     outputs:
+       version: ${{ steps.version.outputs.version }}
++      made: ${{ steps.made.outputs.sha256 }}
+     steps:
+       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+         with:
+@@ -45,12 +48,41 @@ jobs:
+           if [ -z "$last" ]; then next=0; else next=$((last + 1)); fi
+           echo "version=v${VERSION_BASE}.${next}" >> "$GITHUB_OUTPUT"
+           echo "Version: v${VERSION_BASE}.${next}" | tee -a "$GITHUB_STEP_SUMMARY"
+-      - name: The site's own tests (npm test, or tests/*.test.mjs); a failure stops the deploy
+-        run: bash .github/ci/site-tests.sh
+       - name: Build (version.json and the version chip)
          run: node .github/ci/build.mjs
          env:
            SITE_VERSION: ${{ steps.version.outputs.version }}
 +      - name: Skills (each one is exactly the version that its security reading names)
 +        run: bash .github/ci/skills-gate.sh
++      - name: Deploy manifest (every file's size and sha256, for the check after deploy)
++        run: node .github/ci/verify-live.mjs manifest _site
++        env:
++          SITE_VERSION: ${{ steps.version.outputs.version }}
++      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
++      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
++        with:
++          path: _site
++      - id: made
++        name: The SHA-256 of what was made
++        run: echo "sha256=$(sha256sum < "$RUNNER_TEMP/artifact.tar" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
++  checks:
++    needs: build
++    runs-on: ubuntu-latest
++    steps:
++      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
++        with:
++          persist-credentials: false
++      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
++        with:
++          node-version: 22
++      - name: The site's own tests (npm test, or tests/*.test.mjs); a failure stops the deploy
++        run: bash .github/ci/site-tests.sh
++      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
++        with:
++          name: github-pages
++          path: made
++      - name: A copy of what was made
++        run: mkdir _site && tar -xf made/artifact.tar -C _site
        - name: Link previews (Open Graph tags and the share card)
          run: node .github/ci/share-check.mjs _site
        - name: Links, em dashes, family strip and leak scan
-@@ -62,6 +64,8 @@ jobs:
+@@ -62,16 +94,8 @@ jobs:
            npm install --no-save --no-audit --no-fund playwright@1.49.1 @axe-core/playwright@4.10.1
            npx playwright install --with-deps chromium
            node .github/ci/axe.mjs _site
-+      - name: Skills, again (nothing changed them since the build)
-+        run: bash .github/ci/skills-gate.sh
-       - name: Deploy manifest (every file's size and sha256, for the check after deploy)
-         run: node .github/ci/verify-live.mjs manifest _site
-         env:
+-      - name: Deploy manifest (every file's size and sha256, for the check after deploy)
+-        run: node .github/ci/verify-live.mjs manifest _site
+-        env:
+-          SITE_VERSION: ${{ steps.version.outputs.version }}
+-      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+-      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+-        with:
+-          path: _site
+   deploy:
+-    needs: build
++    needs: [build, checks]
+     runs-on: ubuntu-latest
+     permissions:
+       pages: write
+@@ -80,6 +104,14 @@ jobs:
+       name: github-pages
+       url: ${{ steps.deployment.outputs.page_url || steps.retry.outputs.page_url }}
+     steps:
++      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
++        with:
++          name: github-pages
++          path: made
++      - name: It is what the build job made (no later job changed it)
++        env:
++          MADE: ${{ needs.build.outputs.made }}
++        run: echo "${MADE:?}  made/artifact.tar" | sha256sum --check --strict
+       # deploy-pages sometimes starts before the build's artifact is visible ("no artifact named github-pages") and
+       # passes when re-run (SovereignWebsite__Website a94fc8a and 42de84a, Site__Agent__Sites; sites.a, 25 Nov 2026).
+       # So one more attempt after a pause; a second failure fails the job as before.
 diff --git a/tools/check.sh b/tools/check.sh
-index 137f6bc..b0163d4 100644
+index 137f6bc..128fa47 100644
 --- a/tools/check.sh
 +++ b/tools/check.sh
-@@ -13,9 +13,11 @@ grep -q "SWS_OWN_SITE: '1'" "$wf" && export SWS_OWN_SITE=1
+@@ -13,6 +13,7 @@ grep -q "SWS_OWN_SITE: '1'" "$wf" && export SWS_OWN_SITE=1
  step() { printf '\n== %s\n' "$1"; }
  step "site tests";   bash .github/ci/site-tests.sh
  step build;            node .github/ci/build.mjs
@@ -545,7 +624,3 @@ index 137f6bc..b0163d4 100644
  step "link previews";  node .github/ci/share-check.mjs _site
  step quality;          node .github/ci/quality.mjs _site
  step "html validity";  npx --yes html-validate@8.24.0 --config .github/ci/htmlvalidate.json "_site/**/*.html"
-+step "skills, again";  bash .github/ci/skills-gate.sh
- if [ "${1:-}" = --fast ]; then printf '\nAll checks passed except accessibility (skipped).\n'; exit 0; fi
- step accessibility
- t=$(mktemp -d); trap 'rm -rf "$t"' EXIT

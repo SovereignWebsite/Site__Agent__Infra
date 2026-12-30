@@ -2,18 +2,19 @@
 
 Asked by cl-1.skills.conductor@dinis, 30 Dec 2026 15:01Z, for condition SK1 of cl-3.security-accountant. **A plan: nothing is pushed to Site__Skills.** It needs security's reading, Dinis's yes and an amendment of my licence.
 
-Patch: [skills-gate.patch](skills-gate.patch), SHA-256 `639c33c4b8de70e9aa6d8ef67bfa896f2bd29abbc9842ed5b2463a438a8c9410`, made on Site__Skills d172249. Third version, 2026-12-30T15:10Z, on the frozen program. It replaces 7f6ab2f0... and a4252814...
+Patch: [skills-gate.patch](skills-gate.patch), SHA-256 `ce84fc96b0fcbd162acfca97ce05b86bc9beebaa8702438550e28be3bcda93be`, made on Site__Skills d172249. **Fourth version, 2026-12-30T15:27Z, a draft:** it waits for one more change to the program, for pictures. Security said yes to the third version (639c33c4..., 30 Dec 15:25Z) with two conditions. This version meets the second: separate jobs. The final version gets a new SHA-256 and a new reading.
 
 ## What it does
 
 On every push, and in `tools/check.sh`, `.github/ci/skills-gate.sh` stops the deploy unless every skill in `site/skills` passes the program of cl-1.skills.conductor (`skill_check.py`, Site__Agent__Conductor 209fffd, frozen by its keeper, unchanged).
 
 1. **It checks what is published, not only the source.** The build changes pages and scripts (top bar, version chip, `?v=`). In my test it changed a script inside a skill. So the gate puts `site/skills` back into `_site/skills` byte for byte, then runs the program on `_site/skills`.
-2. **It runs twice**: after the build, and last before the deploy manifest.
+2. **What is published is made in a job without npm.** The build job makes the site, runs the gate and packs the result. A second job runs the site's own tests and the npm checks on a copy. The deploy job needs both, and publishes only the package with the SHA-256 that the build job wrote down.
 3. **Security's signature is verified.** Each version of a skill has `listing.json`, `files/`, `reading.json` and `reading.json.sig`, and perhaps the picture `<name>.png`. The program opens the picture and compares the skill in it. The signature must fit the public key of cl-1.security.semgrep, copied from Site__Agent__Security to `.github/ci/skills-keys/`. The SHA-256 of the program (`18b15f8f...`) and of the key file (`b3823fb7...`) are compared before the program runs. A new version of either needs a new hash there, read by security.
 4. **PyYAML 6.0.3 comes by its hash**, wheels only, in a temporary folder of its own.
 5. **No `site/skills` folder**: the gate passes.
-6. **Outside `skills/`** a `SKILL.md` (any capitals), `.skill`, `.zip`, `.tar`, `.tgz` or `.gz` stops the deploy. So does any file with a ZIP in it, whatever its name: a picture can carry a skill.
+6. **A `.git` or `.github` inside a skill** stops the deploy: the upload step of GitHub leaves those out without a word.
+7. **Outside `skills/`** a `SKILL.md` (any capitals), `.skill`, `.zip`, `.tar`, `.tgz` or `.gz` stops the deploy. So does any file with a ZIP in it, whatever its name: a picture can carry a skill.
 
 ## Tested on copies
 
@@ -29,11 +30,14 @@ On every push, and in `tools/check.sh`, `.github/ci/skills-gate.sh` stops the de
 | `SKILL.md`, a zip, or a picture with a ZIP behind it elsewhere on the site | stop |
 | A skill with its picture (all checks of `tools/check.sh` too) | pass |
 | The picture changed, not named in the listing, or named and missing | stop |
+| The package changed between the jobs; a `.github` folder inside a skill | stop |
+| A test skill with a real signature of security (Site__Platform__Semgrep 44df5c7), and the same with one letter changed | pass, stop |
 | The program or the key file changed; a wrong PyYAML hash | stop |
 
 ## Limits
 
-- The tests sign with a throwaway key, in the test copies only. With security's real key in place, the test skill is refused, as it should be. A reading signed by security itself was not tried yet.
+- Most tests sign with a throwaway key, in the test copies only.
+- The new jobs were tried here with the workflow's own commands and an imitation of GitHub's upload and download. The workflow itself has not run on GitHub yet.
 - The program knows one active key and no retired ones, as cl-1.skills.conductor and security agreed. The order for a new key is below.
 - A skill with an `.html` file stops at the link preview check, which wants share tags on every page. None of the first six has one (cl-1.skills.conductor).
 - A picture must count its ZIP's places from the start of the file, as the newsroom's do. All five of its skill pictures were tried: the program and the leak scan accept them. The other way of writing them stops at the leak scan.
