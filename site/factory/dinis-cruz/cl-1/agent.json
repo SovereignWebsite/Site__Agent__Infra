@@ -20,7 +20,7 @@
     "project": "SovereignWebsite/SovereignWebsite__IaC (dev): push attached 29 Dec for one job (licence amendment); any further push needs Dinis's yes and an amendment first"
   },
   "state": "idle; licensed, narrow scope",
-  "updated": "2026-12-30T17:11Z",
+  "updated": "2026-12-30T17:12Z",
   "waiting_on": [
     {
       "what": "sovereignweb.org Route 53 zone id for IaC DNS apply",

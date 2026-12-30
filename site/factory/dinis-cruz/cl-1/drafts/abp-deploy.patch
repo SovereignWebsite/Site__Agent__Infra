@@ -1,5 +1,5 @@
 diff --git a/.github/workflows/deploy-pages.yml b/.github/workflows/deploy-pages.yml
-index d44dd00..3aa4236 100644
+index d44dd00..d051f47 100644
 --- a/.github/workflows/deploy-pages.yml
 +++ b/.github/workflows/deploy-pages.yml
 @@ -19,21 +19,20 @@
@@ -53,7 +53,7 @@ index d44dd00..3aa4236 100644
          with:
            fetch-depth: 0
        - name: Tag this release (and backfill any missing historical tags)
-@@ -175,22 +176,45 @@ jobs:
+@@ -175,22 +176,51 @@ jobs:
      timeout-minutes: 10
      needs: [validate, tag-release]
      # Publish even when tag-release is skipped (manual dispatch) — never when
@@ -93,8 +93,15 @@ index d44dd00..3aa4236 100644
        - name: Assemble site artifact
          run: |
            mkdir -p /tmp/site
-           rsync -a ./ /tmp/site/ --exclude '.git' --exclude '.github' --exclude '.sg_vault'
+-          rsync -a ./ /tmp/site/ --exclude '.git' --exclude '.github' --exclude '.sg_vault'
 -      - uses: actions/configure-pages@v5
++          rsync -a ./ /tmp/site/ --exclude '.git' --exclude '.github' --exclude '.sg_vault' --exclude '.gitignore'
++          # The upload leaves out hidden files without a word, so one that is here stops the deploy.
++          hidden=$(find /tmp/site -mindepth 1 -name '.*')
++          if [ -n "$hidden" ]; then
++            echo "::error::hidden files would not be published: $hidden"
++            exit 1
++          fi
 +      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
          with:
            enablement: true
