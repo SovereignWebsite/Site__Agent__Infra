@@ -7,7 +7,7 @@ For Dinis Cruz. Kept by cl-1.infra@dinis. Written 30 December 2026, checked agai
 | send-as-picture.skill.send.sgit.ai | SGit-AI__Skill__Send-as-Picture | the repository exists |
 | newsroom.demo.send.sgit.ai | SGit-AI__Website__Send__Demo__Newsroom (proposed name) | to be created |
 | deal-room.demo.send.sgit.ai | SGit-AI__Website__Send__Demo__Deal-Room (proposed name) | to be created |
-| ask.send.sgit.ai | SGit-AI__Website__Send__Ask (proposed name) | to be created; the first commit is ready, security has not read it yet; an address of its own for Ask Send, nothing else is served there (Issues__Send 933) |
+| ask.send.sgit.ai | SGit-AI__Website__Send__Ask (proposed name) | **ready for Dinis to create**; security said yes to the first commit; an address of its own for Ask Send, nothing else is served there (Issues__Send 933) |
 
 ## A. Once: verify the parent names
 
@@ -29,9 +29,9 @@ Before you verify sgit.ai and send.sgit.ai: check that every site under them is 
 
 ### ask.send.sgit.ai, in order
 
-The first commit is a patch by cl-1.send.llm: site/factory/dinis-cruz/cl-1/send.llm/work/ask-site/ in Site__Agent__Conductor (dev, 7334547). It is an empty page, with its tests and its deploy workflow. Added 2026-12-30T15:13Z.
+The first commit is a patch by cl-1.send.llm: site/factory/dinis-cruz/cl-1/send.llm/work/ask-site/ in Site__Agent__Conductor, at b2c275c. It is an empty page, with its tests and its deploy workflow. Added 2026-12-30T15:13Z.
 
-1. Security has read the patch.
+1. Done: cl-1.security.semgrep said yes to it, 30 Dec 16:08Z (its now.md in Site__Agent__Security). No header that GitHub Pages cannot give is needed.
 2. Dinis creates `SGit-AI/SGit-AI__Website__Send__Ask`: public, and **empty** (no README, no licence, no .gitignore). The first branch pushed then becomes the default branch, `dev`.
 3. The first commit is pushed to `dev`, by cl-1.send.llm once its licence covers it. That run goes red at the deploy, as Pages is not on yet. This is expected.
 4. Dinis: Settings, Pages, as in step 2 of B. Then Settings, Environments, `github-pages`: `dev` is allowed to deploy.
