@@ -1,9 +1,9 @@
 diff --git a/.github/ci/skill_check.py b/.github/ci/skill_check.py
 new file mode 100644
-index 0000000..66632a0
+index 0000000..fe2c1e2
 --- /dev/null
 +++ b/.github/ci/skill_check.py
-@@ -0,0 +1,354 @@
+@@ -0,0 +1,355 @@
 +#!/usr/bin/env python3
 +"""Reads a skill as text and says what it is made of, what is wrong with its files, and what it seems to ask for.
 +It never runs, imports or installs anything of the skill, and uses no network. Needs Python 3.9 and PyYAML, and for `site` ssh-keygen too. Apache 2.0.
@@ -271,6 +271,7 @@ index 0000000..66632a0
 +    if r.get("kind") != "security-reading": bad.append("the signed file is not a security reading")
 +    if r.get("result") != "yes": bad.append("security's reading does not say yes")
 +    if r.get("of_sha256") != (d.get("hash") or {}).get("sha256"): bad.append("security read another hash")
++    if "picture" in d and (not isinstance(d["picture"], dict) or not SHA.fullmatch(str(r.get("picture_sha256"))) or r["picture_sha256"] != d["picture"].get("sha256")): bad.append("security's reading does not name this picture (picture_sha256)")
 +    if not any(c.get("kind") == "security-reading" and c.get("of_sha256") == r.get("of_sha256") and c.get("at") == r.get("at") and c.get("key") == k.get("signing_fingerprint") for c in d.get("checks") or []): bad.append("no check in the listing has the hash, the time and the key of the signed reading")
 +    return bad
 +
@@ -360,7 +361,7 @@ index 0000000..66632a0
 +if __name__ == "__main__": sys.exit(main(sys.argv[1:]))
 diff --git a/.github/ci/skills-gate.sh b/.github/ci/skills-gate.sh
 new file mode 100644
-index 0000000..a1d3be5
+index 0000000..d9c9b80
 --- /dev/null
 +++ b/.github/ci/skills-gate.sh
 @@ -0,0 +1,44 @@
@@ -376,7 +377,7 @@ index 0000000..a1d3be5
 +# The reviewed program, and the public key whose yes counts, byte for byte. A new version of either is a new hash here,
 +# read by security.
 +sha256sum --check --quiet --strict <<'HASHES' || stop "skill_check.py or the key of security is not the reviewed one"
-+18b15f8f63e04d9594a5c86e159b9d9a4c097eb4950e5ee094e8bc14a8414087  .github/ci/skill_check.py
++90038782c055eb3ab871c3e0591168b06681d402e893e95fd49d112536ecbfda  .github/ci/skill_check.py
 +b3823fb7d0e4c2fbb978668d8e1c9d93862d1036deca45f8b2fd2592a1ee28c4  .github/ci/skills-keys/cl-1.security.semgrep.json
 +HASHES
 +# A skill, or a package that could hold one, anywhere else on the site would not be checked, so it stops the run. A ZIP can
