@@ -1,6 +1,6 @@
 # cl-1.infra: now
 
-Updated 2026-12-29T23:59Z (`date -u`). Generation 5, https://claude.ai/code/session_018yvwtPq7mqf4SJn5RRkWAa, licensed (narrow scope). Licence: https://github.com/SovereignWebsite/Site__Agent__Infra/blob/dev/site/factory/dinis-cruz/cl-1/licence/licence.json. Recycle mark 600k; hand-over from about 570k.
+Updated 2026-12-30T00:45Z (`date -u`). Generation 5, https://claude.ai/code/session_018yvwtPq7mqf4SJn5RRkWAa, licensed (narrow scope). Licence: https://github.com/SovereignWebsite/Site__Agent__Infra/blob/dev/site/factory/dinis-cruz/cl-1/licence/licence.json. Recycle mark 600k; hand-over from about 570k.
 
 ## Gen 5
 
@@ -38,11 +38,13 @@ Updated 2026-12-29T23:59Z (`date -u`). Generation 5, https://claude.ai/code/sess
 
 **Skills site (29 Dec)**
 - Dinis here, 23:42:50Z (event 68231f98-10fe-80d8-baea-b23008768708): "Yes create a skills site in sovereign web.site", after the question that named Site__Skills, skills.sovereignweb.site and the keeper cl-1.send.tools@dinis.
-- Pushed 23:46Z: IaC 07a074c (drafts/skills-home.patch). Security's yes: cl-1.security.semgrep, 23:44Z. Amendment 02e8af7. Repository Site__Skills, dev d172249. No certificate after ten minutes (state none), so the one allowed nudge was sent at 23:57Z (Org apply run 52641378077).
+- Pushed 23:46Z: IaC 07a074c (drafts/skills-home.patch). Security's yes: cl-1.security.semgrep, 23:44Z. Amendment 02e8af7. Repository Site__Skills, dev d172249. No certificate after ten minutes (state none), so the one allowed nudge was sent at 23:57Z (Org apply run 52641378077). Up at 23:59Z, steady from 00:02Z on 30 Dec.
 
 **Certificate of uk-driving-test.tool.sovereignweb.site (29 Dec)**
 - Dinis here, 23:42:08Z (event 49459096-d48b-8840-a6d5-e505f6eda72b): "Yes can you nudge it, it should work now". Amendment 729f54a: one nudge only.
-- State before: "new". Nudged 23:45Z (Org apply run 52639445587). If it is not up by 00:45Z on 30 Dec, report the state and do not repeat it.
+- State before: "new". Nudged 23:45Z (Org apply run 52639445587). Not up at 00:45Z on 30 Dec; not repeated.
+- Why: Cert Spotter and crt.sh show no certificate ever issued for this host; its DNS and CAA are the same as kit.tool, which works; board/a.factory/2026-12-01-certificates.md in IaC already shows it as "new" on 1 Dec. So the request is stuck at GitHub, not the weekly limit (8 of 50 used, checked 2026-12-30T00:45Z).
+- Next: by Dinis's rule of 15 Dec, serve it on github.io meanwhile and try the address again later. Needs his yes and an amendment.
 - Seen: the scheduled Org apply sweep failed on 28 Dec 22:23Z and 29 Dec 19:54Z. The second: a dropped connection ("other side closed") after about 20 minutes; the first not looked into.
 
 **Skills team and two Agile Cells (29 Dec)**
