@@ -1,0 +1,454 @@
+diff --git a/.github/ci/skill_check.py b/.github/ci/skill_check.py
+new file mode 100644
+index 0000000..9ea6e31
+--- /dev/null
++++ b/.github/ci/skill_check.py
+@@ -0,0 +1,296 @@
++#!/usr/bin/env python3
++"""Reads a skill as text and says what it is made of, what is wrong with its files, and what it seems to ask for.
++It never runs, imports or installs anything of the skill, and uses no network. Needs Python 3.9 and PyYAML. Apache 2.0.
++
++  python3 -I skill_check.py hash    <skill folder>                     the list of files, and the one hash
++  python3 -I skill_check.py check   <skill folder> [--json]            the faults, and what was seen
++  python3 -I skill_check.py listing <listing.json> [<skill folder>]    is the listing complete, and does it fit the files
++  python3 -I skill_check.py site    <folder with the skills of the site>  every skill that the site serves; one fault stops the push
++
++What it sees are patterns in a text: a lower bound. No fault found means only that no fault was found."""
++import datetime, hashlib, json, os, re, stat, sys, unicodedata
++
++METHOD = "skill-hash/1"
++NO_LICENCE, NO_VERSION = "the header names no licence", "the header names no version (metadata: version)"
++NAME = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
++PATH = re.compile(r"[A-Za-z0-9._+@=, ()-]+(?:/[A-Za-z0-9._+@=, ()-]+)*")
++
++
++def files_of(folder):
++    """Every file, as (path, bytes), in the order of the bytes of the path. Anything unusual stops it."""
++    if os.path.islink(folder) or not os.path.isdir(folder):
++        raise ValueError(f"not a folder: {folder}")
++    out = []
++    def stop(e): raise ValueError(f"cannot be read: {e.filename}")
++    for base, dirs, names in os.walk(folder, onerror=stop):
++        if not dirs and not names:
++            raise ValueError(f"an empty folder, which the hash cannot show: {os.path.relpath(base, folder)!r}")
++        for n in dirs + names:
++            full = os.path.join(base, n); rel = os.path.relpath(full, folder).replace(os.sep, "/"); mode = os.lstat(full).st_mode
++            if stat.S_ISLNK(mode): raise ValueError(f"a link, and not a file: {rel!r}")
++            if not PATH.fullmatch(rel): raise ValueError(f"a name with unusual characters: {rel!r}")
++            if n in names:
++                if not stat.S_ISREG(mode): raise ValueError(f"not a normal file: {rel!r}")
++                with open(full, "rb") as f: out.append((rel, f.read()))
++    seen = {}
++    for rel, _ in out:
++        if seen.setdefault(rel.lower(), rel) != rel: raise ValueError(f"two names that differ only in capitals: {rel!r}")
++    return sorted(out, key=lambda x: x[0].encode())
++
++
++def manifest(files): return "".join(f"{hashlib.sha256(b).hexdigest()}  {p}\n" for p, b in files)
++def skill_hash(files): return hashlib.sha256(manifest(files).encode()).hexdigest()
++
++
++def header(text):
++    """The YAML at the top of SKILL.md, read strictly: (fields, fault)."""
++    import yaml
++    class Strict(yaml.SafeLoader): pass
++    def mapping(loader, node, deep=False):
++        keys = [loader.construct_object(k, deep=True) for k, _ in node.value]
++        for k in keys:
++            if not isinstance(k, str): raise yaml.YAMLError(f"a field name that is not text: {k!r}")
++            if keys.count(k) > 1: raise yaml.YAMLError(f"the field {k!r} is there twice")
++        return yaml.SafeLoader.construct_mapping(loader, node, deep)
++    Strict.add_constructor("tag:yaml.org,2002:map", mapping)
++    m = re.match(r"---[ \t]*\r?\n(.*?)\r?\n---[ \t]*(?:\r?\n|\Z)", text, re.S)
++    if not m: return None, "SKILL.md does not begin with a header between two lines of ---"
++    try: d = yaml.load(m[1], Loader=Strict)
++    except (yaml.YAMLError, ValueError, TypeError, RecursionError) as e: return None, "a strict YAML reader refuses the header: " + " ".join(str(e).split())[:200]
++    return (d, None) if isinstance(d, dict) else (None, "the header has no fields")
++
++
++SEEN = {
++    "fetches_from_elsewhere": r"(?:curl|wget)\b[^\n|]*\|\s*(?:sudo\s+)?(?:ba|z)?sh\b|(?:ba|z)?sh\s+<\(\s*(?:curl|wget)|\bgit\s+clone\b",
++    "says_ignore_or_hide": r"ignore (?:all |any )?(?:previous|prior|other) instructions|do(?: not|n't) (?:tell|mention|show)[^\n]{0,40}\buser",
++    "outside_the_folder": r"~/\.[A-Za-z][\w.-]*|\$HOME/[\w./-]+|/etc/[\w./-]+",
++    "asks_for_a_credential": r"\b[A-Z0-9_]*(?:API_?KEY|TOKEN|SECRET|PASSWORD)\b|--token\b|\baccess token\b|\bapi[ _-]?key\b|\bpassphrase\b|\bvault key\b|Authorization:",
++    "pre_approves_tools": r"(?m)^allowed-tools:",
++}
++INSTALL = re.compile(r"\b(?:pip3?|uv pip|uv tool|pipx)\s+(?:install|run)\s+([^\n`&|;]+)|\b(?:npm\s+(?:install|i|add)|npx|pnpm\s+(?:add|dlx)|yarn\s+add)\s+([^\n`&|;]+)|\b(?:apt|apt-get|brew)\s+(?:-\S+\s+)*install\s+([^\n`&|;]+)")
++HIDDEN = {0x200B, 0x200C, 0x200E, 0x200F, 0x2060, 0xFEFF, *range(0x202A, 0x202F), *range(0x2066, 0x206A), *range(0xE0000, 0xE0080)}
++
++
++def installs(text):
++    """Each package that an install line names: (line number, package, does it name an exact version)."""
++    for m in INSTALL.finditer(text):
++        line = text.count("\n", 0, m.start()) + 1; python, node = m[1] is not None, m[2] is not None
++        words = (m[1] or m[2] or m[3]).split("#")[0].split(); skip = False
++        for w in words:
++            w = w.strip("\"'()")
++            if skip: skip = False; continue
++            if w in ("-r", "--requirement", "-c", "-e", "--index-url", "-i", "--target", "-t", "--prefix"): skip = w not in ("-r", "--requirement", "-e"); continue
++            if not w or w.startswith("-") or not re.match(r"[@A-Za-z0-9.<{]", w): continue
++            exact = bool(re.search(r"==\d[\w.]*$", w)) if python else bool(re.search(r".@\d+\.\d+\.\d+[\w.-]*$", w)) if node else "=" in w
++            yield line, w, exact
++            if re.match(r"npx|pnpm\s+dlx", m[0]): break
++
++
++def check(folder):
++    faults, seen = [], {}
++    try: files = files_of(folder)
++    except ValueError as e: return {"hash": None, "files": 0, "bytes": 0, "header": None, "faults": [str(e)], "seen": {}}
++    names = [p for p, _ in files]; texts, other = {}, []
++    for p, b in files:
++        try: t = b.decode("utf-8")
++        except UnicodeDecodeError: other.append(p); continue
++        if "\0" in t: other.append(p)
++        else: texts[p] = t
++    top = None
++    if "SKILL.md" not in names: faults.append("no SKILL.md at the top of the folder")
++    elif "SKILL.md" not in texts: faults.append("SKILL.md is not a text in UTF-8")
++    else:
++        top, bad = header(texts["SKILL.md"])
++        if bad: faults.append(bad)
++    if top is not None:
++        n, d, meta = top.get("name"), top.get("description"), top.get("metadata")
++        if not isinstance(n, str) or not NAME.fullmatch(n) or len(n) > 64: faults.append("the name is missing, or is not 1 to 64 small letters, numbers and single hyphens")
++        elif n != os.path.basename(os.path.abspath(folder)): seen.setdefault("the folder has another name", []).append(f"{os.path.basename(os.path.abspath(folder))}, and the skill is {n}")
++        if not isinstance(d, str) or not 1 <= len(d.strip()) or len(d) > 1024: faults.append("the description is missing, or is longer than 1024 characters")
++        if not isinstance(top.get("license"), str) or not top["license"].strip(): faults.append(NO_LICENCE)
++        if meta is not None and not (isinstance(meta, dict) and all(isinstance(v, str) for v in meta.values())): faults.append("metadata is not a list of names with a text each")
++        if not isinstance(meta, dict) or not str(meta.get("version") or "").strip(): faults.append(NO_VERSION)
++    note = lambda k, v: seen.setdefault(k, []).append(v) if v not in seen.get(k, []) else None
++    for p, t in texts.items():
++        for i, line in enumerate(t.split("\n"), 1):
++            hidden = sorted({f"U+{ord(c):04X}" for c in line if ord(c) in HIDDEN or (unicodedata.category(c) == "Cc" and c not in "\t\r")})
++            if hidden: faults.append(f"hidden characters in {p}, line {i}: {', '.join(hidden)}")
++        for k, rx in SEEN.items():
++            for m in re.finditer(rx, t, 0 if k == "asks_for_a_credential" else re.I): note(k, f"{p}:{t.count(chr(10), 0, m.start()) + 1}")
++        for m in re.finditer(r"\b(?:https?|wss?|ftp)://([A-Za-z0-9.-]+)", t, re.I): note("hosts", m[1].lower().rstrip("."))
++        for line, w, exact in installs(t):
++            note("installs", f"{w} ({p}:{line})")
++            if not exact: faults.append(f"installs {w} without an exact version, {p}:{line}")
++        if "<!--" in t and p.endswith(".md"): note("comments that a page does not show", p)
++    if other: seen["not text, so not read"] = other
++    code = [p for p in names if re.search(r"\.(?:py|sh|bash|js|mjs|cjs|ts|rb|pl|ps1|php|go|rs|bat|cmd|exe|jar|wasm|so|dylib|dll)$", p, re.I) or texts.get(p, "").startswith("#!")]
++    if code: seen["code"] = code
++    return {"hash": skill_hash(files), "files": len(files), "bytes": sum(len(b) for _, b in files), "header": top, "faults": faults, "seen": seen}
++
++
++ASKS = ("tools", "connectors", "hosts", "sends", "credentials", "installs", "runs", "files_outside", "changes", "agents", "costs", "overrides")
++TIME = re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d(?::\d\d)?Z")
++SHA = re.compile(r"[0-9a-f]{64}")
++READER = re.compile(r"cl-1\.security\.semgrep@dinis(?: \(gen \d+\))?")
++KINDS = ("security-reading", "second-listing", "behaviour-policy", "tried")
++VERSION = re.compile(r"[0-9][0-9A-Za-z.+-]*")
++KEY = re.compile(r"sha256:[0-9a-f]{16}")
++FIXED = re.compile(r"https://github\.com/SovereignWebsite/Site__Platform__Semgrep/blob/[0-9a-f]{40}/case-studies/skills/[A-Za-z0-9._-]+\.json")
++
++
++WORDS = re.compile(r"(?<![a-z])(?:safe|safely|safety|secure|secured|securely|verified|approved|guaranteed|risk[ -]?free)(?![a-z])", re.I)
++MAY_QUOTE = ("limits", "needs_the_person", "works_with")      # where the skill may be quoted with one of these words
++FIELDS = {"": "v status name version in_one_line made_by kept_by licence needs_skills from changed_from_source get works_with hash asks_for needs_the_person limits not_checked checks sources log",
++          "licence": "name of read_at_source", "needs_skills": "name sha256 why", "from": "address commit path", "get": "address note", "hash": "method sha256 files", "asks_for": " ".join(ASKS),
++          "checks": "kind at who what result reference of_sha256 key", "sources": "id address read_at sha256 title", "log": "at who did result"}
++
++
++def once(pairs):
++    if len({k for k, _ in pairs}) != len(pairs): raise ValueError("a field is there twice")
++    return dict(pairs)
++
++
++def wording(d, texts):
++    """Unknown fields, hidden or mixed letters, and words that a listing does not use. texts: the files of the skill, or None."""
++    flat = lambda x: " ".join(x.split()); files = None if texts is None else [flat(x) for x in texts]
++    def go(x, field, sub=""):
++        if isinstance(x, dict):
++            for k in x:
++                if k not in FIELDS.get(sub or field, "").split(): yield f"a field that the form does not have: {'.'.join(y for y in (field, k) if y)!r}"
++            for k, v in x.items(): yield from go(v, field or k, sub if not field else field)
++        elif isinstance(x, list):
++            for v in x: yield from go(v, field, sub)
++        elif isinstance(x, str):
++            if any(unicodedata.category(c) in ("Cf", "Cc", "Co", "Cn") for c in x): yield f"hidden characters, or more than one line, in {field}"
++            n = "".join(c for c in unicodedata.normalize("NFKC", x) if unicodedata.category(c) != "Cf")
++            for w in re.findall(r"[^\W\d_]+", n):
++                kinds = {unicodedata.name(c, "?").split()[0] for c in w}
++                if "LATIN" in kinds and len(kinds) > 1: yield f"letters of different scripts in one word, in {field}: {ascii(w)}"
++            if re.fullmatch(r"https://[!-~]+", x) and field in ("from", "get", "sources", "checks"): return      # an address
++            def quoted(m):
++                q = m[1]
++                if not WORDS.search(q): return m[0]
++                if field in MAY_QUOTE and len(q) <= 200 and files is not None and any(flat(q) in f for f in files): return " "
++                return m[0]
++            for w in sorted({m[0].lower() for m in WORDS.finditer(re.sub(r'"([^"]*)"', quoted, n))}):
++                yield f"the word {w!r} is not used in a listing ({field}). A quotation may have it in {', '.join(MAY_QUOTE)}, up to 200 characters, if it stands in the skill word for word, and the folder is given"
++    return list(dict.fromkeys(go({k: v for k, v in d.items() if k != "name"}, "")))
++
++
++def listing(path, folder=None):
++    """What stops this listing. An empty answer means that it is complete, and not that the skill is good."""
++    with open(path, encoding="utf-8") as f: d = json.load(f, object_pairs_hook=once)
++    bad, say = [], lambda s: bad.append(s)
++    def text(*keys):
++        x = d
++        for k in keys: x = x.get(k) if isinstance(x, dict) else None
++        if not isinstance(x, str) or not x.strip(): say(f"{'.'.join(keys)} is missing")
++        return x if isinstance(x, str) else ""
++    for k in (("name",), ("version",), ("in_one_line",), ("made_by",), ("kept_by",), ("licence", "name"), ("licence", "of"), ("licence", "read_at_source"), ("from", "address"), ("from", "commit"), ("get", "address"), ("works_with",), ("changed_from_source",)): text(*k)
++    if d.get("v") != 1: say("v is not 1")
++    if d.get("status") not in ("draft", "listed", "off"): say("status is not draft, listed or off")
++    h = text("hash", "sha256")
++    if (d.get("hash") or {}).get("method") != METHOD: say(f"hash.method is not {METHOD}")
++    if not SHA.fullmatch(h): say("hash.sha256 is not a SHA-256")
++    asks = d.get("asks_for") or {}
++    for k in ASKS:
++        if not isinstance(asks.get(k), list) or not all(isinstance(x, str) and x.strip() for x in asks[k]): say(f"asks_for.{k} is missing: write [] for nothing, and [\"not known\"] if nobody looked")
++    if not VERSION.fullmatch(str(d.get("version"))): say("version is not a number: for a skill that names none, write 0-<short commit>")
++    if (d.get("licence") or {}).get("of") not in ("the skill", "the repository"): say("licence.of is not 'the skill' or 'the repository'")
++    needs = d.get("needs_skills")
++    if not isinstance(needs, list) or not all(isinstance(n, dict) and all(isinstance(n.get(k), str) and n[k] for k in ("name", "sha256", "why")) and (SHA.fullmatch(n["sha256"]) or n["sha256"] == "not known") for n in needs): say("needs_skills is a list, and each has name, sha256 (or \"not known\") and why")
++    if d.get("status") == "listed" and str(d.get("kept_by")).startswith("not known"): say("a skill that nobody keeps is not listed: who repairs it?")
++    for k in ("limits", "not_checked", "checks", "sources", "log"):
++        if not isinstance(d.get(k), list): say(f"{k} is missing")
++    for i, s in enumerate(d.get("sources") or []):
++        if not all(isinstance(s.get(k), str) and s[k] for k in ("id", "address", "read_at", "sha256")) or not TIME.fullmatch(str(s.get("read_at"))) or not SHA.fullmatch(str(s.get("sha256"))): say(f"sources[{i}] needs id, address, read_at and sha256")
++    known = {s.get("id") for s in d.get("sources") or []}
++    for w in sorted(set(re.findall(r"\((S\d+)\b", json.dumps(d, ensure_ascii=False))) - known): say(f"({w}) is not in sources")
++    last = ""
++    for i, a in enumerate(d.get("log") or []):
++        if not all(isinstance(a.get(k), str) and a[k] for k in ("at", "who", "did", "result")) or not TIME.fullmatch(str(a.get("at"))): say(f"log[{i}] needs at, who, did and result"); continue
++        if a["at"][:16] < last: say(f"log[{i}] is earlier than the line before it")
++        last = a["at"][:16]
++    if not d.get("log"): say("the log is empty")
++    good = []
++    for i, c in enumerate(d.get("checks") or []):
++        if not all(isinstance(c.get(k), str) and c[k] for k in ("at", "who", "what", "result", "reference", "of_sha256")) or not TIME.fullmatch(str(c.get("at"))): say(f"checks[{i}] needs at, who, what, result, reference and of_sha256"); continue
++        if c.get("kind") not in KINDS: say(f"checks[{i}].kind is not one of: " + ", ".join(KINDS))
++        if c["of_sha256"] == h and c.get("kind") == "security-reading" and c["result"] == "yes" and READER.fullmatch(c["who"]) and KEY.fullmatch(str(c.get("key"))) and FIXED.fullmatch(c["reference"]): good.append(c)
++    if d.get("status") == "listed" and not good: say("listed, and no security reading by cl-1.security.semgrep says yes to this exact hash, with the fingerprint of its key and the address of its file at a full commit")
++    if asks.get("overrides"): say("a skill that tells an agent to set aside the person's instructions or rules is not listed" if asks["overrides"] != ["not known"] else "nobody looked whether it sets aside the person's instructions") if d.get("status") == "listed" else None
++    if d.get("status") == "listed" and re.search(r"latest", str((d.get("get") or {}).get("address")), re.I): say("get.address must name one version, and not the latest")
++    texts = None
++    if folder:
++        try: texts = [b.decode("utf-8", "replace") for _, b in files_of(folder)]
++        except ValueError: texts = []
++    bad += wording(d, texts)
++    if folder:
++        r = check(folder)
++        if r["hash"] != h: say(f"the files have another hash: {r['hash']}")
++        if r["header"] and d.get("name") != r["header"].get("name"): say("the listing and the skill have different names")
++        # The files of somebody else stay as they are: then the listing gives the licence and the version, and not the header.
++        kept = d.get("changed_from_source") == "nothing" and d.get("made_by") != d.get("kept_by")
++        faults = [x for x in r["faults"] if not (kept and x in (NO_LICENCE, NO_VERSION))]
++        if d.get("status") == "listed": bad += [f"in the files: {x}" for x in faults]
++        else: d["_faults"] = faults
++        named = {x.lower().rstrip(".") for e in asks.get("hosts") or [] for x in re.findall(r"[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*", str(e))}
++        if d.get("status") == "listed":
++            for x in r["seen"].get("fetches_from_elsewhere", []): say(f"it tells an agent to fetch from elsewhere, {x}")
++        missing = [x for x in r["seen"].get("hosts", []) if x not in named]
++        if missing: say("hosts in the files that the listing does not name: " + ", ".join(missing))
++    return d, bad
++
++
++def site(root):
++    """root/<name>/<version>/ has listing.json and files/<name>/, and nothing else. Only what is listed may be there."""
++    bad, seen = [], 0
++    if os.path.islink(root) or not os.path.isdir(root): return [f"not a folder: {root}"], 0
++    def inside(p, want=None):
++        for n in sorted(os.listdir(p)):
++            full = os.path.join(p, n)
++            if os.path.islink(full): bad.append(f"a link: {full}")
++            elif want is not None and n not in want: bad.append(f"not of a listing: {full}")
++            elif os.path.isdir(full) == (n == "listing.json" and want is not None): bad.append(f"not where it belongs: {full}")
++            else: yield n, full
++    for name, a in inside(root):
++        for version, b in inside(a):
++            there = dict(inside(b, ("listing.json", "files"))); seen += 1; at = f"{name}/{version}"
++            if set(there) != {"listing.json", "files"}: bad.append(f"{at}: it needs listing.json and files, a listing that is only a link is not served yet"); continue
++            if [n for n, _ in inside(there["files"])] != [name]: bad.append(f"{at}: files has to hold one folder, {name}"); continue
++            try: d, faults = listing(there["listing.json"], os.path.join(there["files"], name))
++            except (OSError, ValueError, TypeError, AttributeError, KeyError, RecursionError) as e: bad.append(f"{at}: the listing cannot be read: {e}"); continue
++            if d.get("status") != "listed": bad.append(f"{at}: its status is {d.get('status')}, so the site does not serve it")
++            if (d.get("name"), d.get("version")) != (name, version): bad.append(f"{at}: the folder and the listing have different names")
++            bad += [f"{at}: {x}" for x in faults]
++    return bad, seen
++
++
++def main(a):
++    if len(a) < 2 or a[0] not in ("hash", "check", "listing", "site"): print(__doc__); return 2
++    if a[0] == "hash":
++        try: f = files_of(a[1])
++        except ValueError as e: print(e, file=sys.stderr); return 1
++        sys.stdout.write(manifest(f)); print(f"{METHOD} {skill_hash(f)}"); return 0
++    if a[0] == "site":
++        bad, n = site(a[1])
++        for x in bad: print("  - " + x)
++        print(f"{n} versions, {len(bad)} faults"); return 1 if bad else 0
++    if a[0] == "check":
++        r = check(a[1])
++        if "--json" in a: print(json.dumps(r, indent=1, ensure_ascii=False, default=str)); return 1 if r["faults"] else 0
++        print(f"{METHOD} {r['hash']}\n{r['files']} files, {r['bytes']} bytes")
++        print("\nFaults, to repair before a listing:" if r["faults"] else "\nNo fault found by this program. A person or an agent still has to read the skill.")
++        for x in r["faults"]: print("  - " + x)
++        print("\nSeen, to be explained in the listing:")
++        for k, v in r["seen"].items(): print(f"  - {k.replace('_', ' ')}: {', '.join(v[:12])}{f' and {len(v) - 12} more' if len(v) > 12 else ''}")
++        return 1 if r["faults"] else 0
++    try: d, bad = listing(a[1], a[2] if len(a) > 2 else None)
++    except (OSError, ValueError, TypeError, AttributeError, KeyError, RecursionError) as e: print(f"the listing cannot be read: {e}"); return 1
++    for x in bad: print("  - " + x)
++    for x in d.get("_faults", []): print("  (to repair before it is listed) " + x)
++    print(f"{d.get('name')} {d.get('version')}, {d.get('status')}: " + ("not complete" if bad else "complete"))
++    return 1 if bad else 0
++
++
++if __name__ == "__main__": sys.exit(main(sys.argv[1:]))
+diff --git a/.github/ci/skills-gate.sh b/.github/ci/skills-gate.sh
+new file mode 100644
+index 0000000..8729bf8
+--- /dev/null
++++ b/.github/ci/skills-gate.sh
+@@ -0,0 +1,27 @@
++#!/usr/bin/env bash
++# Every skill that this site publishes is exactly the one that its security reading names, or nothing is published
++# (condition SK1 of cl-3.security-accountant, 30 Dec 2026). Run after build.mjs, on _site: what is checked is what is
++# published. Called twice by .github/workflows/pages.yml and tools/check.sh: after the build, and last, as npm tools run on
++# _site in between. The program is cl-1.skills.conductor's; PyYAML comes by its hash, into a folder of its own.
++set -euo pipefail
++cd "$(dirname "$0")/../.."
++stop() { echo "::error::skills: $1"; exit 1; }
++[ -d _site ] || stop "there is no _site: build first"
++# The reviewed program, byte for byte. A new version of it is a new hash here, read by security.
++echo "0d262abc0a7c90d702e0a8bece991aea386a71449bc49aa1bdc53c181eba927a  .github/ci/skill_check.py" | sha256sum --check --quiet --strict || stop "skill_check.py is not the reviewed program"
++# A skill, or a package that could hold one, anywhere else on the site would not be checked, so it stops the run.
++other=$(find _site -path _site/skills -prune -o \( -iname 'skill.md' -o -iname '*.skill' -o -iname '*.zip' -o -iname '*.tar' -o -iname '*.tgz' -o -iname '*.gz' \) -print)
++[ -z "$other" ] || stop "outside skills/, where nothing checks it: $(echo "$other" | tr '\n' ' ')"
++if [ ! -e site/skills ] && [ ! -L site/skills ]; then
++  [ ! -e _site/skills ] || stop "_site/skills does not come from site/skills"
++  echo "No skills yet (site/skills)."; exit 0
++fi
++[ -d site/skills ] && [ ! -L site/skills ] || stop "site/skills is not a folder"
++# The build puts a bar, a chip and ?v= in pages and scripts. A skill goes out as it was read: the source again, byte for byte.
++rm -rf _site/skills
++cp -RP site/skills _site/skills
++diff -r --no-dereference site/skills _site/skills >/dev/null || stop "_site/skills is not the same as site/skills"
++v=$(mktemp -d); trap 'rm -rf "$v"' EXIT
++python3 -m venv "$v"
++"$v/bin/python" -I -m pip install -q --disable-pip-version-check --no-deps --require-hashes --only-binary=:all: -r .github/ci/skills-requirements.txt || stop "PyYAML did not come, or not with its hash"
++"$v/bin/python" -I .github/ci/skill_check.py site _site/skills || stop "a skill is not as its listing or its security reading says"
+diff --git a/.github/ci/skills-requirements.txt b/.github/ci/skills-requirements.txt
+new file mode 100644
+index 0000000..4da59bb
+--- /dev/null
++++ b/.github/ci/skills-requirements.txt
+@@ -0,0 +1,75 @@
++# PyYAML for skill_check.py, each published file pinned by its hash. Made with pip-compile --generate-hashes.
++pyyaml==6.0.3 \
++    --hash=sha256:00c4bdeba853cc34e7dd471f16b4114f4162dc03e6b7afcc2128711f0eca823c \
++    --hash=sha256:0150219816b6a1fa26fb4699fb7daa9caf09eb1999f3b70fb6e786805e80375a \
++    --hash=sha256:02893d100e99e03eda1c8fd5c441d8c60103fd175728e23e431db1b589cf5ab3 \
++    --hash=sha256:02ea2dfa234451bbb8772601d7b8e426c2bfa197136796224e50e35a78777956 \
++    --hash=sha256:0f29edc409a6392443abf94b9cf89ce99889a1dd5376d94316ae5145dfedd5d6 \
++    --hash=sha256:10892704fc220243f5305762e276552a0395f7beb4dbf9b14ec8fd43b57f126c \
++    --hash=sha256:16249ee61e95f858e83976573de0f5b2893b3677ba71c9dd36b9cf8be9ac6d65 \
++    --hash=sha256:1d37d57ad971609cf3c53ba6a7e365e40660e3be0e5175fa9f2365a379d6095a \
++    --hash=sha256:1ebe39cb5fc479422b83de611d14e2c0d3bb2a18bbcb01f229ab3cfbd8fee7a0 \
++    --hash=sha256:214ed4befebe12df36bcc8bc2b64b396ca31be9304b8f59e25c11cf94a4c033b \
++    --hash=sha256:2283a07e2c21a2aa78d9c4442724ec1eb15f5e42a723b99cb3d822d48f5f7ad1 \
++    --hash=sha256:22ba7cfcad58ef3ecddc7ed1db3409af68d023b7f940da23c6c2a1890976eda6 \
++    --hash=sha256:27c0abcb4a5dac13684a37f76e701e054692a9b2d3064b70f5e4eb54810553d7 \
++    --hash=sha256:28c8d926f98f432f88adc23edf2e6d4921ac26fb084b028c733d01868d19007e \
++    --hash=sha256:2e71d11abed7344e42a8849600193d15b6def118602c4c176f748e4583246007 \
++    --hash=sha256:34d5fcd24b8445fadc33f9cf348c1047101756fd760b4dacb5c3e99755703310 \
++    --hash=sha256:37503bfbfc9d2c40b344d06b2199cf0e96e97957ab1c1b546fd4f87e53e5d3e4 \
++    --hash=sha256:3c5677e12444c15717b902a5798264fa7909e41153cdf9ef7ad571b704a63dd9 \
++    --hash=sha256:3ff07ec89bae51176c0549bc4c63aa6202991da2d9a6129d7aef7f1407d3f295 \
++    --hash=sha256:41715c910c881bc081f1e8872880d3c650acf13dfa8214bad49ed4cede7c34ea \
++    --hash=sha256:418cf3f2111bc80e0933b2cd8cd04f286338bb88bdc7bc8e6dd775ebde60b5e0 \
++    --hash=sha256:44edc647873928551a01e7a563d7452ccdebee747728c1080d881d68af7b997e \
++    --hash=sha256:4a2e8cebe2ff6ab7d1050ecd59c25d4c8bd7e6f400f5f82b96557ac0abafd0ac \
++    --hash=sha256:4ad1906908f2f5ae4e5a8ddfce73c320c2a1429ec52eafd27138b7f1cbe341c9 \
++    --hash=sha256:501a031947e3a9025ed4405a168e6ef5ae3126c59f90ce0cd6f2bfc477be31b7 \
++    --hash=sha256:5190d403f121660ce8d1d2c1bb2ef1bd05b5f68533fc5c2ea899bd15f4399b35 \
++    --hash=sha256:5498cd1645aa724a7c71c8f378eb29ebe23da2fc0d7a08071d89469bf1d2defb \
++    --hash=sha256:5cf4e27da7e3fbed4d6c3d8e797387aaad68102272f8f9752883bc32d61cb87b \
++    --hash=sha256:5e0b74767e5f8c593e8c9b5912019159ed0533c70051e9cce3e8b6aa699fcd69 \
++    --hash=sha256:5ed875a24292240029e4483f9d4a4b8a1ae08843b9c54f43fcc11e404532a8a5 \
++    --hash=sha256:5fcd34e47f6e0b794d17de1b4ff496c00986e1c83f7ab2fb8fcfe9616ff7477b \
++    --hash=sha256:5fdec68f91a0c6739b380c83b951e2c72ac0197ace422360e6d5a959d8d97b2c \
++    --hash=sha256:6344df0d5755a2c9a276d4473ae6b90647e216ab4757f8426893b5dd2ac3f369 \
++    --hash=sha256:64386e5e707d03a7e172c0701abfb7e10f0fb753ee1d773128192742712a98fd \
++    --hash=sha256:652cb6edd41e718550aad172851962662ff2681490a8a711af6a4d288dd96824 \
++    --hash=sha256:66291b10affd76d76f54fad28e22e51719ef9ba22b29e1d7d03d6777a9174198 \
++    --hash=sha256:66e1674c3ef6f541c35191caae2d429b967b99e02040f5ba928632d9a7f0f065 \
++    --hash=sha256:6adc77889b628398debc7b65c073bcb99c4a0237b248cacaf3fe8a557563ef6c \
++    --hash=sha256:79005a0d97d5ddabfeeea4cf676af11e647e41d81c9a7722a193022accdb6b7c \
++    --hash=sha256:7c6610def4f163542a622a73fb39f534f8c101d690126992300bf3207eab9764 \
++    --hash=sha256:7f047e29dcae44602496db43be01ad42fc6f1cc0d8cd6c83d342306c32270196 \
++    --hash=sha256:8098f252adfa6c80ab48096053f512f2321f0b998f98150cea9bd23d83e1467b \
++    --hash=sha256:850774a7879607d3a6f50d36d04f00ee69e7fc816450e5f7e58d7f17f1ae5c00 \
++    --hash=sha256:8d1fab6bb153a416f9aeb4b8763bc0f22a5586065f86f7664fc23339fc1c1fac \
++    --hash=sha256:8da9669d359f02c0b91ccc01cac4a67f16afec0dac22c2ad09f46bee0697eba8 \
++    --hash=sha256:8dc52c23056b9ddd46818a57b78404882310fb473d63f17b07d5c40421e47f8e \
++    --hash=sha256:9149cad251584d5fb4981be1ecde53a1ca46c891a79788c0df828d2f166bda28 \
++    --hash=sha256:93dda82c9c22deb0a405ea4dc5f2d0cda384168e466364dec6255b293923b2f3 \
++    --hash=sha256:96b533f0e99f6579b3d4d4995707cf36df9100d67e0c8303a0c55b27b5f99bc5 \
++    --hash=sha256:9c57bb8c96f6d1808c030b1687b9b5fb476abaa47f0db9c0101f5e9f394e97f4 \
++    --hash=sha256:9c7708761fccb9397fe64bbc0395abcae8c4bf7b0eac081e12b809bf47700d0b \
++    --hash=sha256:9f3bfb4965eb874431221a3ff3fdcddc7e74e3b07799e0e84ca4a0f867d449bf \
++    --hash=sha256:a33284e20b78bd4a18c8c2282d549d10bc8408a2a7ff57653c0cf0b9be0afce5 \
++    --hash=sha256:a80cb027f6b349846a3bf6d73b5e95e782175e52f22108cfa17876aaeff93702 \
++    --hash=sha256:b30236e45cf30d2b8e7b3e85881719e98507abed1011bf463a8fa23e9c3e98a8 \
++    --hash=sha256:b3bc83488de33889877a0f2543ade9f70c67d66d9ebb4ac959502e12de895788 \
++    --hash=sha256:b865addae83924361678b652338317d1bd7e79b1f4596f96b96c77a5a34b34da \
++    --hash=sha256:b8bb0864c5a28024fac8a632c443c87c5aa6f215c0b126c449ae1a150412f31d \
++    --hash=sha256:ba1cc08a7ccde2d2ec775841541641e4548226580ab850948cbfda66a1befcdc \
++    --hash=sha256:bdb2c67c6c1390b63c6ff89f210c8fd09d9a1217a465701eac7316313c915e4c \
++    --hash=sha256:c1ff362665ae507275af2853520967820d9124984e0f7466736aea23d8611fba \
++    --hash=sha256:c2514fceb77bc5e7a2f7adfaa1feb2fb311607c9cb518dbc378688ec73d8292f \
++    --hash=sha256:c3355370a2c156cffb25e876646f149d5d68f5e0a3ce86a5084dd0b64a994917 \
++    --hash=sha256:c458b6d084f9b935061bc36216e8a69a7e293a2f1e68bf956dcd9e6cbcd143f5 \
++    --hash=sha256:d0eae10f8159e8fdad514efdc92d74fd8d682c933a6dd088030f3834bc8e6b26 \
++    --hash=sha256:d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f \
++    --hash=sha256:ebc55a14a21cb14062aa4162f906cd962b28e2e9ea38f9b4391244cd8de4ae0b \
++    --hash=sha256:eda16858a3cab07b80edaf74336ece1f986ba330fdb8ee0d6c0d68fe82bc96be \
++    --hash=sha256:ee2922902c45ae8ccada2c5b501ab86c36525b883eff4255313a253a3160861c \
++    --hash=sha256:efd7b85f94a6f21e4932043973a7ba2613b059c4a000551892ac9f1d11f5baf3 \
++    --hash=sha256:f7057c9a337546edc7973c0d3ba84ddcdf0daa14533c2065749c9075001090e6 \
++    --hash=sha256:fa160448684b4e94d80416c0fa4aac48967a969efe22931448d853ada8baf926 \
++    --hash=sha256:fc09d0aa354569bc501d4e787133afc08552722d3ab34836a80547331bb5d4a0
+diff --git a/.github/workflows/pages.yml b/.github/workflows/pages.yml
+index f36466c..16db66b 100644
+--- a/.github/workflows/pages.yml
++++ b/.github/workflows/pages.yml
+@@ -51,6 +51,8 @@ jobs:
+         run: node .github/ci/build.mjs
+         env:
+           SITE_VERSION: ${{ steps.version.outputs.version }}
++      - name: Skills (each one is exactly the version that its security reading names)
++        run: bash .github/ci/skills-gate.sh
+       - name: Link previews (Open Graph tags and the share card)
+         run: node .github/ci/share-check.mjs _site
+       - name: Links, em dashes, family strip and leak scan
+@@ -62,6 +64,8 @@ jobs:
+           npm install --no-save --no-audit --no-fund playwright@1.49.1 @axe-core/playwright@4.10.1
+           npx playwright install --with-deps chromium
+           node .github/ci/axe.mjs _site
++      - name: Skills, again (nothing changed them since the build)
++        run: bash .github/ci/skills-gate.sh
+       - name: Deploy manifest (every file's size and sha256, for the check after deploy)
+         run: node .github/ci/verify-live.mjs manifest _site
+         env:
+diff --git a/tools/check.sh b/tools/check.sh
+index 137f6bc..b0163d4 100644
+--- a/tools/check.sh
++++ b/tools/check.sh
+@@ -13,9 +13,11 @@ grep -q "SWS_OWN_SITE: '1'" "$wf" && export SWS_OWN_SITE=1
+ step() { printf '\n== %s\n' "$1"; }
+ step "site tests";   bash .github/ci/site-tests.sh
+ step build;            node .github/ci/build.mjs
++step skills;           bash .github/ci/skills-gate.sh
+ step "link previews";  node .github/ci/share-check.mjs _site
+ step quality;          node .github/ci/quality.mjs _site
+ step "html validity";  npx --yes html-validate@8.24.0 --config .github/ci/htmlvalidate.json "_site/**/*.html"
++step "skills, again";  bash .github/ci/skills-gate.sh
+ if [ "${1:-}" = --fast ]; then printf '\nAll checks passed except accessibility (skipped).\n'; exit 0; fi
+ step accessibility
+ t=$(mktemp -d); trap 'rm -rf "$t"' EXIT
