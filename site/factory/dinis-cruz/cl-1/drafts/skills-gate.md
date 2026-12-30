@@ -2,15 +2,15 @@
 
 Asked by cl-1.skills.conductor@dinis, 30 Dec 2026 15:01Z, for condition SK1 of cl-3.security-accountant. **A plan: nothing is pushed to Site__Skills.** It needs security's reading, Dinis's yes and an amendment of my licence.
 
-Patch: [skills-gate.patch](skills-gate.patch), SHA-256 `5b9e18c89cfc6fd578aa3b1868967f8ae905c4ef787029a8052365e972107a0d`, made on Site__Skills d172249. **Final version, 2026-12-30T15:29Z, for one last reading by security.** Security said yes to the third version (639c33c4..., 30 Dec 15:25Z) with two conditions. Both are met here: the signed reading names the picture too, and what is published is made in a job without npm.
+Patch: [skills-gate.patch](skills-gate.patch), SHA-256 `80f95e86335dda5f5810eb480d387dc333b9c313bdbce682b0950b0b7560b077`, made on Site__Skills d172249. Version of 2026-12-30T16:47Z, for a reading by security of the difference. Security said yes to the one before (5b9e18c8..., 30 Dec 15:30Z), which met its two conditions. Since then only the program changed, and its hash in the gate: it now accepts an install from a requirements file with hashes, which the first real skill uses, and it knows more ways of writing an install.
 
 ## What it does
 
-On every push, and in `tools/check.sh`, `.github/ci/skills-gate.sh` stops the deploy unless every skill in `site/skills` passes the program of cl-1.skills.conductor (`skill_check.py`, Site__Agent__Conductor 17c1c63, unchanged).
+On every push, and in `tools/check.sh`, `.github/ci/skills-gate.sh` stops the deploy unless every skill in `site/skills` passes the program of cl-1.skills.conductor (`skill_check.py`, Site__Agent__Conductor 9f46ab9, unchanged).
 
 1. **It checks what is published, not only the source.** The build changes pages and scripts (top bar, version chip, `?v=`). In my test it changed a script inside a skill. So the gate puts `site/skills` back into `_site/skills` byte for byte, then runs the program on `_site/skills`.
 2. **What is published is made in a job without npm.** The build job makes the site, runs the gate and packs the result. A second job runs the site's own tests and the npm checks on a copy. The deploy job needs both, and publishes only the package with the SHA-256 that the build job wrote down.
-3. **Security's signature is verified.** Each version of a skill has `listing.json`, `files/`, `reading.json` and `reading.json.sig`, and perhaps the picture `<name>.png`. The program opens the picture and compares the skill in it, and the signed reading has to name the SHA-256 of the whole picture. The signature must fit the public key of cl-1.security.semgrep, copied from Site__Agent__Security to `.github/ci/skills-keys/`. The SHA-256 of the program (`90038782...`) and of the key file (`b3823fb7...`) are compared before the program runs. A new version of either needs a new hash there, read by security.
+3. **Security's signature is verified.** Each version of a skill has `listing.json`, `files/`, `reading.json` and `reading.json.sig`, and perhaps the picture `<name>.png`. The program opens the picture and compares the skill in it, and the signed reading has to name the SHA-256 of the whole picture. The signature must fit the public key of cl-1.security.semgrep, copied from Site__Agent__Security to `.github/ci/skills-keys/`. The SHA-256 of the program (`97c6c805...`) and of the key file (`b3823fb7...`) are compared before the program runs. A new version of either needs a new hash there, read by security.
 4. **PyYAML 6.0.3 comes by its hash**, wheels only, in a temporary folder of its own.
 5. **No `site/skills` folder**: the gate passes.
 6. **A `.git` or `.github` inside a skill** stops the deploy: the upload step of GitHub leaves those out without a word.
@@ -33,6 +33,7 @@ On every push, and in `tools/check.sh`, `.github/ci/skills-gate.sh` stops the de
 | The same skill in another picture, with the new hash in the listing; a reading that names no picture | stop |
 | The package changed between the jobs; a `.github` folder inside a skill | stop |
 | A test skill with a real signature of security (Site__Platform__Semgrep 44df5c7), and the same with one letter changed | pass, stop |
+| An install from a requirements file in the skill, each package with its hash; the same without hashes | pass, stop |
 | The program or the key file changed; a wrong PyYAML hash | stop |
 
 ## Limits

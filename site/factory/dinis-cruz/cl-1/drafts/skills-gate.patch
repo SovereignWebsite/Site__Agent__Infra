@@ -1,9 +1,9 @@
 diff --git a/.github/ci/skill_check.py b/.github/ci/skill_check.py
 new file mode 100644
-index 0000000..fe2c1e2
+index 0000000..3499c3e
 --- /dev/null
 +++ b/.github/ci/skill_check.py
-@@ -0,0 +1,355 @@
+@@ -0,0 +1,383 @@
 +#!/usr/bin/env python3
 +"""Reads a skill as text and says what it is made of, what is wrong with its files, and what it seems to ask for.
 +It never runs, imports or installs anything of the skill, and uses no network. Needs Python 3.9 and PyYAML, and for `site` ssh-keygen too. Apache 2.0.
@@ -73,24 +73,46 @@ index 0000000..fe2c1e2
 +    "asks_for_a_credential": r"\b[A-Z0-9_]*(?:API_?KEY|TOKEN|SECRET|PASSWORD)\b|--token\b|\baccess token\b|\bapi[ _-]?key\b|\bpassphrase\b|\bvault key\b|Authorization:",
 +    "pre_approves_tools": r"(?m)^allowed-tools:",
 +}
-+INSTALL = re.compile(r"\b(?:pip3?|uv pip|uv tool|pipx)\s+(?:install|run)\s+([^\n`&|;]+)|\b(?:npm\s+(?:install|i|add)|npx|pnpm\s+(?:add|dlx)|yarn\s+add)\s+([^\n`&|;]+)|\b(?:apt|apt-get|brew)\s+(?:-\S+\s+)*install\s+([^\n`&|;]+)")
++INSTALL = re.compile(r"""\b(?:(?P<py>(?:uv\s+pip|pip[\d.]*|pipx)\s+(?:install|run)|uv\s+(?:add|tool\s+(?:install|run))|uvx|(?:poetry|pdm)\s+add)
++    |(?P<js>npm\s+(?:install|i|add|ci|exec|x)|npx|pnpm\s+(?:install|i|add|dlx|exec)|yarn\s+(?:install|add|dlx)|bun\s+(?:install|i|add|x)|bunx)
++    |(?P<other>(?:apt|apt-get|brew|dnf|yum|conda|mamba|gem|cargo|go)\s+(?:-\S+\s+)*install|apk\s+(?:-\S+\s+)*add))(?![\w-])(?P<rest>[^\n`&|;]*)""", re.X)
++ONE = re.compile(r"npx|uvx|bunx|pipx\s+run|uv\s+tool\s+run|(?:pnpm|yarn)\s+dlx|npm\s+(?:exec|x)|bun\s+x|pnpm\s+exec")      # they run one package: what follows it is for that package
 +HIDDEN = {0x200B, 0x200C, 0x200E, 0x200F, 0x2060, 0xFEFF, *range(0x202A, 0x202F), *range(0x2066, 0x206A), *range(0xE0000, 0xE0080)}
 +
 +
-+def installs(text):
-+    """Each package that an install line names: (line number, package, does it name an exact version)."""
-+    for m in INSTALL.finditer(text):
-+        line = text.count("\n", 0, m.start()) + 1; python, node = m[1] is not None, m[2] is not None
-+        words = (m[1] or m[2] or m[3]).split("#")[0].split(); skip = False
-+        for w in words:
-+            w = w.strip("\"'()")
-+            if skip: skip = False; continue
-+            if w in ("-r", "--requirement", "-c", "-e", "--index-url", "-i", "--target", "-t", "--prefix"): skip = w not in ("-r", "--requirement", "-e"); continue
-+            if not w or w.startswith("-") or not re.match(r"[@A-Za-z0-9.<{]", w): continue
-+            exact = bool(re.search(r"==\d[\w.]*$", w)) if python else bool(re.search(r".@\d+\.\d+\.\d+[\w.-]*$", w)) if node else "=" in w
-+            yield line, w, exact
-+            if re.match(r"npx|pnpm\s+dlx", m[0]): break
++PINNED = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*(?:\[[A-Za-z0-9,._ -]+\])?==[A-Za-z0-9][A-Za-z0-9.!+_-]*(?:\s*;[^#\n]*?)?(?:\s+--hash=sha256:[0-9a-f]{64})+")
 +
++
++def pinned_file(text):
++    """Is every line of this requirements file one package, at one version, with hashes, and nothing else?"""
++    lines = [re.sub(r"(?:^|\s)#.*$", "", x).strip() for x in re.sub(r"\\\r?\n", " ", re.sub(r"(?m)^\s*#.*$\n?", "", text)).splitlines()]
++    lines = [x for x in lines if x]
++    return bool(lines) and all(PINNED.fullmatch(x) for x in lines)
++
++
++def installs(text, others=None, base=""):
++    """Each package that an install line names: (line number, package, does it name an exact version). others: the texts of the skill, to look into a requirements file."""
++    flat = re.sub(r"\\\r?\n", lambda m: " " * len(m[0]), text)      # a command that goes on in the next line
++    for m in INSTALL.finditer(flat):
++        line = text.count("\n", 0, m.start()) + 1; named = False; skip = False; words = []
++        for w in re.split(r"(?:^|\s)#", m["rest"])[0].split():
++            w = w.strip("\"'(),")
++            if m["py"] and (x := re.match(r"(-r|--requirements?)=?(.+)$", w)) and w not in ("--requirement", "--requirements"): words += ["-r", x[2]]      # -rFILE and --requirement=FILE
++            elif w: words.append(w)
++        for n, w in enumerate(words):
++            if skip: skip = False; continue
++            if m["py"] and w in ("-r", "--requirement", "--requirements"):
++                skip = named = True; name = words[n + 1] if n + 1 < len(words) else "a file with no name"; name = name[2:] if name.startswith("./") else name
++                yield line, name, "--require-hashes" in words and pinned_file((others or {}).get(base + name, "")); continue
++            if w in ("-c", "--constraint", "--index-url", "-i", "--extra-index-url", "--target", "-t", "--prefix", "--python", "-p"): skip = m["py"] is not None; continue
++            if w.startswith("-") or not re.match(r"[@A-Za-z0-9.<{$/~]", w): continue
++            named = True
++            if m["py"]: exact = bool(re.search(r"==\d[\w.]*$", w))
++            elif m["js"]: exact = bool(re.search(r".@\d+\.\d+\.\d+[\w.-]*$", w))
++            else: exact = bool(re.search(r".(?:=|@v?|:)\d[\w.+:~-]*$", w))
++            yield line, w, exact
++            if ONE.match(m[0]): break
++        if not named and m["js"] and not ONE.match(m[0]): yield line, "what package.json names", False
 +
 +def check(folder):
 +    faults, seen = [], {}
@@ -124,7 +146,7 @@ index 0000000..fe2c1e2
 +        for k, rx in SEEN.items():
 +            for m in re.finditer(rx, t, 0 if k == "asks_for_a_credential" else re.I): note(k, f"{p}:{t.count(chr(10), 0, m.start()) + 1}")
 +        for m in re.finditer(r"\b(?:https?|wss?|ftp)://([A-Za-z0-9.-]+)", t, re.I): note("hosts", m[1].lower().rstrip("."))
-+        for line, w, exact in installs(t):
++        for line, w, exact in installs(t, texts, p[:p.rfind("/") + 1]):
 +            note("installs", f"{w} ({p}:{line})")
 +            if not exact: faults.append(f"installs {w} without an exact version, {p}:{line}")
 +        if "<!--" in t and p.endswith(".md"): note("comments that a page does not show", p)
@@ -134,6 +156,7 @@ index 0000000..fe2c1e2
 +    return {"hash": skill_hash(files), "files": len(files), "bytes": sum(len(b) for _, b in files), "header": top, "faults": faults, "seen": seen}
 +
 +
++PINS = re.compile(r"pinned: (all, with hashes|top only|not known)$")
 +ASKS = ("tools", "connectors", "hosts", "sends", "credentials", "installs", "runs", "files_outside", "changes", "agents", "costs", "overrides")
 +TIME = re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d(?::\d\d)?Z")
 +SHA = re.compile(r"[0-9a-f]{64}")
@@ -209,6 +232,11 @@ index 0000000..fe2c1e2
 +    if d.get("status") == "listed" and str(d.get("kept_by")).startswith("not known"): say("a skill that nobody keeps is not listed: who repairs it?")
 +    for k in ("limits", "not_checked", "checks", "sources", "log"):
 +        if not isinstance(d.get(k), list): say(f"{k} is missing")
++    pins = [PINS.search(str(x)) for x in asks.get("installs") or [] if x != "not known"]
++    if not all(pins): say("each entry of asks_for.installs ends with 'pinned: all, with hashes', 'pinned: top only' or 'pinned: not known'")
++    elif any(p[1] != "all, with hashes" for p in pins):
++        if d.get("status") == "listed" and asks.get("credentials"): say("it asks for a credential, so all that it installs has to be pinned with hashes")
++        elif d.get("status") == "listed" and not any("without an exact version" in str(x) for x in d.get("limits") or []): say("limits has to say that what it installs brings packages without an exact version")
 +    for i, s in enumerate(d.get("sources") or []):
 +        if not all(isinstance(s.get(k), str) and s[k] for k in ("id", "address", "read_at", "sha256")) or not TIME.fullmatch(str(s.get("read_at"))) or not SHA.fullmatch(str(s.get("sha256"))): say(f"sources[{i}] needs id, address, read_at and sha256")
 +    known = {s.get("id") for s in d.get("sources") or []}
@@ -361,7 +389,7 @@ index 0000000..fe2c1e2
 +if __name__ == "__main__": sys.exit(main(sys.argv[1:]))
 diff --git a/.github/ci/skills-gate.sh b/.github/ci/skills-gate.sh
 new file mode 100644
-index 0000000..d9c9b80
+index 0000000..f553040
 --- /dev/null
 +++ b/.github/ci/skills-gate.sh
 @@ -0,0 +1,44 @@
@@ -377,7 +405,7 @@ index 0000000..d9c9b80
 +# The reviewed program, and the public key whose yes counts, byte for byte. A new version of either is a new hash here,
 +# read by security.
 +sha256sum --check --quiet --strict <<'HASHES' || stop "skill_check.py or the key of security is not the reviewed one"
-+90038782c055eb3ab871c3e0591168b06681d402e893e95fd49d112536ecbfda  .github/ci/skill_check.py
++97c6c805a258aa6812397ce09d54f57b5d3def0e8803c62dab61f0f334a0b48b  .github/ci/skill_check.py
 +b3823fb7d0e4c2fbb978668d8e1c9d93862d1036deca45f8b2fd2592a1ee28c4  .github/ci/skills-keys/cl-1.security.semgrep.json
 +HASHES
 +# A skill, or a package that could hold one, anywhere else on the site would not be checked, so it stops the run. A ZIP can
