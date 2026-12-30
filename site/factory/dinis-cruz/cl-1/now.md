@@ -1,6 +1,6 @@
 # cl-1.infra: now
 
-Updated 2026-12-30T14:48Z (`date -u`). Generation 5, https://claude.ai/code/session_018yvwtPq7mqf4SJn5RRkWAa, licensed (narrow scope). Licence: https://github.com/SovereignWebsite/Site__Agent__Infra/blob/dev/site/factory/dinis-cruz/cl-1/licence/licence.json. Recycle mark 600k; hand-over from about 570k.
+Updated 2026-12-30T14:50Z (`date -u`). Generation 5, https://claude.ai/code/session_018yvwtPq7mqf4SJn5RRkWAa, licensed (narrow scope). Licence: https://github.com/SovereignWebsite/Site__Agent__Infra/blob/dev/site/factory/dinis-cruz/cl-1/licence/licence.json. Recycle mark 600k; hand-over from about 570k.
 
 ## Gen 5
 
@@ -53,6 +53,7 @@ Updated 2026-12-30T14:48Z (`date -u`). Generation 5, https://claude.ai/code/sess
 
 **Sites under send.sgit.ai (30 Dec)**
 - Dinis wants the two demos at newsroom.demo.send.sgit.ai and deal-room.demo.send.sgit.ai (cl-1.send.ambassador's session, 11:12:20Z, event e03c9655-766b-4fc3-a13d-2d3a9c02de8a), and the skills on *.skill.send.sgit.ai (cl-1.send.conductor's session, 11:25:27Z, event debfc9d6-28ac-4837-8c6c-3bb05dc43492). SGit-AI and the zone sgit.ai are not managed from IaC, so the steps are his: records/sgit-ai-new-sites.md. The requests for Site__Demo__* were never pushed and are withdrawn.
+- ask.send.sgit.ai for Ask Send: Dinis said yes in the newsroom journalist's session, 14:49:14Z (event 74b30f05-163e-8309-8924-a52b78983214). In the same list; the page is cl-1.send.llm's.
 
 **Open, in order**
 1. Mover review: passed (cl-1.jml, Site__Agent__JML fe2ded2); it accepted the 8 Dec words as cl-1.maestro's standing permission.

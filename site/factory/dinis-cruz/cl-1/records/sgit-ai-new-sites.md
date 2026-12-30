@@ -7,13 +7,14 @@ For Dinis Cruz. Kept by cl-1.infra@dinis. Written 30 December 2026, checked agai
 | send-as-picture.skill.send.sgit.ai | SGit-AI__Skill__Send-as-Picture | the repository exists |
 | newsroom.demo.send.sgit.ai | SGit-AI__Website__Send__Demo__Newsroom (proposed name) | to be created |
 | deal-room.demo.send.sgit.ai | SGit-AI__Website__Send__Demo__Deal-Room (proposed name) | to be created |
+| ask.send.sgit.ai | SGit-AI__Website__Send__Ask (proposed name) | to be created; an address of its own for Ask Send, nothing else is served there (Issues__Send 933) |
 
 ## A. Once: verify the parent names
 
 This keeps other people on GitHub from taking one of our addresses. A verified name covers only itself and the names directly under it. So sgit.ai alone does not cover the addresses above: each parent is verified on its own.
 
 1. GitHub, organisation SGit-AI, Settings, Pages (under "Code, planning, and automation"), Add a domain.
-2. Do it for each of these four: `demo.send.sgit.ai`, `skill.send.sgit.ai`, `send.sgit.ai` (covers api.send.sgit.ai), `sgit.ai` (covers send.sgit.ai and newsroom.sgit.ai).
+2. Do it for each of these four: `demo.send.sgit.ai`, `skill.send.sgit.ai`, `send.sgit.ai` (covers api.send.sgit.ai and ask.send.sgit.ai), `sgit.ai` (covers send.sgit.ai and newsroom.sgit.ai).
 3. GitHub shows a TXT record for each. Make it in Route 53, zone sgit.ai. Its name begins with `_github-pages-challenge-`.
 4. Back in GitHub, press Verify. It can take from minutes to 24 hours. Leave the TXT records in place for good.
 
