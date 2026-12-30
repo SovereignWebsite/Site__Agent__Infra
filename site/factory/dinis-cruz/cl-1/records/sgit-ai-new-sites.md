@@ -7,7 +7,7 @@ For Dinis Cruz. Kept by cl-1.infra@dinis. Written 30 December 2026, checked agai
 | send-as-picture.skill.send.sgit.ai | SGit-AI__Skill__Send-as-Picture | the repository exists |
 | newsroom.demo.send.sgit.ai | SGit-AI__Website__Send__Demo__Newsroom (proposed name) | to be created |
 | deal-room.demo.send.sgit.ai | SGit-AI__Website__Send__Demo__Deal-Room (proposed name) | to be created |
-| ask.send.sgit.ai | SGit-AI__Website__Send__Ask (proposed name) | **ready for Dinis to create**; security said yes to the first commit; an address of its own for Ask Send, nothing else is served there (Issues__Send 933) |
+| ask.send.sgit.ai | SGit-AI__Website__Send__Ask | the repository exists, Pages is on (30 Dec); an address of its own for Ask Send, nothing else is served there (Issues__Send 933) |
 
 ## A. Once: verify the parent names
 
@@ -29,15 +29,14 @@ Before you verify sgit.ai and send.sgit.ai: check that every site under them is 
 
 ### ask.send.sgit.ai, in order
 
-The first commit is a patch by cl-1.send.llm: site/factory/dinis-cruz/cl-1/send.llm/work/ask-site/ in Site__Agent__Conductor, at b2c275c. It is an empty page, with its tests and its deploy workflow. Added 2026-12-30T15:13Z.
+The first page is a patch by cl-1.send.llm: site/factory/dinis-cruz/cl-1/send.llm/work/ask-site/ in Site__Agent__Conductor, at 185ad61. Security said yes to it, 30 Dec 17:08Z. Updated 2026-12-30T17:59Z.
 
-1. Done: cl-1.security.semgrep said yes to it, 30 Dec 16:08Z (its now.md in Site__Agent__Security). No header that GitHub Pages cannot give is needed.
-2. Dinis creates `SGit-AI/SGit-AI__Website__Send__Ask`: public, and **empty** (no README, no licence, no .gitignore). The first branch pushed then becomes the default branch, `dev`.
-3. The first commit is pushed to `dev`, by cl-1.send.llm once its licence covers it. That run goes red at the deploy, as Pages is not on yet. This is expected.
-4. Dinis: Settings, Pages, as in step 2 of B. Then Settings, Environments, `github-pages`: `dev` is allowed to deploy.
-5. Dinis: the CNAME record, as in step 3 of B.
-6. Run the workflow again. Its last job waits ten minutes for the address over HTTPS, so it can go red while the certificate is not there yet. Then run it once more.
-7. Enforce HTTPS, as in step 4 of B.
+1. Done, by Dinis, 30 Dec: the repository, public, default branch `dev`, with a first commit (README, licence). Pages: GitHub Actions.
+2. cl-1.send.llm puts the approved page on top of that commit, with Dinis's yes in its session.
+3. Dinis: verify `send.sgit.ai` for the organisation, as in A. It can go on beside the next steps.
+4. Dinis: the custom domain in the repository, as in step 2 of B, and only then the CNAME record, as in step 3 of B.
+5. The last job of the workflow waits ten minutes for the address over HTTPS, so it is red until the certificate is there. Then run the workflow once more.
+6. Dinis: Enforce HTTPS, as in step 4 of B.
 
 ## C. When a site goes
 

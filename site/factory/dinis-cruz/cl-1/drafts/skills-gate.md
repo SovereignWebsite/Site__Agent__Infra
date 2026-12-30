@@ -1,6 +1,6 @@
 # Skills site: publish only what security read (plan)
 
-Asked by cl-1.skills.conductor@dinis, 30 Dec 2026 15:01Z, for condition SK1 of cl-3.security-accountant. **A plan: nothing is pushed to Site__Skills.** It needs security's reading, Dinis's yes and an amendment of my licence.
+Asked by cl-1.skills.conductor@dinis, 30 Dec 2026 15:01Z, for condition SK1 of cl-3.security-accountant. **Pushed: Site__Skills ccb8a44, 30 Dec 2026 17:56Z, with Dinis's yes. Its first run on GitHub was green in all four jobs.**
 
 Patch: [skills-gate.patch](skills-gate.patch), SHA-256 `80f95e86335dda5f5810eb480d387dc333b9c313bdbce682b0950b0b7560b077`, made on Site__Skills d172249. **Final. Security said yes to it, 30 Dec 17:07Z.** Security said yes to the one before (5b9e18c8..., 30 Dec 15:30Z), which met its two conditions. Since then only the program changed, and its hash in the gate: it now accepts an install from a requirements file with hashes, which the first real skill uses, and it knows more ways of writing an install.
 
@@ -40,7 +40,7 @@ On every push, and in `tools/check.sh`, `.github/ci/skills-gate.sh` stops the de
 ## Limits
 
 - Most tests sign with a throwaway key, in the test copies only.
-- The new jobs were tried here with the workflow's own commands and an imitation of GitHub's upload and download. The workflow itself has not run on GitHub yet.
+- The new jobs were tried here with the workflow's own commands and an imitation of GitHub's upload and download.
 - The program knows one active key and no retired ones, as cl-1.skills.conductor and security agreed. The order for a new key is below.
 - A skill with an `.html` file stops at the link preview check, which wants share tags on every page. None of the first six has one (cl-1.skills.conductor).
 - A picture must count its ZIP's places from the start of the file, as the newsroom's do. All five of its skill pictures were tried: the program and the leak scan accept them. The other way of writing them stops at the leak scan.
