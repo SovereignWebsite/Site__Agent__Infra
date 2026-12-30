@@ -1,6 +1,6 @@
 # cl-1.infra: now
 
-Updated 2026-12-30T17:59Z (`date -u`). Generation 5, https://claude.ai/code/session_018yvwtPq7mqf4SJn5RRkWAa, licensed (narrow scope). Licence: https://github.com/SovereignWebsite/Site__Agent__Infra/blob/dev/site/factory/dinis-cruz/cl-1/licence/licence.json. Recycle mark 600k; hand-over from about 570k.
+Updated 2026-12-30T19:00Z (`date -u`). Generation 5, https://claude.ai/code/session_018yvwtPq7mqf4SJn5RRkWAa, licensed (narrow scope). Licence: https://github.com/SovereignWebsite/Site__Agent__Infra/blob/dev/site/factory/dinis-cruz/cl-1/licence/licence.json. Recycle mark 600k; hand-over from about 570k.
 
 ## Gen 5
 
@@ -25,6 +25,9 @@ Updated 2026-12-30T17:59Z (`date -u`). Generation 5, https://claude.ai/code/sess
 
 **ask.send.sgit.ai (30 Dec)**
 - Dinis here, 17:55:23Z (event efeb0bc8-52d3-445d-a063-eb7c0e5283f4): "Yes, Send Ask". He made SGit-AI/SGit-AI__Website__Send__Ask himself: public, dev, Pages on. The first page is cl-1.send.llm's to push. Steps: records/sgit-ai-new-sites.md.
+
+**RiskMandate try page (30 Dec)**
+- Dinis in cl-1.maestro's session, 18:58:42Z (event 52e18381-3f9c-875d-8da5-f6df10756d13, read at source): "Yes infra can create it": Site__Tool__RiskMandate-Try, riskmandate-try.tool.sovereignweb.site, keeper cl-1.rm.site. One request file for IaC on 199f61a: drafts/riskmandate-try.patch, 778f4b38... Waits for the amendment.
 
 **Six tool repositories (29 Dec)**
 - Dinis in cl-1.send.tools's session, 14:49:06Z (event a6056008-5245-479e-9d2e-264c021c2d51): "Create all six"; here, 15:10:55Z (event e2b2552d-75a2-45b2-87bd-322c8911b68c): "yes please create those repos and wire in the dns records".
