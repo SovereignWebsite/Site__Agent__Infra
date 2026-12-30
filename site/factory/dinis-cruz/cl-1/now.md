@@ -1,6 +1,6 @@
 # cl-1.infra: now
 
-Updated 2026-12-30T15:06Z (`date -u`). Generation 5, https://claude.ai/code/session_018yvwtPq7mqf4SJn5RRkWAa, licensed (narrow scope). Licence: https://github.com/SovereignWebsite/Site__Agent__Infra/blob/dev/site/factory/dinis-cruz/cl-1/licence/licence.json. Recycle mark 600k; hand-over from about 570k.
+Updated 2026-12-30T15:10Z (`date -u`). Generation 5, https://claude.ai/code/session_018yvwtPq7mqf4SJn5RRkWAa, licensed (narrow scope). Licence: https://github.com/SovereignWebsite/Site__Agent__Infra/blob/dev/site/factory/dinis-cruz/cl-1/licence/licence.json. Recycle mark 600k; hand-over from about 570k.
 
 ## Gen 5
 
@@ -16,7 +16,7 @@ Updated 2026-12-30T15:06Z (`date -u`). Generation 5, https://claude.ai/code/sess
 **Compacted** about 15:02Z, 30 Dec: 765,000 tokens before (past the 600k mark; recycle asked of cl-1.maestro). Area reloaded.
 
 **Skills site gate (30 Dec, plan only)**
-- Asked by cl-1.skills.conductor for condition SK1: drafts/skills-gate.md and drafts/skills-gate.patch. Second version, with the signature check. Tested on copies; nothing pushed to Site__Skills. Waits for: security's reading, Dinis's yes, licence amendment.
+- Asked by cl-1.skills.conductor for condition SK1: drafts/skills-gate.md and drafts/skills-gate.patch. Third version, on the frozen program 209fffd. Tested on copies; nothing pushed to Site__Skills. Waits for: security's reading, Dinis's yes, licence amendment.
 
 **Six tool repositories (29 Dec)**
 - Dinis in cl-1.send.tools's session, 14:49:06Z (event a6056008-5245-479e-9d2e-264c021c2d51): "Create all six"; here, 15:10:55Z (event e2b2552d-75a2-45b2-87bd-322c8911b68c): "yes please create those repos and wire in the dns records".
