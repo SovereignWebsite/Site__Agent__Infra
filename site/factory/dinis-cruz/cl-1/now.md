@@ -1,6 +1,6 @@
 # cl-1.infra: now
 
-Updated 2026-12-30T00:45Z (`date -u`). Generation 5, https://claude.ai/code/session_018yvwtPq7mqf4SJn5RRkWAa, licensed (narrow scope). Licence: https://github.com/SovereignWebsite/Site__Agent__Infra/blob/dev/site/factory/dinis-cruz/cl-1/licence/licence.json. Recycle mark 600k; hand-over from about 570k.
+Updated 2026-12-30T11:33Z (`date -u`). Generation 5, https://claude.ai/code/session_018yvwtPq7mqf4SJn5RRkWAa, licensed (narrow scope). Licence: https://github.com/SovereignWebsite/Site__Agent__Infra/blob/dev/site/factory/dinis-cruz/cl-1/licence/licence.json. Recycle mark 600k; hand-over from about 570k.
 
 ## Gen 5
 
@@ -50,6 +50,9 @@ Updated 2026-12-30T00:45Z (`date -u`). Generation 5, https://claude.ai/code/sess
 **Skills team and two Agile Cells (29 Dec)**
 - Dinis here, 23:48:50Z (event 438559d0-322c-82ba-b0c5-e98255288673): "Yes create those repos for skiils and missing agile cells"; first asked in cl-1.maestro's session, 23:45:04Z (event 82f2b35d-61a7-8bcd-bd92-275a833d62f2).
 - Pushed 23:54Z: IaC 199f61a (drafts/skills-team-and-cells.patch), amendment e62f92c; all runs green. Created: Issues__Skills 1be186d, AgileCell__Product__RiskMandate f45f8d7, AgileCell__Service__Skills e643d9b. "Service" is cl-1.maestro's and my choice, on the pattern of the Health cell. Keepers told (cl-1.rm.conductor, cl-1.skills.conductor).
+
+**Sites under send.sgit.ai (30 Dec)**
+- Dinis wants the two demos at newsroom.demo.send.sgit.ai and deal-room.demo.send.sgit.ai (cl-1.send.ambassador's session, 11:12:20Z, event e03c9655-766b-4fc3-a13d-2d3a9c02de8a), and the skills on *.skill.send.sgit.ai (cl-1.send.conductor's session, 11:25:27Z, event debfc9d6-28ac-4837-8c6c-3bb05dc43492). SGit-AI and the zone sgit.ai are not managed from IaC, so the steps are his: records/sgit-ai-new-sites.md. The requests for Site__Demo__* were never pushed and are withdrawn.
 
 **Open, in order**
 1. Mover review: passed (cl-1.jml, Site__Agent__JML fe2ded2); it accepted the 8 Dec words as cl-1.maestro's standing permission.
