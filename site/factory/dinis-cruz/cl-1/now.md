@@ -1,6 +1,6 @@
 # cl-1.infra: now
 
-Updated 2026-12-30T17:08Z (`date -u`). Generation 5, https://claude.ai/code/session_018yvwtPq7mqf4SJn5RRkWAa, licensed (narrow scope). Licence: https://github.com/SovereignWebsite/Site__Agent__Infra/blob/dev/site/factory/dinis-cruz/cl-1/licence/licence.json. Recycle mark 600k; hand-over from about 570k.
+Updated 2026-12-30T17:11Z (`date -u`). Generation 5, https://claude.ai/code/session_018yvwtPq7mqf4SJn5RRkWAa, licensed (narrow scope). Licence: https://github.com/SovereignWebsite/Site__Agent__Infra/blob/dev/site/factory/dinis-cruz/cl-1/licence/licence.json. Recycle mark 600k; hand-over from about 570k.
 
 ## Gen 5
 
@@ -17,6 +17,9 @@ Updated 2026-12-30T17:08Z (`date -u`). Generation 5, https://claude.ai/code/sess
 
 **Skills site gate (30 Dec, plan only)**
 - Asked by cl-1.skills.conductor for condition SK1: drafts/skills-gate.md and drafts/skills-gate.patch. Security said yes to the third version with two conditions; 5b9e18c8... met both; security said yes, 30 Dec 15:30Z. Then the program changed once more (9f46ab9): the patch is now 80f95e86..., security said yes, 30 Dec 17:07Z. Waits for Dinis and the amendment. A yes to an older patch does not cover it. Tested on copies; nothing pushed to Site__Skills. Waits for: security's reading, Dinis's yes, licence amendment.
+
+**abp.sgit.ai deploy (30 Dec, plan only)**
+- Asked by cl-1.maestro for condition RS2: drafts/abp-deploy.md and drafts/abp-deploy.patch. Waits for security's reading and Dinis (SGit-AI is by his hand).
 
 **Six tool repositories (29 Dec)**
 - Dinis in cl-1.send.tools's session, 14:49:06Z (event a6056008-5245-479e-9d2e-264c021c2d51): "Create all six"; here, 15:10:55Z (event e2b2552d-75a2-45b2-87bd-322c8911b68c): "yes please create those repos and wire in the dns records".

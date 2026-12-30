@@ -1,0 +1,107 @@
+diff --git a/.github/workflows/deploy-pages.yml b/.github/workflows/deploy-pages.yml
+index d44dd00..3aa4236 100644
+--- a/.github/workflows/deploy-pages.yml
++++ b/.github/workflows/deploy-pages.yml
+@@ -19,21 +19,20 @@
+ #                     The version is owned by admin/build/version.txt and must also appear in
+ #                     the release commit's subject ("site vX.Y.Z: ..."). CI checks the two
+ #                     agree and that the bump is the next minor, then tags the release commit.
+-#   3. deploy       - publishes the tagged commit.
++#   3. deploy       - publishes the tagged release, from dev and from no other branch. It stops when
++#                     what it would publish is not what the tag of version.txt holds.
++#
++# Every action is pinned by the full SHA of a commit, with its version beside it.
+ name: deploy-pages
+ on:
+   push:
+-    # dev is the release branch: validate -> tag -> deploy. A push to main is
+-    # deploy-only (tag-release skips), so main can serve as a deploy test or
+-    # fallback while the github-pages environment still restricts dev.
+-    branches: [dev, main]
++    # dev is the release branch, and the only one that deploys: validate -> tag -> deploy.
++    branches: [dev]
+   pull_request:
+-    branches: [dev, main]
++    branches: [dev]
+   workflow_dispatch:
+ permissions:
+   contents: read
+-  pages: write
+-  id-token: write
+ concurrency:
+   group: pages
+   cancel-in-progress: true
+@@ -44,8 +43,10 @@ jobs:
+     permissions:
+       contents: read
+     steps:
+-      - uses: actions/checkout@v4
+-      - uses: actions/setup-python@v5
++      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
++        with:
++          persist-credentials: false
++      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+         with:
+           python-version: '3.11'
+       - name: Rebuild the site and fail if the committed tree is stale
+@@ -69,7 +70,7 @@ jobs:
+     permissions:
+       contents: write
+     steps:
+-      - uses: actions/checkout@v4
++      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+         with:
+           fetch-depth: 0
+       - name: Tag this release (and backfill any missing historical tags)
+@@ -175,22 +176,45 @@ jobs:
+     timeout-minutes: 10
+     needs: [validate, tag-release]
+     # Publish even when tag-release is skipped (manual dispatch) — never when
+-    # validation failed, and never from a pull request.
+-    if: always() && github.event_name != 'pull_request' && needs.validate.result == 'success' && (needs.tag-release.result == 'success' || needs.tag-release.result == 'skipped')
++    # validation failed, never from a pull request, and never from another branch.
++    if: always() && github.ref == 'refs/heads/dev' && github.event_name != 'pull_request' && needs.validate.result == 'success' && (needs.tag-release.result == 'success' || needs.tag-release.result == 'skipped')
++    permissions:
++      contents: read
++      pages: write
++      id-token: write
+     environment:
+       name: github-pages
+       url: ${{ steps.deployment.outputs.page_url }}
+     steps:
+-      - uses: actions/checkout@v4
++      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
++        with:
++          fetch-depth: 0
++          persist-credentials: false
++      - name: What is published is the tagged release
++        run: |
++          set -euo pipefail
++          git fetch --tags --force --quiet origin
++          TAG="v$(grep -oP '^v\K[0-9]+\.[0-9]+\.[0-9]+' admin/build/version.txt)"
++          if ! git rev-parse -q --verify "refs/tags/$TAG^{commit}" >/dev/null; then
++            echo "::error::$TAG has no tag, so it is not published"
++            exit 1
++          fi
++          # .github is not published, so a change to this workflow alone needs no new version.
++          if ! git diff --quiet "refs/tags/$TAG" HEAD -- . ':(exclude).github'; then
++            echo "::error::this commit is not what $TAG holds: make a new version"
++            git --no-pager diff --stat "refs/tags/$TAG" HEAD -- . ':(exclude).github'
++            exit 1
++          fi
++          echo "publishing $TAG"
+       - name: Assemble site artifact
+         run: |
+           mkdir -p /tmp/site
+           rsync -a ./ /tmp/site/ --exclude '.git' --exclude '.github' --exclude '.sg_vault'
+-      - uses: actions/configure-pages@v5
++      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+         with:
+           enablement: true
+-      - uses: actions/upload-pages-artifact@v3
++      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4.0.0, which pins the action it uses
+         with:
+           path: /tmp/site
+       - id: deployment
+-        uses: actions/deploy-pages@v4
++        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
