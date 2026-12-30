@@ -1,0 +1,37 @@
+diff --git a/.github/workflows/pages.yml b/.github/workflows/pages.yml
+index f36466c..713fdb9 100644
+--- a/.github/workflows/pages.yml
++++ b/.github/workflows/pages.yml
+@@ -124,6 +124,8 @@ jobs:
+       contents: write
+     steps:
+       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
++        with:
++          fetch-depth: 0
+       - name: Tag the released commit
+         env:
+           VERSION: ${{ needs.build.outputs.version }}
+@@ -131,3 +133,23 @@ jobs:
+           git tag "$VERSION" "$GITHUB_SHA"
+           git push origin "$VERSION"
+           echo "Released and tagged $VERSION" >> "$GITHUB_STEP_SUMMARY"
++      # A released version of the tool, site/vN.N.N/ with its files.json, gets its own tag <tool>-vN.N.N on the commit that
++      # added it (the site's own tags, v0.1.N, are another count). A tag that exists is never moved: if it is not on that
++      # commit, the run fails. Written here and not in a file of the repository, since this job may write.
++      - name: Tag each released version of the tool, once
++        run: |
++          set -euo pipefail
++          tool="${GITHUB_REPOSITORY##*__}"; tool="${tool,,}"
++          [[ "$tool" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || { echo "::error::no tool name in $GITHUB_REPOSITORY"; exit 1; }
++          list=$(git ls-files site | grep -E '^site/v[0-9]+\.[0-9]+\.[0-9]+/files\.json$' || true)
++          for f in $list; do
++            v="${f#site/}"; t="$tool-${v%/files.json}"
++            first=$(git log --no-renames --diff-filter=A --format=%H -- "$f" | tail -1)
++            [ -n "$first" ] || { echo "::error::$t: no commit added $f"; exit 1; }
++            if at=$(git rev-parse -q --verify "refs/tags/$t^{commit}"); then
++              [ "$at" = "$first" ] || { echo "::error::$t is on ${at:0:7}, and ${first:0:7} added it: a tag never moves"; exit 1; }
++            else
++              git tag "$t" "$first"; git push origin "refs/tags/$t"
++              echo "Tagged $t on ${first:0:7}" | tee -a "$GITHUB_STEP_SUMMARY"
++            fi
++          done
