@@ -1,20 +1,20 @@
 diff --git a/.github/ci/skill_check.py b/.github/ci/skill_check.py
 new file mode 100644
-index 0000000..9ea6e31
+index 0000000..90a88fa
 --- /dev/null
 +++ b/.github/ci/skill_check.py
-@@ -0,0 +1,296 @@
+@@ -0,0 +1,321 @@
 +#!/usr/bin/env python3
 +"""Reads a skill as text and says what it is made of, what is wrong with its files, and what it seems to ask for.
-+It never runs, imports or installs anything of the skill, and uses no network. Needs Python 3.9 and PyYAML. Apache 2.0.
++It never runs, imports or installs anything of the skill, and uses no network. Needs Python 3.9 and PyYAML, and for `site` ssh-keygen too. Apache 2.0.
 +
 +  python3 -I skill_check.py hash    <skill folder>                     the list of files, and the one hash
 +  python3 -I skill_check.py check   <skill folder> [--json]            the faults, and what was seen
 +  python3 -I skill_check.py listing <listing.json> [<skill folder>]    is the listing complete, and does it fit the files
-+  python3 -I skill_check.py site    <folder with the skills of the site>  every skill that the site serves; one fault stops the push
++  python3 -I skill_check.py site    <folder of the skills> <folder of the keys>   every skill that the site serves; one fault stops the push
 +
 +What it sees are patterns in a text: a lower bound. No fault found means only that no fault was found."""
-+import datetime, hashlib, json, os, re, stat, sys, unicodedata
++import hashlib, json, os, re, stat, subprocess, sys, tempfile, unicodedata
 +
 +METHOD = "skill-hash/1"
 +NO_LICENCE, NO_VERSION = "the header names no licence", "the header names no version (metadata: version)"
@@ -248,8 +248,33 @@ index 0000000..9ea6e31
 +    return d, bad
 +
 +
-+def site(root):
-+    """root/<name>/<version>/ has listing.json and files/<name>/, and nothing else. Only what is listed may be there."""
++READS, SPACE = "cl-1.security.semgrep@dinis", "semgrep-attestation"
++PARTS = ("listing.json", "files", "reading.json", "reading.json.sig")
++
++
++def reading(folder, d, keys):
++    """Is reading.json signed by the key of cl-1.security.semgrep, and is it a yes to the hash of this listing? Gives the faults."""
++    try:
++        with open(os.path.join(keys, "cl-1.security.semgrep.json"), encoding="utf-8") as f: k = json.load(f, object_pairs_hook=once)
++        with open(os.path.join(folder, "reading.json"), "rb") as f: raw = f.read()
++        r = json.loads(raw.decode("utf-8"), object_pairs_hook=once)
++        if k.get("agent") != READS or k.get("status") != "active" or not re.fullmatch(r"ecdsa-sha2-nistp256 [A-Za-z0-9+/]+={0,2}", str(k.get("ssh"))): return ["the key of security is not the active one"]
++        with tempfile.TemporaryDirectory() as t:
++            allowed = os.path.join(t, "allowed")
++            with open(allowed, "w", encoding="utf-8") as f: f.write(f'{READS} namespaces="{SPACE}" {k["ssh"]}\n')
++            p = subprocess.run(["ssh-keygen", "-Y", "verify", "-f", allowed, "-I", READS, "-n", SPACE, "-s", os.path.join(folder, "reading.json.sig")], input=raw, capture_output=True, timeout=20)
++        if p.returncode != 0: return ["the signature of security's reading does not fit"]
++    except (OSError, ValueError, AttributeError, subprocess.SubprocessError) as e: return [f"security's reading cannot be verified: {e}"]
++    bad = []
++    if r.get("kind") != "security-reading": bad.append("the signed file is not a security reading")
++    if r.get("result") != "yes": bad.append("security's reading does not say yes")
++    if r.get("of_sha256") != (d.get("hash") or {}).get("sha256"): bad.append("security read another hash")
++    if not any(c.get("kind") == "security-reading" and c.get("of_sha256") == r.get("of_sha256") and c.get("at") == r.get("at") and c.get("key") == k.get("signing_fingerprint") for c in d.get("checks") or []): bad.append("no check in the listing has the hash, the time and the key of the signed reading")
++    return bad
++
++
++def site(root, keys):
++    """root/<name>/<version>/ has listing.json, files/<name>/, and security's reading.json with its .sig, and nothing else."""
 +    bad, seen = [], 0
 +    if os.path.islink(root) or not os.path.isdir(root): return [f"not a folder: {root}"], 0
 +    def inside(p, want=None):
@@ -257,29 +282,29 @@ index 0000000..9ea6e31
 +            full = os.path.join(p, n)
 +            if os.path.islink(full): bad.append(f"a link: {full}")
 +            elif want is not None and n not in want: bad.append(f"not of a listing: {full}")
-+            elif os.path.isdir(full) == (n == "listing.json" and want is not None): bad.append(f"not where it belongs: {full}")
++            elif os.path.isdir(full) == (want is not None and n != "files"): bad.append(f"not where it belongs: {full}")
 +            else: yield n, full
 +    for name, a in inside(root):
 +        for version, b in inside(a):
-+            there = dict(inside(b, ("listing.json", "files"))); seen += 1; at = f"{name}/{version}"
-+            if set(there) != {"listing.json", "files"}: bad.append(f"{at}: it needs listing.json and files, a listing that is only a link is not served yet"); continue
++            there = dict(inside(b, PARTS)); seen += 1; at = f"{name}/{version}"
++            if set(there) != set(PARTS): bad.append(f"{at}: it needs {', '.join(PARTS)}. A listing that is only a link is not served yet"); continue
 +            if [n for n, _ in inside(there["files"])] != [name]: bad.append(f"{at}: files has to hold one folder, {name}"); continue
 +            try: d, faults = listing(there["listing.json"], os.path.join(there["files"], name))
 +            except (OSError, ValueError, TypeError, AttributeError, KeyError, RecursionError) as e: bad.append(f"{at}: the listing cannot be read: {e}"); continue
 +            if d.get("status") != "listed": bad.append(f"{at}: its status is {d.get('status')}, so the site does not serve it")
 +            if (d.get("name"), d.get("version")) != (name, version): bad.append(f"{at}: the folder and the listing have different names")
-+            bad += [f"{at}: {x}" for x in faults]
++            bad += [f"{at}: {x}" for x in faults + reading(b, d, keys)]
 +    return bad, seen
 +
 +
 +def main(a):
-+    if len(a) < 2 or a[0] not in ("hash", "check", "listing", "site"): print(__doc__); return 2
++    if len(a) < (3 if a[:1] == ["site"] else 2) or a[0] not in ("hash", "check", "listing", "site"): print(__doc__); return 2
 +    if a[0] == "hash":
 +        try: f = files_of(a[1])
 +        except ValueError as e: print(e, file=sys.stderr); return 1
 +        sys.stdout.write(manifest(f)); print(f"{METHOD} {skill_hash(f)}"); return 0
 +    if a[0] == "site":
-+        bad, n = site(a[1])
++        bad, n = site(a[1], a[2])
 +        for x in bad: print("  - " + x)
 +        print(f"{n} versions, {len(bad)} faults"); return 1 if bad else 0
 +    if a[0] == "check":
@@ -302,10 +327,10 @@ index 0000000..9ea6e31
 +if __name__ == "__main__": sys.exit(main(sys.argv[1:]))
 diff --git a/.github/ci/skills-gate.sh b/.github/ci/skills-gate.sh
 new file mode 100644
-index 0000000..8729bf8
+index 0000000..0487eac
 --- /dev/null
 +++ b/.github/ci/skills-gate.sh
-@@ -0,0 +1,27 @@
+@@ -0,0 +1,31 @@
 +#!/usr/bin/env bash
 +# Every skill that this site publishes is exactly the one that its security reading names, or nothing is published
 +# (condition SK1 of cl-3.security-accountant, 30 Dec 2026). Run after build.mjs, on _site: what is checked is what is
@@ -315,8 +340,12 @@ index 0000000..8729bf8
 +cd "$(dirname "$0")/../.."
 +stop() { echo "::error::skills: $1"; exit 1; }
 +[ -d _site ] || stop "there is no _site: build first"
-+# The reviewed program, byte for byte. A new version of it is a new hash here, read by security.
-+echo "0d262abc0a7c90d702e0a8bece991aea386a71449bc49aa1bdc53c181eba927a  .github/ci/skill_check.py" | sha256sum --check --quiet --strict || stop "skill_check.py is not the reviewed program"
++# The reviewed program, and the public key whose yes counts, byte for byte. A new version of either is a new hash here,
++# read by security.
++sha256sum --check --quiet --strict <<'HASHES' || stop "skill_check.py or the key of security is not the reviewed one"
++ba7c9cf305213958150da31659fcbb2020047152168fa416d169f45d58a67f13  .github/ci/skill_check.py
++b3823fb7d0e4c2fbb978668d8e1c9d93862d1036deca45f8b2fd2592a1ee28c4  .github/ci/skills-keys/cl-1.security.semgrep.json
++HASHES
 +# A skill, or a package that could hold one, anywhere else on the site would not be checked, so it stops the run.
 +other=$(find _site -path _site/skills -prune -o \( -iname 'skill.md' -o -iname '*.skill' -o -iname '*.zip' -o -iname '*.tar' -o -iname '*.tgz' -o -iname '*.gz' \) -print)
 +[ -z "$other" ] || stop "outside skills/, where nothing checks it: $(echo "$other" | tr '\n' ' ')"
@@ -332,7 +361,32 @@ index 0000000..8729bf8
 +v=$(mktemp -d); trap 'rm -rf "$v"' EXIT
 +python3 -m venv "$v"
 +"$v/bin/python" -I -m pip install -q --disable-pip-version-check --no-deps --require-hashes --only-binary=:all: -r .github/ci/skills-requirements.txt || stop "PyYAML did not come, or not with its hash"
-+"$v/bin/python" -I .github/ci/skill_check.py site _site/skills || stop "a skill is not as its listing or its security reading says"
++"$v/bin/python" -I .github/ci/skill_check.py site _site/skills .github/ci/skills-keys || stop "a skill is not as its listing or its security reading says"
+diff --git a/.github/ci/skills-keys/cl-1.security.semgrep.json b/.github/ci/skills-keys/cl-1.security.semgrep.json
+new file mode 100644
+index 0000000..4f36a5b
+--- /dev/null
++++ b/.github/ci/skills-keys/cl-1.security.semgrep.json
+@@ -0,0 +1,19 @@
++{
++  "agent": "cl-1.security.semgrep@dinis",
++  "id": "cl-1.security.semgrep-1",
++  "generation": 1,
++  "session": "https://claude.ai/code/session_018yvwtM77ch1gVzgod24u6X",
++  "status": "active",
++  "fingerprint": "sha256:c456093bf2665bb5",
++  "signing_fingerprint": "sha256:38b637fa67c2ce1f",
++  "ssh": "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBHsiRMlVCvdO27Sfn2Jz8lMBqehHlcXzDzUFL9Q0ixg+9b6U3Ux5iZwG5T7BwdJ90lcnOMcb/kYN71k4qnzDUuY=",
++  "bundle": {
++    "v": 1,
++    "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAnnnGCrmBsJUBRE3Km5fF\nh2A2aNUvITI2BiyCEpVhsCY43utwIhxnbwcOfWD6nTzYCR/Ku5/XD/P6AFt5k8Sp\nMe61xv1Y8QgsJjM/Z+8vSLFjThqRWW/Mx60SuYGxbPGdJqluzgcrJvP+/Id6OhKC\nFGXGlYfiKUg5Ob8AMgUKYQVPiKMmvkRvaqt0EZ+NAGkYxm5Z7yt+ul9biGeiKnt2\nHPcDWsBzAdSiNRtG0MJBXIYb/ADeYcDKbR8tR9QEezk3lm+2Z+r0uiC/JNEsOY45\nVnKvZcDinqRFEiH0j9tKnZFjHLcVcTBGHESHfcZFu/QkN2X8Jlvny9osKmVwHHMz\naZbe2JwvymIrSVwg6Ak1Bl61LpUL4XGOQH7GCLiE4k5Ump1tQX1Kh/2Z7YYWUVVd\nXnqp7czqhYofksz3RbhzZ7jVx9ka6X7g/BTFe6AN3CKSBoQ4bJblWnnf6I2HMdkM\nlQE72fRHbdlq9PYKUfUaw4Hc6kNiuZ5cBQO3IN+BXKwqAhuV4KmzhGuz8zoIoya4\nR3gLhcLZa0MXWYjawQacJlV2rPfbTMw5q3JQENY8vD4a3moQGSSoCT8IWzr5l32d\nmf3Yfzlf+VllgvOfFwh/xmAhjq9v0aunfX8Df90e6wgS7Jgs4EYMkFRF4paTeJjQ\nhfhvAdlXUY1lOeMJeyHplEECAwEAAQ==\n-----END PUBLIC KEY-----\n",
++    "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEeyJEyVUK907btJ+fYnPyUwGp6EeV\nxfMPNQUv1DSLGD71vpTdTHmJnAblPsHB0n3SVyc4xxv+Rg3vWTiqfMNS5g==\n-----END PUBLIC KEY-----\n",
++    "label": "cl-1-security-semgrep-sovereignwebsite",
++    "fingerprint": "sha256:c456093bf2665bb5",
++    "signing_fingerprint": "sha256:38b637fa67c2ce1f"
++  },
++  "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session."
++}
 diff --git a/.github/ci/skills-requirements.txt b/.github/ci/skills-requirements.txt
 new file mode 100644
 index 0000000..4da59bb
