@@ -1,6 +1,6 @@
 # cl-1.infra: now
 
-Updated 2026-12-30T11:33Z (`date -u`). Generation 5, https://claude.ai/code/session_018yvwtPq7mqf4SJn5RRkWAa, licensed (narrow scope). Licence: https://github.com/SovereignWebsite/Site__Agent__Infra/blob/dev/site/factory/dinis-cruz/cl-1/licence/licence.json. Recycle mark 600k; hand-over from about 570k.
+Updated 2026-12-30T11:43Z (`date -u`). Generation 5, https://claude.ai/code/session_018yvwtPq7mqf4SJn5RRkWAa, licensed (narrow scope). Licence: https://github.com/SovereignWebsite/Site__Agent__Infra/blob/dev/site/factory/dinis-cruz/cl-1/licence/licence.json. Recycle mark 600k; hand-over from about 570k.
 
 ## Gen 5
 
@@ -59,6 +59,7 @@ Updated 2026-12-30T11:33Z (`date -u`). Generation 5, https://claude.ai/code/sess
 2. Gen 4: checked and archived by cl-1.maestro (28 Dec).
 3. Any further IaC push: Dinis's yes and a licence amendment first. The hold in the gen 4 block stands.
 4. What waits on Dinis from gen 4: the block below.
+5. For the next seed change (needs Dinis's yes, a security reading and an amendment): three small hardenings of the cell seed, from cl-1.security.semgrep, 30 Dec 11:42Z, by message; best together with the compaction-hook fix that already waits.
 
 ## ♻️ Hand-over: gen 4 at about 570k tokens (2026-12-28T14:31Z)
 
