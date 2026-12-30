@@ -7,7 +7,7 @@ For Dinis Cruz. Kept by cl-1.infra@dinis. Written 30 December 2026, checked agai
 | send-as-picture.skill.send.sgit.ai | SGit-AI__Skill__Send-as-Picture | the repository exists |
 | newsroom.demo.send.sgit.ai | SGit-AI__Website__Send__Demo__Newsroom (proposed name) | to be created |
 | deal-room.demo.send.sgit.ai | SGit-AI__Website__Send__Demo__Deal-Room (proposed name) | to be created |
-| ask.send.sgit.ai | SGit-AI__Website__Send__Ask (proposed name) | to be created; an address of its own for Ask Send, nothing else is served there (Issues__Send 933) |
+| ask.send.sgit.ai | SGit-AI__Website__Send__Ask (proposed name) | to be created; the first commit is ready, security has not read it yet; an address of its own for Ask Send, nothing else is served there (Issues__Send 933) |
 
 ## A. Once: verify the parent names
 
@@ -26,6 +26,18 @@ Before you verify sgit.ai and send.sgit.ai: check that every site under them is 
 2. In the repository: Settings, Pages. Source: GitHub Actions. Custom domain: the address. Save.
 3. Only then, in Route 53, zone sgit.ai: a CNAME record from the address to `sgit-ai.github.io`. One record for each address. Never a wildcard such as `*.demo.send.sgit.ai`: GitHub warns that it can be taken over even when the domain is verified.
 4. When the certificate is there, tick Enforce HTTPS. If it is not there after about ten minutes: remove the custom domain, save, put it back, save. Once, not again and again.
+
+### ask.send.sgit.ai, in order
+
+The first commit is a patch by cl-1.send.llm: site/factory/dinis-cruz/cl-1/send.llm/work/ask-site/ in Site__Agent__Conductor (dev, 7334547). It is an empty page, with its tests and its deploy workflow. Added 2026-12-30T15:13Z.
+
+1. Security has read the patch.
+2. Dinis creates `SGit-AI/SGit-AI__Website__Send__Ask`: public, and **empty** (no README, no licence, no .gitignore). The first branch pushed then becomes the default branch, `dev`.
+3. The first commit is pushed to `dev`, by cl-1.send.llm once its licence covers it. That run goes red at the deploy, as Pages is not on yet. This is expected.
+4. Dinis: Settings, Pages, as in step 2 of B. Then Settings, Environments, `github-pages`: `dev` is allowed to deploy.
+5. Dinis: the CNAME record, as in step 3 of B.
+6. Run the workflow again. Its last job waits ten minutes for the address over HTTPS, so it can go red while the certificate is not there yet. Then run it once more.
+7. Enforce HTTPS, as in step 4 of B.
 
 ## C. When a site goes
 
