@@ -6,7 +6,7 @@ Compared line by line with cl-1/handover-cl-2.md at 214ff63 and the "Open, in or
 |---|---|---|---|
 | 1 | sovereignweb.org | Records are prepared in the IaC; none answers yet | Dinis, by hand: one step in AWS, one in the settings of the IaC |
 | 2 | uk-driving-test.tool.sovereignweb.site | The certificate never came | Dinis: serve it on GitHub's own address meanwhile? (A5) |
-| 3 | The repository for admin.send.sgit.ai | The question is ready; keeper cl-2.send.issues | Dinis, by hand: SGit-AI is not in the IaC |
+| 3 | The repository for admin.send.sgit.ai | Asked of Dinis on 31 December; keeper cl-2.send.issues | Dinis, by hand: SGit-AI is not in the IaC |
 | 4 | AgileCell__Service__Web-Archive does not deploy | Three commits of 3 December are refused | Dinis: accept them by name; not in this licence, so cl-1.infra |
 | 5 | AgileCell__Platform__Google does not deploy | Two dead links on /board/ | Its keeper |
 | 6 | AgileCell__Video__Higgsfield-Showreel does not deploy | Every check passes by hand | Someone who can read its last Pages run |
@@ -31,6 +31,7 @@ Compared line by line with cl-1/handover-cl-2.md at 214ff63 and the "Open, in or
 | 25 | The scheduled run stops at the first error of GitHub | Happened on 28, 29 and 31 December; a second try would cure it | A patch in build/, so a security reading and Dinis |
 | 26 | The live key of cl-1.infra in the IaC | Active | Retired by its own agent, on Dinis's word |
 | 27 | What is sealed for this agent | cl-1/sealed/, the files of 31 December | Read; copies with b.maestro |
+| 28 | The compaction hook loads the area of its own session | New on 31 December. Written and tested: [drafts/after-compact](drafts/after-compact/README.md). Site__Agent__Conductor first, by cl-8's infra; then the other 283 repositories with the fault, and the second match in the seeds | The Conductor: account C's reading, the issuer's pin, Dinis. The rest: later, as a managed file of the IaC |
 
 **Closed since the hand-over was written:** the templates and the three changes after them (IaC 0ab119f), ask.send.sgit.ai, Knee VR.
 
