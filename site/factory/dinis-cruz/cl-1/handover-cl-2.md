@@ -82,7 +82,7 @@ Today an agent can ask for a new site and have it at its own address over HTTPS,
 2. Will you tick Enforce HTTPS for try.ask.send.sgit.ai?
 3. May cl-1.rm.site push the approved deploy patch for abp.sgit.ai, once you have set that only dev may deploy and added the rule for v* tags?
 4. May the approved version tags go into the six tool sites, with push access for that, after you import the ruleset?
-5. May Web-Archive's three unsigned commits of 3 Dec be accepted by name, so its site deploys again?
+5. May Web-Archive's three commits of 3 Dec be accepted by name (corrected 31 Dec 20:55Z: they are signed, by archive.b's own key, but under a name that the check cannot read), so its site deploys again?
 6. Shall uk-driving-test be served on github.io until its certificate comes?
 7. Do you still want the public repository Site__Tool__Digital-Me (IaC pull request 16)?
 8. Shall changes to .github/ and tools/ in Site__Skills need a review, and by whom?

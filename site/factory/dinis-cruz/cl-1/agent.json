@@ -20,12 +20,12 @@
     "project": "SovereignWebsite/SovereignWebsite__IaC (dev): push attached 29 Dec for one job (licence amendment); any further push needs Dinis's yes and an amendment first"
   },
   "state": "paused: debrief in handover-cl-2.md; wakes for a yes of Dinis or a question of cl-2.infra",
-  "updated": "2026-12-31T18:06Z",
+  "updated": "2026-12-31T20:52Z",
   "waiting_on": [
     {
-      "what": "The last IaC changes: two policy entries for infra and my own key retired (now.md, \"Before I stop\")",
-      "who": "b.maestro's \"taken over\", security's reading, then Dinis Cruz",
-      "since": "2026-12-31T18:06Z"
+      "what": "Four last acts (now.md, \"Before I stop\"): amendments, then one question to Dinis",
+      "who": "cl-1.maestro, then Dinis Cruz",
+      "since": "2026-12-31T20:52Z"
     },
     {
       "what": "sovereignweb.org Route 53 zone id for IaC DNS apply",

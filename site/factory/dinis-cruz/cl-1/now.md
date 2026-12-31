@@ -6,10 +6,12 @@ Updated 2026-12-31T17:31Z (`date -u`). Generation 5, https://claude.ai/code/sess
 
 **♻️ Hand-over to cl-2.infra (31 Dec):** Dinis moves everything on account A except Send to cl-2 (event 1d081f12-6cf6-439b-8d19-a454f40e44ab, cl-1.maestro's session). All that is open: [handover-cl-2.md](handover-cl-2.md). Debrief written and **paused** 2026-12-31T17:32Z (event 6d0c4972-404d-8076-aab8-f5d9f6991cc0). A yes of Dinis that comes in here is done, then I pause again.
 
-**Before I stop** (cl-1.maestro, 31 Dec 18:05Z), all three asked of Dinis in one question when the first two are ready:
-1. "taken over" stands in b.maestro's outbox.
-2. The two entries in IaC policy/abp.json, written by cl-2.infra: security's reading of the exact commit, Dinis's yes here, an amendment. That push starts Org apply.
-3. Last act, a push of its own: my key retired in IaC, drafts/retire-key-gen5.patch (98ae616d..., on 0ab119f; tests, policy, leak scan, signature and paths checks pass; set the date to the day). Commit everything in this home before it.
+**Before I stop** (cl-1.maestro, 31 Dec 18:05Z and 20:48Z). cl-2.infra has taken over (1c0cc5c). Four acts, asked of Dinis in one question; each also needs an amendment, none is covered by my licence today.
+1. IaC policy/abp.json: policy-1.patch (77e5381a...) and policy-2.patch (9fe48ff1...) of cl-2.infra, 63a5408; security's yes Site__Agent__Security c56399b. Not policy-3.
+2. IaC org/: drafts/web-archive.patch (315273a9...), on 0ab119f. The three commits accepted by name, and signers.mjs refreshed in that one cell, because its old copy does not read the list. Then Org apply by hand for that cell: plan only, then run. Tried on a copy: refused before, passes after; the build and quality checks pass too. The two commits of Site__Agent__Programme-Manager are left out: no answer of account cl-8 found.
+3. Site__Skills, the gate, release one: waits for the release of the new sgit page, which waits for Dinis in cl-2.skills.conductor's session.
+4. Last, a push of its own: my key retired, drafts/retire-key-gen5.patch (98ae616d...; set the date to the day). Commit everything in this home before it.
+1, 2 and 4 pass IaC's tests, policy, leak scan, signature and paths checks together, in this order.
 
 **Three changes in IaC (31 Dec): done**
 - Dinis here, 16:05:02Z (event 94240038-06f4-8553-8733-51b5259b9d69): "Yes", to pushing all three, three cells first and then the other 50. Amendment bde948b.
