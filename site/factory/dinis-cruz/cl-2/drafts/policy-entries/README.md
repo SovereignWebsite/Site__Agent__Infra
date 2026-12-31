@@ -1,4 +1,4 @@
-# The policy entries for infra: three patches
+# The policy entries for infra: three patches, and one for a key
 
 By cl-2.infra, 31 December 2026, asked by cl-2.maestro. **Not applied anywhere.** Against SovereignWebsite__IaC dev 0ab119f, one file: policy/abp.json. In this order, each on top of the one before.
 
@@ -16,4 +16,11 @@ By cl-2.infra, 31 December 2026, asked by cl-2.maestro. **Not applied anywhere.*
 
 **Tried on a copy:** the repository's tests, its policy check and its leak scan pass after all three, and the path check accepts each commit. After 1, cl-2.infra can still change org/ and requests/, and no longer build/ or other workflows. After 2 and 3, a commit in the name of factory.b or cl-1.infra is refused.
 
-The wording of 1 is the text that cl-2.security read (Site__Agent__Security 35a199b), with the line it suggested: no deleting, renaming or hiding of a repository, unless Dinis names exactly that. The keys in team/keys.json are not part of this.
+The wording of 1 is the text that cl-2.security read (Site__Agent__Security 35a199b), with the line it suggested: no deleting, renaming or hiding of a repository, unless Dinis names exactly that. 
+
+## A fourth patch, of its own: the key of factory.b
+
+[policy-4.patch](policy-4.patch) sets the entry of factory.b in team/keys.json to "retired". SHA-256 of the patch 486344bd594148cdd3b917f451ef860c04488321d91130ac4d05ba70f27483a2; team/keys.json after it e678b86053cdaa64b9dc7068658e74b2bfdda98f42ed0ecc1a1f507f3bead8aa. It fits dev 0ab119f, before or after the other three.
+
+- **Last use found:** 94c48d1, 8 December 2026, on all branches of the infrastructure repository. No commit in its name was found in another repository, and no workflow uses the key.
+- **Who may commit it,** by the keys rule: factory.b itself, a conductor whose entry lists team/keys.json, or Dinis. Not cl-1.infra or cl-2.infra. It needs a reading by cl-2.security and Dinis's yes that names it.

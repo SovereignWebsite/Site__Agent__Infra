@@ -1,0 +1,23 @@
+diff --git a/team/keys.json b/team/keys.json
+index d8924a2..9ffa533 100644
+--- a/team/keys.json
++++ b/team/keys.json
+@@ -70,7 +70,7 @@
+       "role": "The SovereignWebsite Factory: workflows, build scripts and tests, org and DNS as code, starter files for new repositories, and policy proposals. A session key: it ends with its session.",
+       "how": "Made by the agent in its own session on 20 November 2026 with sgit pki keygen; public bundle from sgit pki export, sent to the conductor. Only the public half is here.",
+       "created": "2026-11-20",
+-      "status": "active",
++      "status": "retired",
+       "session": "https://claude.ai/code/session_01Kw9UwBqEqrxrSBwvLEVJY6",
+       "fingerprint": "sha256:01baa0ccc31e0120",
+       "signing_fingerprint": "sha256:2b10c38549602a84",
+@@ -81,7 +81,8 @@
+         "label": "factory.b@SovereignWebsite.dinis",
+         "fingerprint": "sha256:01baa0ccc31e0120",
+         "signing_fingerprint": "sha256:2b10c38549602a84"
+-      }
++      },
++      "retired_note": "Generation 1 of cl-2.infra@dinis, handed over on 9 December 2026; its session is archived. Last commit signed with it: 94c48d1, 8 December 2026. The words of Dinis for this are in the commit that made it."
+     },
+     {
+       "id": "algarve-evolution-b-sovereignwebsite",
