@@ -31,7 +31,7 @@ Compared line by line with cl-1/handover-cl-2.md at 214ff63 and the "Open, in or
 | 25 | The scheduled run stops at the first error of GitHub | Happened on 28, 29 and 31 December; a second try would cure it | A patch in build/, so a security reading and Dinis |
 | 26 | The live key of cl-1.infra in the IaC | Active | Retired by its own agent, on Dinis's word |
 | 27 | What is sealed for this agent | cl-1/sealed/, the files of 31 December | Read; copies with b.maestro |
-| 28 | The compaction hook loads the area of its own session | New on 31 December. Written and tested: [drafts/after-compact](drafts/after-compact/README.md). Site__Agent__Conductor first, by cl-8's infra; then the other 283 repositories with the fault, and the second match in the seeds | The Conductor: account C's reading, the issuer's pin, Dinis. The rest: later, as a managed file of the IaC |
+| 28 | The compaction hook loads the area of its own session | New on 31 December. Written and tested: [drafts/after-compact](drafts/after-compact/README.md). Site__Agent__Conductor first, by cl-8's infra; then the other 283 repositories with the fault, and the second match in the seeds. The next version also guards the look-up of the key file and checks the form of folder names | The Conductor: account C says yes to 42c496ef, 31 December; next the issuer's pin and Dinis. The rest: later, as a managed file of the IaC |
 
 **Closed since the hand-over was written:** the templates and the three changes after them (IaC 0ab119f), ask.send.sgit.ai, Knee VR.
 
