@@ -19,7 +19,7 @@
     "home": "SovereignWebsite/Site__Agent__Infra (dev), this area",
     "project": "SovereignWebsite/SovereignWebsite__IaC (dev): push attached 29 Dec for one job (licence amendment); any further push needs Dinis's yes and an amendment first"
   },
-  "state": "idle: handing over to cl-2.infra, answers requests until it writes \"taken over\"",
+  "state": "paused: debrief in handover-cl-2.md; wakes for a yes of Dinis or a question of cl-2.infra",
   "updated": "2026-12-31T17:31Z",
   "waiting_on": [
     {

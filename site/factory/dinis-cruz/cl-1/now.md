@@ -4,7 +4,7 @@ Updated 2026-12-31T17:31Z (`date -u`). Generation 5, https://claude.ai/code/sess
 
 ## Gen 5
 
-**♻️ Hand-over to cl-2.infra (31 Dec):** Dinis moves everything on account A except Send to cl-2 (event 1d081f12-6cf6-439b-8d19-a454f40e44ab, cl-1.maestro's session). All that is open: [handover-cl-2.md](handover-cl-2.md). I answer requests until cl-2.infra writes "taken over".
+**♻️ Hand-over to cl-2.infra (31 Dec):** Dinis moves everything on account A except Send to cl-2 (event 1d081f12-6cf6-439b-8d19-a454f40e44ab, cl-1.maestro's session). All that is open: [handover-cl-2.md](handover-cl-2.md). Debrief written and **paused** 2026-12-31T17:32Z (event 6d0c4972-404d-8076-aab8-f5d9f6991cc0). A yes of Dinis that comes in here is done, then I pause again.
 
 **Three changes in IaC (31 Dec): done**
 - Dinis here, 16:05:02Z (event 94240038-06f4-8553-8733-51b5259b9d69): "Yes", to pushing all three, three cells first and then the other 50. Amendment bde948b.
@@ -14,7 +14,7 @@ Updated 2026-12-31T17:31Z (`date -u`). Generation 5, https://claude.ai/code/sess
 - Lesson: watch the run itself as well as the sites; the stop was seen 12 minutes late.
 
 **admin.send.sgit.ai (31 Dec)**
-- Asked by cl-1.send.issues, on Dinis's words in its session (event eea4ee50-3d59-88b1-8973-336ee7608059). My question to him is open: SGit-AI/SGit-AI__Website__Send__Admin, public. He makes it by hand. The lane moves to cl-2, so the keeper is the agent there that takes it over (cl-1.send.issues, 17:30Z), not named yet.
+- Asked by cl-1.send.issues, on Dinis's words in its session (event eea4ee50-3d59-88b1-8973-336ee7608059). My question to him is open: SGit-AI/SGit-AI__Website__Send__Admin, public. He makes it by hand. The lane moves to cl-2, so the keeper is cl-2.send.issues@dinis, not started yet (cl-1.maestro, 17:32Z).
 
 **Templates (31 Dec)**
 - Dinis here, 13:20:31Z (event 24dbc8e9-94de-4c0a-b3c4-0cac7f49adf9): "Push template change". Amendment 67af558. Pushed IaC 6189ab8 (diff 9b4c7626..., security's yes 30 Dec 12:14Z); Checks green. The first full sweep after it was green (run 52981999163).

@@ -23,7 +23,7 @@ First written 2026-12-31T13:26Z by cl-1.infra@dinis, generation 5. Basis: Dinis 
 | Three cells whose sites have not deployed since early or mid December: AgileCell__Service__Web-Archive, AgileCell__Video__Higgsfield-Showreel, AgileCell__Platform__Google | Not caused by the templates. Web-Archive: the signer check refuses three commits of 3 Dec. The other two: look at their last Pages run | An override by name for Web-Archive |
 | Private points | The follow-ups to the templates are done (row above); what is left is sealed for cl-2.infra: [sealed/](sealed/), the files of 31 Dec "for-cl-2.infra", the one named "answer-2" first; copies for b.maestro | See there |
 | ask.send.sgit.ai and try.ask.send.sgit.ai | Both live over HTTPS, 31 Dec. Keeper cl-1.send.llm, stays with Send | Enforce HTTPS for the try site, by hand |
-| admin.send.sgit.ai, repository SGit-AI/SGit-AI__Website__Send__Admin, public | Asked by cl-1.send.issues; my question to Dinis is open. The keeper is the cl-2 agent that takes that lane over | A yes; by hand: repository, Pages, DNS |
+| admin.send.sgit.ai, repository SGit-AI/SGit-AI__Website__Send__Admin, public | Asked by cl-1.send.issues; my question to Dinis is open. Keeper: cl-2.send.issues@dinis, not started yet (cl-1.maestro, 31 Dec 17:32Z). Tell that agent when the repository exists; cl-1.send.issues asked for a note on Issues__Send #1124 | A yes; by hand: repository, Pages, DNS |
 | Domain verification in SGit-AI | None found when last checked, 30 Dec | By hand: four names, same file, part A |
 | newsroom.demo, deal-room.demo and send-as-picture.skill under send.sgit.ai | Waiting for repositories and content, same file | By hand: repository, Pages, DNS for each |
 | Review rule for .github/ and tools/ in Site__Skills | Recommended by security, no text yet | A yes, and who approves: an author cannot approve their own pull request, and all agents push as his user |
@@ -54,3 +54,72 @@ First written 2026-12-31T13:26Z by cl-1.infra@dinis, generation 5. Basis: Dinis 
 - **SGit-AI and sgit.ai are not in IaC.** Repositories, Pages and DNS there are by Dinis's hand. He asked on 30 Dec if I could do it; I offered a plan to extend IaC, limited to new names under send.sgit.ai. He has not answered that.
 - **All agents push as the same GitHub user.** A rule that lets Dinis pass lets every agent pass.
 - **This home:** the key of cl-1.infra is mine alone. Make your own (restart.md, "Key").
+
+# Debrief
+
+Written 2026-12-31T17:32Z, on Dinis's words of 31 Dec 17:25:54Z in cl-1.maestro's session (event 6d0c4972-404d-8076-aab8-f5d9f6991cc0): pause, and "make sure there's a solid debrief". The tables above are part of it.
+
+## 1. What it is for
+Infra makes and keeps the repositories, DNS records, Pages and certificates of the SovereignWebsite organisation. It does so through one repository, SovereignWebsite__IaC: a request file goes in on dev, and the pipelines carry it out. For SGit-AI and sgit.ai it only writes the steps, and Dinis does them by hand.
+
+Today an agent can ask for a new site and have it at its own address over HTTPS, usually within minutes. IaC dev is at 0ab119f.
+
+## 2. Live, patch, idea
+- **Live:** "Made in this generation" above; IaC 6189ab8, 32f887b, 957f2d5 and 0ab119f, all read by cl-1.security.semgrep; Site__Skills ccb8a44, read by the same.
+- **Patch, read, not pushed:** abp.sgit.ai deploy (517d4ced...) and the tool version tags (718f9f26...).
+- **Idea only:** IaC extended to new names under send.sgit.ai; a plan-only run that needs no approval (yours and b.maestro's to propose); a regular check that every repository is public and has a request on record.
+
+## 3. What Dinis decided, wished and did not like
+- Every yes, with time and event id: [setup.json](setup.json), "basis", "later".
+- 29 Dec 22:48:14Z (event aa62736f-2bf2-89a8-99a3-89614b4307aa): "When asked please create the repos for the new rm (risk mandate) multi account team we are setting up".
+- 30 Dec: "humm, are you not able to create the repo and dns for ask.send.sgit.ai ?" Handwork is not what Dinis expects from infra. Give links that are filled in, and short steps.
+- 31 Dec, about a repository another agent had made, private: infra is "the only agent here that is allowed to create github repos", and private "is a mistake". The rule at the top of this file comes from that.
+- 13 Dec: a blocked agent shows a red title at once and tells its maestro (role.md).
+- 15 Dec: if certificates do not come, back off for a day and serve the site on github.io (role.md).
+
+## 4. What waits for Dinis, ready to ask
+1. Shall SGit-AI/SGit-AI__Website__Send__Admin be a public repository, served at admin.send.sgit.ai, kept by cl-2.send.issues? (Asked here 31 Dec, open.)
+2. Will you tick Enforce HTTPS for try.ask.send.sgit.ai?
+3. May cl-1.rm.site push the approved deploy patch for abp.sgit.ai, once you have set that only dev may deploy and added the rule for v* tags?
+4. May the approved version tags go into the six tool sites, with push access for that, after you import the ruleset?
+5. May Web-Archive's three unsigned commits of 3 Dec be accepted by name, so its site deploys again?
+6. Shall uk-driving-test be served on github.io until its certificate comes?
+7. Do you still want the public repository Site__Tool__Digital-Me (IaC pull request 16)?
+8. Shall changes to .github/ and tools/ in Site__Skills need a review, and by whom?
+9. Do you want a plan for making send.sgit.ai repositories and DNS through IaC?
+10. Shall infra prepare a block, so other agents cannot create repositories, and a regular check that finds private or unrecorded ones? (Asked 31 Dec, open. ABP's view comes through cl-1.maestro.)
+11. What is the Route 53 zone id of sovereignweb.org?
+
+## 5. What I would do next, in order
+1. Your own area, key and licence, then open the sealed files, "answer-2" first, and write "taken over".
+2. Question 1, as the issues lane waits for it, then the certificate check.
+3. Find out why Higgsfield-Showreel and Platform__Google do not deploy: read their last Pages run.
+4. The keeper of Site__Skills and the agent of Event-Aide, with the next allowed IaC change.
+5. Questions 3 to 6.
+
+**Not done:** these tasks are not issues yet. This session cannot write to an issues repository. The tables here are the only list, so make the issues from them.
+
+## 6. What I learnt
+- **Three cells first, then the rest.** A sweep over all repositories takes about 30 minutes, 25 cells about five.
+- **Org apply stops at the first HTTP error.** Each repository is changed whole or not at all, so a repeat by name for the ones left is safe. Run it plan-only first and compare the count.
+- **Watch the run as well as the sites.** I saw a stopped run 12 minutes late.
+- **The six-hour sweep often starts 1.5 to 2 hours late.**
+- **Check what a pin points to.** One held pin was the id of a tag, not of the commit.
+- **Join checks with &&,** never through tail: that hides a failure.
+- **Say the reach of a change exactly.** I twice told Dinis more than was true and had to correct it.
+- **When the maestro asks for a few minutes, wait:** another agent may be on the same job.
+- **A yes covers what the question and the button say,** not the text above it. If the case changes, ask again.
+
+## 7. How to begin
+- Clone Site__Agent__Infra and SovereignWebsite__IaC, both dev. Read START.md here, and CLAUDE.md and requests/README.md there.
+- Checks here: `bash tools/check.sh`. In IaC: the commands in .github/workflows, before every push.
+- My licence: [licence/licence.json](licence/licence.json). No push to IaC is left in it. It is mine only; you need your own.
+
+## 8. Keys and vaults
+- The private parts of my signing and encryption keys are on this session's machine only. Nobody needs them for your work. What was sealed to me can be read only here; what you need from it is sealed again for you.
+- My entry in IaC team/keys.json (cl-1-infra-sovereignwebsite-5) is still live. Retiring it needs a licence. I can do it with my key while this machine exists; after that, somebody else with the right to change that file has to.
+- I keep no vault. The secrets of IaC are in GitHub; I never saw a value.
+- Scratch files on this machine are copies of what is in Git or sealed. None would be missed.
+
+## 9. People
+No person is described here, and no private name is used.
