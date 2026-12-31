@@ -1,6 +1,6 @@
 --- a/tools/after-compact.sh
 +++ b/tools/after-compact.sh
-@@ -16,23 +16,41 @@
+@@ -16,23 +16,43 @@
  echo "1. Run date -u. 2. Re-read your area's restart.md (top block), now.md (top), setup.json, role.md, the last 40 lines of messages.md. 3. get_session: context_usage and autocompact_state. 4. Record the compaction in now.md and messages.md (time, tokens before and after) so frequent compaction is visible. 5. Never use Claude's memory tools."
  # Finds the agent from public files that name this session (no secret folder is read or named; issuer rule, Licence-to-Operate 09e4126).
  SID="${CLAUDE_CODE_REMOTE_SESSION_ID:-}"; SID="session_${SID#cse_}"
@@ -18,9 +18,10 @@
 +# Your own area is the one whose setup.json has this session as its own top-level "session". Other files may name it too
 +# (an agent names its parent), so a mention is not enough. Exactly one match is used. With none, or more than one, no area
 +# is loaded and no file is written. A folder name with other characters than A-Z a-z 0-9 . _ - is neither used nor printed.
++# An area that is reached through a link, or that is outside this repository, is not used.
 +AREA=$(python3 -I - "$SID" 2>/dev/null <<'PY'
 +import json, os, re, sys
-+sid, top, found = sys.argv[1], "site/factory", []
++sid, top, found, root = sys.argv[1], "site/factory", [], os.path.realpath(".")
 +for d, dirs, files in os.walk(top) if sid else ():
 +    if d.count("/") - top.count("/") >= 5: dirs[:] = []
 +    if "setup.json" not in files: continue
@@ -29,7 +30,8 @@
 +    except Exception: continue
 +    if isinstance(s, str) and s.rstrip("/").split("/")[-1] == sid: found.append(d)
 +plain = [d for d in sorted(found) if re.fullmatch(r"[A-Za-z0-9._/-]+", d)]
-+if len(found) == 1 and plain: print(plain[0])
++if len(found) == 1 and plain and os.path.realpath(plain[0]) != os.path.join(root, plain[0]): print("STOP: your area is reached through a link, so no area is loaded. Ask your parent to have the link removed.")
++elif len(found) == 1 and plain: print(plain[0])
 +elif len(found) > 1: print("STOP: %d setup.json have this session as their own, so no area is loaded: %s. Ask your parent which one is yours, and have the others corrected, before you go on." % (len(found), ", ".join(plain) or "names not shown"))
 +elif found: print("STOP: the folder of your area has a character that this hook does not accept, so no area is loaded. Ask your parent to have it renamed.")
 +PY
@@ -50,7 +52,7 @@
    python3 -I - "$AREA" "$SID" "$EVENT" <<'PY' && echo "Status: $AREA/status.json updated (uncommitted; commit and sign it with your next change)."
  import json, os, sys, datetime
  area, sid, event = sys.argv[1:4]
-@@ -42,6 +60,7 @@
+@@ -42,6 +62,7 @@
      except Exception: return {}
  setup, agent = load(os.path.join(area, "setup.json")), load(os.path.join(area, "agent.json"))
  p = os.path.join(area, "status.json")

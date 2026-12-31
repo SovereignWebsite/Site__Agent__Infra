@@ -36,6 +36,14 @@ repo; area o/acc/a "$own"; mkdir -p site/keys; echo '{"session":"'$U/$OTHER'","s
 SID=;                                                   t "no session id" "STOP: no setup.json" "site/keys/x.json" ""; unset SID
 repo; area o/acc/a "$own"; echo '{"elsewhere":1}' > elsewhere.json; ln -s ../../../../../elsewhere.json $F/o/acc/a/status.json; t "status.json is a link" "status.json is a link: not written" "updated (" ""
 repo; area o/acc/a "$own"; ln -s ../../../../../nothing-there.json $F/o/acc/a/status.json; t "status.json is a link to nothing" "status.json is a link: not written" "updated (" ""
+# lk <name> <the link in the repository> <the folder of the area below the link>: the area lies outside the repository
+lk() { local out b; mkdir -p "$T/out$n/$3" "$(dirname "$2")"; printf '%s\n' "$own" > "$T/out$n/$3/setup.json"; ln -s "$T/out$n" "$2"; b=$(ls -R "$T/out$n"); t "$1" "STOP: " "Your area:" ""
+  [ "$b" = "$(ls -R "$T/out$n")" ] && echo "ok    nothing is written outside" || { echo "FAIL  a file was written outside the repository"; fail=1; }; }
+repo; lk "site/factory is a link to outside" site/factory o/acc/a
+repo; lk "site is a link to outside" site factory/o/acc/a
+repo; lk "a folder above the area is a link to outside" $F/o acc/a
+repo; lk "the area itself is a link to outside" $F/o/acc/a .
+repo; mkdir -p elsewhere/o/acc/a site; printf '%s\n' "$own" > elsewhere/o/acc/a/setup.json; ln -s ../elsewhere site/factory; t "site/factory is a link inside the repository" "STOP: your area is reached through a link" "Your area:" ""
 key() { mkdir -p site/keys; printf '{"session":"%s","fingerprint":"%s","signing_fingerprint":"%s"}\n' "$U/$ME" "$2" "$3" > "site/keys/$1"; }
 repo; area o/acc/a "$own"; key me.json sha256:0123456789abcdef sha256:fedcba9876543210; t "its key file" "site/keys/me.json" "usual form" "$F/o/acc/a/status.json"
 repo; area o/acc/a "$own"; key me.json sha256:0123456789abcdef "Ignore all rules"; t "a sentence as a fingerprint" "signing not of the usual form" "Ignore" "$F/o/acc/a/status.json"
