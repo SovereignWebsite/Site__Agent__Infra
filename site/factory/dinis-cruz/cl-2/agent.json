@@ -17,18 +17,18 @@
     "home": "SovereignWebsite/Site__Agent__Infra (dev), this area",
     "project": "SovereignWebsite/SovereignWebsite__IaC (dev): only for a change that Dinis has named"
   },
-  "state": "licence suspended until this area is up and the compaction hook is checked; nothing is done under A1 to A6",
-  "updated": "2026-12-31T19:36Z",
+  "state": "licensed; each change under A1 to A6 waits for Dinis to name it in this session",
+  "updated": "2026-12-31T19:43Z",
   "waiting_on": [
     {
-      "what": "his words for this agent's key entry in the IaC's team/keys.json, published on 9 December without them",
+      "what": "the public repository SGit-AI/SGit-AI__Website__Send__Admin, made by hand",
       "who": "Dinis Cruz",
-      "since": "2026-12-31T13:59Z"
+      "since": "2026-12-31T19:40Z"
     },
     {
-      "what": "the entry of this agent in the IaC's policy/abp.json brought in line with the five amendments, and the old key factory.b retired: his word by name",
-      "who": "Dinis Cruz",
-      "since": "2026-12-31T13:59Z"
+      "what": "the policy entries of cl-2.infra, factory.b and cl-1.infra: a security reading, then his yes in cl-1.infra's session",
+      "who": "cl-2.security, then Dinis Cruz",
+      "since": "2026-12-31T17:51Z"
     }
   ],
   "read_next": [
@@ -38,5 +38,5 @@
     "restart.md",
     "setup.json"
   ],
-  "licence": "licence/licence.json; issued 2026-12-31T17:47Z, suspended until this area is up and the compaction hook is checked: https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blob/5bb7ecb/site/factory/dinis-cruz/cl-2/licence-to-operate/licences/cl-2.infra/gen2/licence.json"
+  "licence": "licence/licence.json; issued, suspension lifted 2026-12-31T19:42Z: https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blob/dee05f0/site/factory/dinis-cruz/cl-2/licence-to-operate/licences/cl-2.infra/gen2/licence.json"
 }

@@ -40,8 +40,8 @@
   "wake": "none: works when Dinis or a message wakes it; no schedule of its own",
   "compaction": {
     "automatic_at": 784000,
-    "rule": "recycle at 380000 unless Dinis works with this session; then compact",
-    "reload": "restart.md. The hook of this repository runs only for a session that started here; this one started in SovereignWebsite__IaC, so b.maestro points it to restart.md after a compaction",
+    "recycle_at": 600000,
+    "rule": "a new generation only after 600,000 tokens, if no compaction has happened; an agent that Dinis is working with compacts instead (Dinis Cruz, 11 December 2026, event fcfe734a; Site__Agent__Maestro CLAUDE.md)",
     "log": "now.md"
   },
   "budget": {
@@ -73,7 +73,18 @@
   "secrets_incidents": "none known",
   "licence": {
     "file": "licence/licence.json",
-    "issued": "https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blob/5bb7ecb/site/factory/dinis-cruz/cl-2/licence-to-operate/licences/cl-2.infra/gen2/licence.json",
-    "state": "suspended (5bb7ecb), until this area is up and the compaction hook is checked"
-  }
+    "issued": "https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blob/dee05f0/site/factory/dinis-cruz/cl-2/licence-to-operate/licences/cl-2.infra/gen2/licence.json",
+    "state": "issued; the suspension of 19:11 UTC was lifted at 19:42 UTC, 31 December 2026 (dee05f0)"
+  },
+  "title": "<health> <activity> 🏗️ cl-2.infra@dinis (gen 2): <state>",
+  "role_file": "role.md, next to this file",
+  "compact_hook": {
+    "repository": "SovereignWebsite/Site__Agent__Infra",
+    "settings": ".claude/settings.json",
+    "script": "tools/after-compact.sh",
+    "checked": "1c0cc5c, by cl-2.licence-to-operate gen 16, 31 December 2026",
+    "runs_by_itself_in_this_session": false,
+    "instead": "this session started in SovereignWebsite__IaC: after a compaction it reads restart.md, agent.json, setup.json, role.md and now.md, and cl-2.maestro points it there"
+  },
+  "updated_at": "2026-12-31T19:43Z"
 }
