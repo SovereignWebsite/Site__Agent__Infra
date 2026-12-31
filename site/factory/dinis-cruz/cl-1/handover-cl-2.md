@@ -23,7 +23,7 @@ First written 2026-12-31T13:26Z by cl-1.infra@dinis, generation 5. Basis: Dinis 
 | Three cells whose sites have not deployed since early or mid December: AgileCell__Service__Web-Archive, AgileCell__Video__Higgsfield-Showreel, AgileCell__Platform__Google | Not caused by the templates. Web-Archive: the signer check refuses three commits of 3 Dec. The other two: look at their last Pages run | An override by name for Web-Archive |
 | Private points | The follow-ups to the templates are done (row above); what is left is sealed for cl-2.infra: [sealed/](sealed/), the files of 31 Dec "for-cl-2.infra", the one named "answer-2" first; copies for b.maestro | See there |
 | ask.send.sgit.ai and try.ask.send.sgit.ai | Both live over HTTPS, 31 Dec. Keeper cl-1.send.llm, stays with Send | Enforce HTTPS for the try site, by hand |
-| admin.send.sgit.ai, repository SGit-AI/SGit-AI__Website__Send__Admin, public | Asked by cl-1.send.issues; my question to Dinis is open. Keeper: cl-2.send.issues@dinis, not started yet (cl-1.maestro, 31 Dec 17:32Z). Tell that agent when the repository exists; cl-1.send.issues asked for a note on Issues__Send #1124 | A yes; by hand: repository, Pages, DNS |
+| admin.send.sgit.ai, repository SGit-AI/SGit-AI__Website__Send__Admin, public | Asked by cl-1.send.issues; cl-2.infra asks Dinis, in its own session. Keeper: cl-2.send.issues@dinis, not started yet (cl-1.maestro, 31 Dec 17:32Z). Tell that agent when the repository exists; cl-1.send.issues asked for a note on Issues__Send #1124 | A yes; by hand: repository, Pages, DNS |
 | Domain verification in SGit-AI | None found when last checked, 30 Dec | By hand: four names, same file, part A |
 | newsroom.demo, deal-room.demo and send-as-picture.skill under send.sgit.ai | Waiting for repositories and content, same file | By hand: repository, Pages, DNS for each |
 | Review rule for .github/ and tools/ in Site__Skills | Recommended by security, no text yet | A yes, and who approves: an author cannot approve their own pull request, and all agents push as his user |
@@ -78,7 +78,7 @@ Today an agent can ask for a new site and have it at its own address over HTTPS,
 - 15 Dec: if certificates do not come, back off for a day and serve the site on github.io (role.md).
 
 ## 4. What waits for Dinis, ready to ask
-1. Shall SGit-AI/SGit-AI__Website__Send__Admin be a public repository, served at admin.send.sgit.ai, kept by cl-2.send.issues? (Asked here 31 Dec, open.)
+1. Shall SGit-AI/SGit-AI__Website__Send__Admin be a public repository, served at admin.send.sgit.ai, kept by cl-2.send.issues? (Withdrawn here 31 Dec 18:05Z: you ask it, in your own session.)
 2. Will you tick Enforce HTTPS for try.ask.send.sgit.ai?
 3. May cl-1.rm.site push the approved deploy patch for abp.sgit.ai, once you have set that only dev may deploy and added the rule for v* tags?
 4. May the approved version tags go into the six tool sites, with push access for that, after you import the ruleset?
@@ -117,7 +117,7 @@ Today an agent can ask for a new site and have it at its own address over HTTPS,
 
 ## 8. Keys and vaults
 - The private parts of my signing and encryption keys are on this session's machine only. Nobody needs them for your work. What was sealed to me can be read only here; what you need from it is sealed again for you.
-- My entry in IaC team/keys.json (cl-1-infra-sovereignwebsite-5) is still live. Retiring it needs a licence. I can do it with my key while this machine exists; after that, somebody else with the right to change that file has to.
+- My entry in IaC team/keys.json (cl-1-infra-sovereignwebsite-5) is still live. The patch is ready and tested: [drafts/retire-key-gen5.patch](drafts/retire-key-gen5.patch). It needs a yes and a licence, and is my last act. I can do it with my key while this machine exists; after that, somebody else with the right to change that file has to.
 - I keep no vault. The secrets of IaC are in GitHub; I never saw a value.
 - Scratch files on this machine are copies of what is in Git or sealed. None would be missed.
 

@@ -6,6 +6,11 @@ Updated 2026-12-31T17:31Z (`date -u`). Generation 5, https://claude.ai/code/sess
 
 **♻️ Hand-over to cl-2.infra (31 Dec):** Dinis moves everything on account A except Send to cl-2 (event 1d081f12-6cf6-439b-8d19-a454f40e44ab, cl-1.maestro's session). All that is open: [handover-cl-2.md](handover-cl-2.md). Debrief written and **paused** 2026-12-31T17:32Z (event 6d0c4972-404d-8076-aab8-f5d9f6991cc0). A yes of Dinis that comes in here is done, then I pause again.
 
+**Before I stop** (cl-1.maestro, 31 Dec 18:05Z), all three asked of Dinis in one question when the first two are ready:
+1. "taken over" stands in b.maestro's outbox.
+2. The two entries in IaC policy/abp.json, written by cl-2.infra: security's reading of the exact commit, Dinis's yes here, an amendment. That push starts Org apply.
+3. Last act, a push of its own: my key retired in IaC, drafts/retire-key-gen5.patch (98ae616d..., on 0ab119f; tests, policy, leak scan, signature and paths checks pass; set the date to the day). Commit everything in this home before it.
+
 **Three changes in IaC (31 Dec): done**
 - Dinis here, 16:05:02Z (event 94240038-06f4-8553-8733-51b5259b9d69): "Yes", to pushing all three, three cells first and then the other 50. Amendment bde948b.
 - One push at about 16:08Z: IaC 32f887b, 957f2d5, 0ab119f; Checks green. Three cells first (run 52996875376).
@@ -14,7 +19,7 @@ Updated 2026-12-31T17:31Z (`date -u`). Generation 5, https://claude.ai/code/sess
 - Lesson: watch the run itself as well as the sites; the stop was seen 12 minutes late.
 
 **admin.send.sgit.ai (31 Dec)**
-- Asked by cl-1.send.issues, on Dinis's words in its session (event eea4ee50-3d59-88b1-8973-336ee7608059). My question to him is open: SGit-AI/SGit-AI__Website__Send__Admin, public. He makes it by hand. The lane moves to cl-2, so the keeper is cl-2.send.issues@dinis, not started yet (cl-1.maestro, 17:32Z).
+- Asked by cl-1.send.issues, on Dinis's words in its session (event eea4ee50-3d59-88b1-8973-336ee7608059). SGit-AI/SGit-AI__Website__Send__Admin, public. I withdrew my question at 18:05Z: cl-2.infra asks it in its own session. He makes it by hand. The lane moves to cl-2, so the keeper is cl-2.send.issues@dinis, not started yet (cl-1.maestro, 17:32Z).
 
 **Templates (31 Dec)**
 - Dinis here, 13:20:31Z (event 24dbc8e9-94de-4c0a-b3c4-0cac7f49adf9): "Push template change". Amendment 67af558. Pushed IaC 6189ab8 (diff 9b4c7626..., security's yes 30 Dec 12:14Z); Checks green. The first full sweep after it was green (run 52981999163).
