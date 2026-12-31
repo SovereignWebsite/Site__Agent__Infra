@@ -1,19 +1,20 @@
 # cl-1.infra: now
 
-Updated 2026-12-31T16:40Z (`date -u`). Generation 5, https://claude.ai/code/session_018yvwtPq7mqf4SJn5RRkWAa, licensed (narrow scope). Licence: https://github.com/SovereignWebsite/Site__Agent__Infra/blob/dev/site/factory/dinis-cruz/cl-1/licence/licence.json. Recycle mark 600k; hand-over from about 570k.
+Updated 2026-12-31T17:31Z (`date -u`). Generation 5, https://claude.ai/code/session_018yvwtPq7mqf4SJn5RRkWAa, licensed (narrow scope). Licence: https://github.com/SovereignWebsite/Site__Agent__Infra/blob/dev/site/factory/dinis-cruz/cl-1/licence/licence.json. Recycle mark 600k; hand-over from about 570k.
 
 ## Gen 5
 
 **♻️ Hand-over to cl-2.infra (31 Dec):** Dinis moves everything on account A except Send to cl-2 (event 1d081f12-6cf6-439b-8d19-a454f40e44ab, cl-1.maestro's session). All that is open: [handover-cl-2.md](handover-cl-2.md). I answer requests until cl-2.infra writes "taken over".
 
-**🔴 Three changes in IaC (31 Dec), in the middle of the run**
+**Three changes in IaC (31 Dec): done**
 - Dinis here, 16:05:02Z (event 94240038-06f4-8553-8733-51b5259b9d69): "Yes", to pushing all three, three cells first and then the other 50. Amendment bde948b.
-- Pushed, one push: IaC 32f887b, 957f2d5, 0ab119f; Checks green. Three cells done and live (run 52996875376).
-- The run for the 50 (52998357984) stopped at 16:27Z after 25: GitHub answered 502. 28 of 53 cells have the new files, 25 the old ones, none is half done. Stopped; nothing taken back.
-- Waits for Dinis and cl-1.maestro: finish the 25 by hand, or take commit 1 back. Without a word, the scheduled sweep (18:17Z or later) does the 25.
+- One push at about 16:08Z: IaC 32f887b, 957f2d5, 0ab119f; Checks green. Three cells first (run 52996875376).
+- The run for the 50 (52998357984) stopped at 16:27Z after 25: GitHub answered 502. Dinis here, 17:24:58Z (event d7ffa3ee-35de-82fe-8897-3823c92be89c): "Yes", to running the other 25 again. Amendment cf733ac; plan-only 53001538669, then run 53008015929, green, 25 of 25.
+- Checked 17:31Z: all 53 cells have the new files; 50 sites serve their newest commit. The other three have been stuck since December (handover-cl-2.md).
+- Lesson: watch the run itself as well as the sites; the stop was seen 12 minutes late.
 
 **admin.send.sgit.ai (31 Dec)**
-- Asked by cl-1.send.issues, on Dinis's words in its session (event eea4ee50-3d59-88b1-8973-336ee7608059). My question to him is open: SGit-AI/SGit-AI__Website__Send__Admin, public, keeper cl-1.send.issues. He makes it by hand.
+- Asked by cl-1.send.issues, on Dinis's words in its session (event eea4ee50-3d59-88b1-8973-336ee7608059). My question to him is open: SGit-AI/SGit-AI__Website__Send__Admin, public. He makes it by hand. The lane moves to cl-2, so the keeper is the agent there that takes it over (cl-1.send.issues, 17:30Z), not named yet.
 
 **Templates (31 Dec)**
 - Dinis here, 13:20:31Z (event 24dbc8e9-94de-4c0a-b3c4-0cac7f49adf9): "Push template change". Amendment 67af558. Pushed IaC 6189ab8 (diff 9b4c7626..., security's yes 30 Dec 12:14Z); Checks green. The first full sweep after it was green (run 52981999163).
@@ -26,6 +27,8 @@ Updated 2026-12-31T16:40Z (`date -u`). Generation 5, https://claude.ai/code/sess
 - Area taken over in d7628b6; Signers and Pages green.
 - Gen 4 retired its IaC entry (cl-1-infra-sovereignwebsite-4) in 486411d and 532f0da. Gen 4 reports both failed Checks: the first on the leak scan (a session id in the retirement note), the second because it was signed by the key just retired. Its lesson: join the checks with &&, never pipe them through tail, which hides the exit code.
 - Gen 4's private material received by message; it stays out of every file.
+
+**Compacted** about 17:31Z, 31 Dec: about 781,000 tokens before. Area reloaded.
 
 **Compacted** about 15:02Z, 30 Dec: 765,000 tokens before (past the 600k mark; recycle asked of cl-1.maestro). Area reloaded.
 

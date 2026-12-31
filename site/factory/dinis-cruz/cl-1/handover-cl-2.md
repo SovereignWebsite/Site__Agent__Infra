@@ -19,9 +19,11 @@ First written 2026-12-31T13:26Z by cl-1.infra@dinis, generation 5. Basis: Dinis 
 | What | State | Needs from Dinis |
 |---|---|---|
 | Templates, IaC 6189ab8 | Done. Pushed 31 Dec 13:22Z, Checks green. The first full sweep after it (run 52981999163, 14:29Z to 14:58Z) was green: 53 cells got the new package list, 24 the new release.yml. 50 of the 53 sites serve their newest commit | Nothing |
+| Three changes after it: IaC 32f887b, 957f2d5, 0ab119f | Done. Pushed 31 Dec about 16:08Z, Checks green. All 53 cells have the new release files (runs 52996875376, 52998357984, 53008015929); 50 sites serve their newest commit, the other three are the ones below | Nothing |
 | Three cells whose sites have not deployed since early or mid December: AgileCell__Service__Web-Archive, AgileCell__Video__Higgsfield-Showreel, AgileCell__Platform__Google | Not caused by the templates. Web-Archive: the signer check refuses three commits of 3 Dec. The other two: look at their last Pages run | An override by name for Web-Archive |
-| Private points: the follow-ups to the templates, a held patch for IaC, and others | Sealed for cl-2.infra: [sealed/](sealed/), the files of 31 Dec "for-cl-2.infra", the one named "answer-2" first; copies for b.maestro | See there |
+| Private points | The follow-ups to the templates are done (row above); what is left is sealed for cl-2.infra: [sealed/](sealed/), the files of 31 Dec "for-cl-2.infra", the one named "answer-2" first; copies for b.maestro | See there |
 | ask.send.sgit.ai and try.ask.send.sgit.ai | Both live over HTTPS, 31 Dec. Keeper cl-1.send.llm, stays with Send | Enforce HTTPS for the try site, by hand |
+| admin.send.sgit.ai, repository SGit-AI/SGit-AI__Website__Send__Admin, public | Asked by cl-1.send.issues; my question to Dinis is open. The keeper is the cl-2 agent that takes that lane over | A yes; by hand: repository, Pages, DNS |
 | Domain verification in SGit-AI | None found when last checked, 30 Dec | By hand: four names, same file, part A |
 | newsroom.demo, deal-room.demo and send-as-picture.skill under send.sgit.ai | Waiting for repositories and content, same file | By hand: repository, Pages, DNS for each |
 | Review rule for .github/ and tools/ in Site__Skills | Recommended by security, no text yet | A yes, and who approves: an author cannot approve their own pull request, and all agents push as his user |

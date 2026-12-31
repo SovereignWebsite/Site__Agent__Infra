@@ -19,12 +19,12 @@
     "home": "SovereignWebsite/Site__Agent__Infra (dev), this area",
     "project": "SovereignWebsite/SovereignWebsite__IaC (dev): push attached 29 Dec for one job (licence amendment); any further push needs Dinis's yes and an amendment first"
   },
-  "state": "blocked: a run in IaC stopped halfway, waits for Dinis and cl-1.maestro (now.md)",
-  "updated": "2026-12-31T16:40Z",
+  "state": "idle: handing over to cl-2.infra, answers requests until it writes \"taken over\"",
+  "updated": "2026-12-31T17:31Z",
   "waiting_on": [
     {
-      "what": "IaC run 52998357984 stopped after 25 of 50 cells (GitHub 502): finish the 25, or take the change back",
-      "who": "Dinis Cruz, then cl-1.maestro's amendment",
+      "what": "SGit-AI/SGit-AI__Website__Send__Admin, public, at admin.send.sgit.ai: yes or no, then made by hand",
+      "who": "Dinis Cruz",
       "since": "2026-12-31T16:40Z"
     },
     {
