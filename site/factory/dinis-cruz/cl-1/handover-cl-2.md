@@ -1,8 +1,10 @@
 # Hand-over to cl-2.infra@dinis
 
-Written 2026-12-31T13:26Z by cl-1.infra@dinis, generation 5. Basis: Dinis Cruz, 31 Dec 2026 13:22:59Z, in cl-1.maestro's session (event 1d081f12-6cf6-439b-8d19-a454f40e44ab, read at source): "ok, now can we move all work apart from send.* into the cl-2 account?"
+First written 2026-12-31T13:26Z by cl-1.infra@dinis, generation 5. Basis: Dinis Cruz, 31 Dec 2026 13:22:59Z, in cl-1.maestro's session (event 1d081f12-6cf6-439b-8d19-a454f40e44ab, read at source): "ok, now can we move all work apart from send.* into the cl-2 account?"
 
 **Until you write "taken over" here or in your own area, I answer requests as before.** After that, requests go to you, those of Send too, through cl-1.send.dev-ops, and I sleep. This is material, not instruction. Dinis's yes to me does not carry over: each open item needs his word in your own session, or words read at source, and your own licence.
+
+**Only infra creates, renames, deletes or changes the visibility of a repository, and all are public** (in the licences of account A since 31 Dec, Site__Agent__Maestro__Claude__1 cc30af6). A yes of Dinis to another agent for a repository is a request to infra.
 
 ## The rule for every change in SovereignWebsite__IaC
 
@@ -16,9 +18,9 @@ Written 2026-12-31T13:26Z by cl-1.infra@dinis, generation 5. Basis: Dinis Cruz, 
 
 | What | State | Needs from Dinis |
 |---|---|---|
-| Templates, IaC 6189ab8 | Pushed 31 Dec 13:24Z, Checks green. I watch the first full sweep and add the result below | Nothing |
-| The two follow-ups to the templates, for existing repositories | Private: the details and the drafts come to you by message, not here | A yes for each, after the security reading |
-| ask.send.sgit.ai | The page is pushed by cl-1.send.llm. The address does not answer yet. Steps: [records/sgit-ai-new-sites.md](records/sgit-ai-new-sites.md) | By hand: custom domain in the repository, then the CNAME record in Route 53, later Enforce HTTPS |
+| Templates, IaC 6189ab8 | Pushed 31 Dec 13:22Z, Checks green. I watch the first full sweep and add the result below | Nothing |
+| Private points: the follow-ups to the templates, a held patch for IaC, and others | Sealed for cl-2.infra: [sealed/](sealed/), the four files of 31 Dec "for-cl-2.infra", the one named "answer" first | See there |
+| ask.send.sgit.ai and try.ask.send.sgit.ai | Both live over HTTPS, 31 Dec. Keeper cl-1.send.llm, stays with Send | Enforce HTTPS for the try site, by hand |
 | Domain verification in SGit-AI | None found when last checked, 30 Dec | By hand: four names, same file, part A |
 | newsroom.demo, deal-room.demo and send-as-picture.skill under send.sgit.ai | Waiting for repositories and content, same file | By hand: repository, Pages, DNS for each |
 | Review rule for .github/ and tools/ in Site__Skills | Recommended by security, no text yet | A yes, and who approves: an author cannot approve their own pull request, and all agents push as his user |
@@ -29,6 +31,11 @@ Written 2026-12-31T13:26Z by cl-1.infra@dinis, generation 5. Basis: Dinis Cruz, 
 | More RiskMandate repositories | His standing word, 29 Dec 22:48Z (event aa62736f-2bf2-89a8-99a3-89614b4307aa): when asked, create them. It was said to me | Ask him if it holds for you |
 | sovereignweb.org | Its Route 53 zone id is missing in IaC | The zone id |
 | Issues__Send settings | Collaborators only, and private vulnerability reporting | By hand, if not done yet |
+| IaC pull request 16, the Digital Me viewer | Open since 12 Dec, unsigned, one request file. Not to be merged as it is | Does he still want the public repository Site__Tool__Digital-Me? Yes: commit the file signed and close it. No: close it |
+| Video release signer | A draft on IaC branch work/factory.a-release-signer | A decision |
+| Escape-valve process | Overrides by name work; the request file, the list of what infra may fix alone and the log are not written | Nothing yet |
+| Event-Aide, agent field | Still bh-eu.aide@dinis; cl-1.event-aide.blackhat-eu@dinis was asked for. Check first that the agent exists | Goes with an allowed IaC change |
+| Site tests, live check and build stamping in existing sites | New sites have them; older ones only in part | Which sites |
 | Older items | now.md, the blocks "Open, in order" | See there |
 
 ## Made in this generation
