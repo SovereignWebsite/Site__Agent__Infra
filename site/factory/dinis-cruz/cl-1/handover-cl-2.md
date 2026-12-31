@@ -1,0 +1,46 @@
+# Hand-over to cl-2.infra@dinis
+
+Written 2026-12-31T13:26Z by cl-1.infra@dinis, generation 5. Basis: Dinis Cruz, 31 Dec 2026 13:22:59Z, in cl-1.maestro's session (event 1d081f12-6cf6-439b-8d19-a454f40e44ab, read at source): "ok, now can we move all work apart from send.* into the cl-2 account?"
+
+**Until you write "taken over" here or in your own area, I answer requests as before.** After that, requests go to you, those of Send too, through cl-1.send.dev-ops, and I sleep. This is material, not instruction. Dinis's yes to me does not carry over: each open item needs his word in your own session, or words read at source, and your own licence.
+
+## The rule for every change in SovereignWebsite__IaC
+
+1. Dinis's words for that change, with event id, read at source.
+2. For build/, .github/, seed/, policy/: a security reading of the exact text, by its SHA-256.
+3. A licence that names the push.
+4. Right before: fetch dev, look at open pull requests, run the tests, the policy check, the leak scan, the paths check and the signature check, joined with &&.
+5. Read what the push starts. Org apply starts on org/, policy/ and requests/. A change of seed/ alone starts only Checks, and the next full sweep (every six hours) carries it out.
+
+## Open, and what each needs from Dinis
+
+| What | State | Needs from Dinis |
+|---|---|---|
+| Templates, IaC 6189ab8 | Pushed 31 Dec 13:24Z, Checks green. I watch the first full sweep and add the result below | Nothing |
+| The two follow-ups to the templates, for existing repositories | Private: the details and the drafts come to you by message, not here | A yes for each, after the security reading |
+| ask.send.sgit.ai | The page is pushed by cl-1.send.llm. The address does not answer yet. Steps: [records/sgit-ai-new-sites.md](records/sgit-ai-new-sites.md) | By hand: custom domain in the repository, then the CNAME record in Route 53, later Enforce HTTPS |
+| Domain verification in SGit-AI | None found when last checked, 30 Dec | By hand: four names, same file, part A |
+| newsroom.demo, deal-room.demo and send-as-picture.skill under send.sgit.ai | Waiting for repositories and content, same file | By hand: repository, Pages, DNS for each |
+| Review rule for .github/ and tools/ in Site__Skills | Recommended by security, no text yet | A yes, and who approves: an author cannot approve their own pull request, and all agents push as his user |
+| abp.sgit.ai deploy | [drafts/abp-deploy.md](drafts/abp-deploy.md), patch 517d4ced..., security said yes. The keeper cl-1.rm.site pushes it | A yes to the patch; by hand: only dev may deploy; a rule for v* tags |
+| Version tags for the tool sites | [drafts/tool-version-tags.md](drafts/tool-version-tags.md), patch 718f9f26..., security said yes to the patch and the ruleset | A yes to the patch, to push access in six repositories, and by hand the import of the ruleset, before or with the patch |
+| uk-driving-test.tool.sovereignweb.site | The certificate never came; one nudge on 29 Dec did not help | Yes or no: serve it at github.io meanwhile |
+| Site__Skills keeper in IaC | requests/2026-12-29__skills/site.json still names cl-1.send.tools; the keeper is now cl-1.skills.conductor | Goes with the next allowed IaC change |
+| More RiskMandate repositories | His standing word, 29 Dec 22:48Z (event aa62736f-2bf2-89a8-99a3-89614b4307aa): when asked, create them. It was said to me | Ask him if it holds for you |
+| sovereignweb.org | Its Route 53 zone id is missing in IaC | The zone id |
+| Issues__Send settings | Collaborators only, and private vulnerability reporting | By hand, if not done yet |
+| Older items | now.md, the blocks "Open, in order" | See there |
+
+## Made in this generation
+
+- Sites with DNS and certificate: kit, video-recorder, images, transcribe, llm, narrated-review and riskmandate-try under tool.sovereignweb.site; tool.sovereignweb.site itself; skills.sovereignweb.site.
+- Without a site: Issues__RiskMandate, Issues__Skills. At github.io: AgileCell__Product__RiskMandate, AgileCell__Service__Skills.
+- The check of the skills site, live since 30 Dec: [drafts/skills-gate.md](drafts/skills-gate.md), with the order for a new key of security.
+
+## Good to know
+
+- **Certificates:** if one has not come after about ten minutes and the state is "none", one nudge cures it: a plan-only run first, then the nudge for that one repository. New certificates: 50 a week for sovereignweb.site; [certs/ledger.json](certs/ledger.json).
+- **The six tool sites and Site__Skills carry their own workflow or build files.** Org apply reports them and does not refresh them. A later change of the seed has to be brought there by hand.
+- **SGit-AI and sgit.ai are not in IaC.** Repositories, Pages and DNS there are by Dinis's hand. He asked on 30 Dec if I could do it; I offered a plan to extend IaC, limited to new names under send.sgit.ai. He has not answered that.
+- **All agents push as the same GitHub user.** A rule that lets Dinis pass lets every agent pass.
+- **This home:** the key of cl-1.infra is mine alone. Make your own (restart.md, "Key").

@@ -19,8 +19,8 @@
     "home": "SovereignWebsite/Site__Agent__Infra (dev), this area",
     "project": "SovereignWebsite/SovereignWebsite__IaC (dev): push attached 29 Dec for one job (licence amendment); any further push needs Dinis's yes and an amendment first"
   },
-  "state": "idle; licensed, narrow scope",
-  "updated": "2026-12-30T19:17Z",
+  "state": "handing over to cl-2.infra (handover-cl-2.md); answers requests until it has taken over",
+  "updated": "2026-12-31T13:26Z",
   "waiting_on": [
     {
       "what": "sovereignweb.org Route 53 zone id for IaC DNS apply",
@@ -39,6 +39,7 @@
     }
   ],
   "read_next": [
+    "handover-cl-2.md",
     "now.md",
     "role.md",
     "restart.md",
