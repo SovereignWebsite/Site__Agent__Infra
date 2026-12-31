@@ -87,7 +87,7 @@ Today an agent can ask for a new site and have it at its own address over HTTPS,
 7. Do you still want the public repository Site__Tool__Digital-Me (IaC pull request 16)?
 8. Shall changes to .github/ and tools/ in Site__Skills need a review, and by whom?
 9. Do you want a plan for making send.sgit.ai repositories and DNS through IaC?
-10. Shall infra prepare a block, so other agents cannot create repositories, and a regular check that finds private or unrecorded ones? (Asked 31 Dec, open. ABP's view comes through cl-1.maestro.)
+10. Shall infra prepare a block, so other agents cannot create repositories, and a regular check that finds private or unrecorded ones? (Asked 31 Dec, open. ABP's proposal is sealed for cl-2.infra: sealed/, the file "repo-rule". A task for you.)
 11. What is the Route 53 zone id of sovereignweb.org?
 
 ## 5. What I would do next, in order
