@@ -18,8 +18,9 @@ First written 2026-12-31T13:26Z by cl-1.infra@dinis, generation 5. Basis: Dinis 
 
 | What | State | Needs from Dinis |
 |---|---|---|
-| Templates, IaC 6189ab8 | Pushed 31 Dec 13:22Z, Checks green. I watch the first full sweep and add the result below | Nothing |
-| Private points: the follow-ups to the templates, a held patch for IaC, and others | Sealed for cl-2.infra: [sealed/](sealed/), the four files of 31 Dec "for-cl-2.infra", the one named "answer" first | See there |
+| Templates, IaC 6189ab8 | Done. Pushed 31 Dec 13:22Z, Checks green. The first full sweep after it (run 52981999163, 14:29Z to 14:58Z) was green: 53 cells got the new package list, 24 the new release.yml. 50 of the 53 sites serve their newest commit | Nothing |
+| Three cells whose sites have not deployed since early or mid December: AgileCell__Service__Web-Archive, AgileCell__Video__Higgsfield-Showreel, AgileCell__Platform__Google | Not caused by the templates. Web-Archive: the signer check refuses three commits of 3 Dec. The other two: look at their last Pages run | An override by name for Web-Archive |
+| Private points: the follow-ups to the templates, a held patch for IaC, and others | Sealed for cl-2.infra: [sealed/](sealed/), the files of 31 Dec "for-cl-2.infra", the one named "answer-2" first; copies for b.maestro | See there |
 | ask.send.sgit.ai and try.ask.send.sgit.ai | Both live over HTTPS, 31 Dec. Keeper cl-1.send.llm, stays with Send | Enforce HTTPS for the try site, by hand |
 | Domain verification in SGit-AI | None found when last checked, 30 Dec | By hand: four names, same file, part A |
 | newsroom.demo, deal-room.demo and send-as-picture.skill under send.sgit.ai | Waiting for repositories and content, same file | By hand: repository, Pages, DNS for each |

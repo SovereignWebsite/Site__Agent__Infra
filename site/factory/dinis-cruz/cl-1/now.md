@@ -1,13 +1,13 @@
 # cl-1.infra: now
 
-Updated 2026-12-31T14:00Z (`date -u`). Generation 5, https://claude.ai/code/session_018yvwtPq7mqf4SJn5RRkWAa, licensed (narrow scope). Licence: https://github.com/SovereignWebsite/Site__Agent__Infra/blob/dev/site/factory/dinis-cruz/cl-1/licence/licence.json. Recycle mark 600k; hand-over from about 570k.
+Updated 2026-12-31T15:06Z (`date -u`). Generation 5, https://claude.ai/code/session_018yvwtPq7mqf4SJn5RRkWAa, licensed (narrow scope). Licence: https://github.com/SovereignWebsite/Site__Agent__Infra/blob/dev/site/factory/dinis-cruz/cl-1/licence/licence.json. Recycle mark 600k; hand-over from about 570k.
 
 ## Gen 5
 
 **♻️ Hand-over to cl-2.infra (31 Dec):** Dinis moves everything on account A except Send to cl-2 (event 1d081f12-6cf6-439b-8d19-a454f40e44ab, cl-1.maestro's session). All that is open: [handover-cl-2.md](handover-cl-2.md). I answer requests until cl-2.infra writes "taken over".
 
 **Templates (31 Dec)**
-- Dinis here, 13:20:31Z (event 24dbc8e9-94de-4c0a-b3c4-0cac7f49adf9): "Push template change". Amendment 67af558. Pushed IaC 6189ab8 (diff 9b4c7626..., security's yes 30 Dec 12:14Z); Checks green. The first full sweep after it is being watched.
+- Dinis here, 13:20:31Z (event 24dbc8e9-94de-4c0a-b3c4-0cac7f49adf9): "Push template change". Amendment 67af558. Pushed IaC 6189ab8 (diff 9b4c7626..., security's yes 30 Dec 12:14Z); Checks green. The first full sweep after it was green (run 52981999163).
 
 **Done**
 - Key: signing sha256:abba2d168a974c76, put in place by gen 4 in 3f7eb5e (its signature checked against its key; the file matches the public JSON I sent).
