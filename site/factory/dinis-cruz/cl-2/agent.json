@@ -18,17 +18,17 @@
     "project": "SovereignWebsite/SovereignWebsite__IaC (dev): only for a change that Dinis has named"
   },
   "state": "licensed; each change under A1 to A6 waits for Dinis to name it in this session",
-  "updated": "2026-12-31T19:43Z",
+  "updated": "2026-12-31T21:09Z",
   "waiting_on": [
+    {
+      "what": "two approved hooks, once each, into Site__Agent__Conductor and Site__Agent__Programme-Manager: yes or no in this session",
+      "who": "Dinis Cruz",
+      "since": "2026-12-31T20:42Z"
+    },
     {
       "what": "the public repository SGit-AI/SGit-AI__Website__Send__Admin, made by hand",
       "who": "Dinis Cruz",
       "since": "2026-12-31T19:40Z"
-    },
-    {
-      "what": "the policy entries of cl-2.infra, factory.b and cl-1.infra: a security reading, then his yes in cl-1.infra's session",
-      "who": "cl-2.security, then Dinis Cruz",
-      "since": "2026-12-31T17:51Z"
     }
   ],
   "read_next": [

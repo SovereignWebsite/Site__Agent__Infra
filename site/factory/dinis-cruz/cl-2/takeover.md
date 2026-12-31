@@ -14,7 +14,7 @@ Compared line by line with cl-1/handover-cl-2.md at 214ff63 and the "Open, in or
 | 8 | Version tags for the six tool sites | Patch and ruleset read by security | Dinis: a yes, push access in six repositories, and the ruleset by hand; not in this licence |
 | 9 | IaC pull request 16, the Digital Me viewer | Open since 12 December, unsigned | Dinis: is the repository still wanted? (A2) |
 | 10 | Review rule for .github/ and tools/ in Site__Skills | Recommended by security, no text | Dinis: a yes, and who approves |
-| 11 | The gate of Site__Skills for account B's reader | Patch ready | Security reading, then Dinis in cl-1.infra's session |
+| 11 | The gate of Site__Skills for account B's reader | Release one is one patch: [drafts](drafts/skills-gate-release-one/README.md). This agent pushes it, once | sk-29 live, a security reading, Dinis's yes here, an amendment |
 | 12 | The keeper of Site__Skills in requests/2026-12-29__skills/site.json | Names an earlier keeper | Dinis names the change (A1): cl-2.skills.conductor |
 | 13 | The agent field of Event-Aide in its request | Names bh-eu.aide | Whether cl-1.event-aide.blackhat-eu exists; then A1 |
 | 14 | Repositories for the RiskMandate team when asked | Dinis's standing word of 29 December was given to cl-1.infra | Each one is asked again here (A2) |
