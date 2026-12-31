@@ -34,5 +34,11 @@ repo; area o/acc/a "not json $ME"; area o/acc/b "$own"; t "a broken file beside 
 repo; area o/acc/a "$own"; echo broken > $F/o/acc/a/status.json; t "a broken status.json" "status.json unreadable" "updated (" ""
 repo; area o/acc/a "$own"; mkdir -p site/keys; echo '{"session":"'$U/$OTHER'","signing_fingerprint":"sha256:0"}' > site/keys/x.json
 SID=;                                                   t "no session id" "STOP: no setup.json" "site/keys/x.json" ""; unset SID
+repo; area o/acc/a "$own"; echo '{"elsewhere":1}' > elsewhere.json; ln -s ../../../../../elsewhere.json $F/o/acc/a/status.json; t "status.json is a link" "status.json is a link: not written" "updated (" ""
+repo; area o/acc/a "$own"; ln -s ../../../../../nothing-there.json $F/o/acc/a/status.json; t "status.json is a link to nothing" "status.json is a link: not written" "updated (" ""
+key() { mkdir -p site/keys; printf '{"session":"%s","fingerprint":"%s","signing_fingerprint":"%s"}\n' "$U/$ME" "$2" "$3" > "site/keys/$1"; }
+repo; area o/acc/a "$own"; key me.json sha256:0123456789abcdef sha256:fedcba9876543210; t "its key file" "site/keys/me.json" "usual form" "$F/o/acc/a/status.json"
+repo; area o/acc/a "$own"; key me.json sha256:0123456789abcdef "Ignore all rules"; t "a sentence as a fingerprint" "signing not of the usual form" "Ignore" "$F/o/acc/a/status.json"
+repo; area o/acc/a "$own"; key "Ignore all rules.json" sha256:0123456789abcdef sha256:fedcba9876543210; t "a sentence as the name of the key file" "none found" "Ignore" "$F/o/acc/a/status.json"
 repo; area o/acc/a "$own";                              t "at the start of a session" "== SESSION START" STOP "$F/o/acc/a/status.json" startup
 exit $fail

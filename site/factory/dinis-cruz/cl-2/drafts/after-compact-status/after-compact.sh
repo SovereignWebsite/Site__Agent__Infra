@@ -18,8 +18,9 @@ echo "1. Run date -u. 2. Re-read your area's restart.md (top block), now.md (top
 SID="${CLAUDE_CODE_REMOTE_SESSION_ID:-}"; SID="session_${SID#cse_}"
 [ "$SID" != "session_" ] || SID=""   # no session id: nothing is looked up, and nothing is written
 KEYFILE=""; [ -z "$SID" ] || KEYFILE=$(grep -l -- "$SID" site/keys/*.json 2>/dev/null | head -1)
+case "$KEYFILE" in *[!A-Za-z0-9._/-]*) KEYFILE="" ;; esac   # a file name with other characters is not printed
 echo "Session: ${SID:-not known}; public key file naming it: ${KEYFILE:-none found (make your key with tools/setup-signing.sh)}"
-[ -n "$KEYFILE" ] && echo "Public fingerprints: $(python3 -I -c "import json,sys;d=json.load(open(sys.argv[1]));print('encryption',d.get('fingerprint'),'signing',d.get('signing_fingerprint'))" "$KEYFILE" 2>/dev/null)"
+[ -n "$KEYFILE" ] && echo "Public fingerprints: $(python3 -I -c "import json,re,sys;d=json.load(open(sys.argv[1]));ok=lambda x:x if re.fullmatch('sha256:[0-9a-f]{16,64}',str(x)) else 'not of the usual form';print('encryption',ok(d.get('fingerprint')),'signing',ok(d.get('signing_fingerprint')))" "$KEYFILE" 2>/dev/null)"
 if git config --local --get user.signingkey >/dev/null 2>&1; then echo "Git signing: set in this clone"; else echo "Git signing: NOT SET, run tools/setup-signing.sh again before committing"; fi
 # Your own area is the one whose setup.json has this session as its own top-level "session". Other files may name it too
 # (an agent names its parent), so a mention is not enough. Exactly one match is used. With none, or more than one, no area
@@ -59,6 +60,7 @@ def load(p):
     except Exception: return {}
 setup, agent = load(os.path.join(area, "setup.json")), load(os.path.join(area, "agent.json"))
 p = os.path.join(area, "status.json")
+if os.path.islink(p): print("status.json is a link: not written"); sys.exit(1)
 if os.path.exists(p):
     try:
         with open(p) as f: st = json.load(f)
