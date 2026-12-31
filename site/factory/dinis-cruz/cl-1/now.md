@@ -9,7 +9,7 @@ Updated 2026-12-31T17:31Z (`date -u`). Generation 5, https://claude.ai/code/sess
 **Before I stop** (cl-1.maestro, 31 Dec 18:05Z and 20:48Z). cl-2.infra has taken over (1c0cc5c). Four acts, asked of Dinis in one question; each also needs an amendment, none is covered by my licence today.
 1. IaC policy/abp.json: policy-1.patch (77e5381a...) and policy-2.patch (9fe48ff1...) of cl-2.infra, 63a5408; security's yes Site__Agent__Security c56399b. Not policy-3.
 2. IaC org/: drafts/web-archive.patch (315273a9...), on 0ab119f. The three commits accepted by name, and signers.mjs refreshed in that one cell, because its old copy does not read the list. Then Org apply by hand for that cell: plan only, then run. Tried on a copy: refused before, passes after; the build and quality checks pass too. The two commits of Site__Agent__Programme-Manager are left out: no answer of account cl-8 found.
-3. Site__Skills, the gate, release one: waits for the release of the new sgit page, which waits for Dinis in cl-2.skills.conductor's session.
+3. Dropped: the gate of Site__Skills goes to cl-2.infra (cl-1.maestro, 20:53Z). Three acts are left. **Do not ask Dinis yet:** cl-2.security reads web-archive.patch and cl-2.licence-to-operate drafts the amendment; cl-1.maestro sends both, then one question that names the three acts and the amendment.
 4. Last, a push of its own: my key retired, drafts/retire-key-gen5.patch (98ae616d...; set the date to the day). Commit everything in this home before it.
 1, 2 and 4 pass IaC's tests, policy, leak scan, signature and paths checks together, in this order.
 
