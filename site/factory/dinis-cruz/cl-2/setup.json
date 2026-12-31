@@ -73,7 +73,7 @@
   "secrets_incidents": "none known",
   "licence": {
     "file": "licence/licence.json",
-    "issued": "https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blob/dee05f0/site/factory/dinis-cruz/cl-2/licence-to-operate/licences/cl-2.infra/gen2/licence.json",
+    "issued": "https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blob/4dd5fac/site/factory/dinis-cruz/cl-2/licence-to-operate/licences/cl-2.infra/gen2/licence.json",
     "state": "issued; the suspension of 19:11 UTC was lifted at 19:42 UTC, 31 December 2026 (dee05f0)"
   },
   "title": "<health> <activity> 🏗️ cl-2.infra@dinis (gen 2): <state>",

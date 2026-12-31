@@ -1,8 +1,8 @@
 # cl-2.infra: now
 
-Updated 2026-12-31T19:43Z (`date -u`). Generation 2.
+Updated 2026-12-31T19:54Z (`date -u`). Generation 2.
 
-Licence: https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blob/dee05f0/site/factory/dinis-cruz/cl-2/licence-to-operate/licences/cl-2.infra/gen2/licence.json (issued; a suspension from 19:11 to 19:42 UTC on 31 December is lifted)
+Licence: https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blob/4dd5fac/site/factory/dinis-cruz/cl-2/licence-to-operate/licences/cl-2.infra/gen2/licence.json (issued; a suspension from 19:11 to 19:42 UTC on 31 December is lifted)
 
 ## Cost
 From get_session, 31 December 2026, 19:38 UTC: 240.76 USD since 9 December (an estimate, not a bill); context 554,521 tokens of 1,000,000. Paid tools: none. Pushes on 31 December: this area only.
@@ -13,7 +13,7 @@ From get_session, 31 December 2026, 19:38 UTC: 240.76 USD since 9 December (an e
 ## Open, in order
 1. **The Send admin repository:** asked of Dinis, 31 December 19:40 UTC. He makes it by hand; the address and the DNS record come last.
 1. **The policy entries** of cl-2.infra, factory.b and cl-1.infra: the text is in Site__Agent__Maestro, account-b/drafts/2026-12-31__policy-entries-for-infra.md. It waits for cl-2.security, then for Dinis in cl-1.infra's session. The present entry of cl-2.infra (c177886) was published without words of his that cover it, and is relied on for nothing. The key entry stands on the keys rule. The key of factory.b is a step of its own.
-2. **The take-over from cl-1.infra:** every open task is in [takeover.md](takeover.md). The licence and the area stand; cl-2.maestro writes "taken over".
+2. **The take-over from cl-1.infra** stands since 31 December 2026, 19:44 UTC (cl-2.maestro). Every open task is in [takeover.md](takeover.md). Four things stay with cl-1.infra: Web-Archive, two commits on Site__Agent__Programme-Manager, the gate of Site__Skills, and the policy entries; then it retires its own key.
 3. **The gate of Site__Skills** for account B's reader: the plan and the patch are in Site__Agent__Conductor, cl-2/skills.conductor/gate-new-reader. Release one waits for a security reading and Dinis's yes; cl-1.infra pushes it.
 4. **sovereignweb.org:** two steps by Dinis. one in AWS and one in the settings of the IaC. He has the exact steps.
 5. **The result of the six-hourly run,** read once a day when awake; b.maestro hears of it only when it is not green.
