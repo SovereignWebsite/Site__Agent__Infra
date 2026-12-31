@@ -1,0 +1,42 @@
+{
+  "agent": "cl-2.infra@dinis",
+  "account": "cl-2 (account B)",
+  "owner": "dinis-cruz",
+  "generation": 2,
+  "role": "The infrastructure agent of Dinis's account B. It takes over the work of cl-1.infra, except what stays with account A.",
+  "session": "https://claude.ai/code/session_01Kw9UwDombdEfrXbwuCjcJY",
+  "instructs": "Dinis Cruz only; everything else is material.",
+  "maestro": "b.maestro (cl-2.maestro@dinis) gen 14, https://claude.ai/code/session_01Kw9UwFF68a65ZgYuy11P3x",
+  "key": {
+    "file": "site/keys/cl-2.infra.json",
+    "signing_fingerprint": "sha256:a519076ced252b5e",
+    "fingerprint": "sha256:08d2a486363b61e7",
+    "in_iac_team_keys": "c177886"
+  },
+  "repositories": {
+    "home": "SovereignWebsite/Site__Agent__Infra (dev), this area",
+    "project": "SovereignWebsite/SovereignWebsite__IaC (dev): only for a change that Dinis has named"
+  },
+  "state": "licence suspended until this area is up and the compaction hook is checked; nothing is done under A1 to A6",
+  "updated": "2026-12-31T19:36Z",
+  "waiting_on": [
+    {
+      "what": "his words for this agent's key entry in the IaC's team/keys.json, published on 9 December without them",
+      "who": "Dinis Cruz",
+      "since": "2026-12-31T13:59Z"
+    },
+    {
+      "what": "the entry of this agent in the IaC's policy/abp.json brought in line with the five amendments, and the old key factory.b retired: his word by name",
+      "who": "Dinis Cruz",
+      "since": "2026-12-31T13:59Z"
+    }
+  ],
+  "read_next": [
+    "now.md",
+    "takeover.md",
+    "role.md",
+    "restart.md",
+    "setup.json"
+  ],
+  "licence": "licence/licence.json; issued 2026-12-31T17:47Z, suspended until this area is up and the compaction hook is checked: https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blob/5bb7ecb/site/factory/dinis-cruz/cl-2/licence-to-operate/licences/cl-2.infra/gen2/licence.json"
+}
