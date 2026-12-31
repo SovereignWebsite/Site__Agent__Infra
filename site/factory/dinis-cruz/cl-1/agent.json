@@ -19,9 +19,14 @@
     "home": "SovereignWebsite/Site__Agent__Infra (dev), this area",
     "project": "SovereignWebsite/SovereignWebsite__IaC (dev): push attached 29 Dec for one job (licence amendment); any further push needs Dinis's yes and an amendment first"
   },
-  "state": "handing over to cl-2.infra (handover-cl-2.md); answers requests until it has taken over",
-  "updated": "2026-12-31T15:06Z",
+  "state": "blocked: a run in IaC stopped halfway, waits for Dinis and cl-1.maestro (now.md)",
+  "updated": "2026-12-31T16:40Z",
   "waiting_on": [
+    {
+      "what": "IaC run 52998357984 stopped after 25 of 50 cells (GitHub 502): finish the 25, or take the change back",
+      "who": "Dinis Cruz, then cl-1.maestro's amendment",
+      "since": "2026-12-31T16:40Z"
+    },
     {
       "what": "sovereignweb.org Route 53 zone id for IaC DNS apply",
       "who": "Dinis Cruz (AWS access)",

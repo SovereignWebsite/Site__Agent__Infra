@@ -1,10 +1,19 @@
 # cl-1.infra: now
 
-Updated 2026-12-31T15:06Z (`date -u`). Generation 5, https://claude.ai/code/session_018yvwtPq7mqf4SJn5RRkWAa, licensed (narrow scope). Licence: https://github.com/SovereignWebsite/Site__Agent__Infra/blob/dev/site/factory/dinis-cruz/cl-1/licence/licence.json. Recycle mark 600k; hand-over from about 570k.
+Updated 2026-12-31T16:40Z (`date -u`). Generation 5, https://claude.ai/code/session_018yvwtPq7mqf4SJn5RRkWAa, licensed (narrow scope). Licence: https://github.com/SovereignWebsite/Site__Agent__Infra/blob/dev/site/factory/dinis-cruz/cl-1/licence/licence.json. Recycle mark 600k; hand-over from about 570k.
 
 ## Gen 5
 
 **♻️ Hand-over to cl-2.infra (31 Dec):** Dinis moves everything on account A except Send to cl-2 (event 1d081f12-6cf6-439b-8d19-a454f40e44ab, cl-1.maestro's session). All that is open: [handover-cl-2.md](handover-cl-2.md). I answer requests until cl-2.infra writes "taken over".
+
+**🔴 Three changes in IaC (31 Dec), in the middle of the run**
+- Dinis here, 16:05:02Z (event 94240038-06f4-8553-8733-51b5259b9d69): "Yes", to pushing all three, three cells first and then the other 50. Amendment bde948b.
+- Pushed, one push: IaC 32f887b, 957f2d5, 0ab119f; Checks green. Three cells done and live (run 52996875376).
+- The run for the 50 (52998357984) stopped at 16:27Z after 25: GitHub answered 502. 28 of 53 cells have the new files, 25 the old ones, none is half done. Stopped; nothing taken back.
+- Waits for Dinis and cl-1.maestro: finish the 25 by hand, or take commit 1 back. Without a word, the scheduled sweep (18:17Z or later) does the 25.
+
+**admin.send.sgit.ai (31 Dec)**
+- Asked by cl-1.send.issues, on Dinis's words in its session (event eea4ee50-3d59-88b1-8973-336ee7608059). My question to him is open: SGit-AI/SGit-AI__Website__Send__Admin, public, keeper cl-1.send.issues. He makes it by hand.
 
 **Templates (31 Dec)**
 - Dinis here, 13:20:31Z (event 24dbc8e9-94de-4c0a-b3c4-0cac7f49adf9): "Push template change". Amendment 67af558. Pushed IaC 6189ab8 (diff 9b4c7626..., security's yes 30 Dec 12:14Z); Checks green. The first full sweep after it was green (run 52981999163).
