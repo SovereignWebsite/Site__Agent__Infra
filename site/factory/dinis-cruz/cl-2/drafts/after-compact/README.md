@@ -19,7 +19,7 @@ Also here: the [patch](after-compact.patch) and the [test](after-compact.test.sh
 
 ## Which repositories carry the hook
 
-286 of the 313 in the IaC, in 12 versions. All of them have the fault.
+286 of the 313 in the IaC, in 12 versions. Ten of the versions, 284 repositories, have the fault. The other two do not: Security picks the area by the key file, and Site__Sport__Padel__Dima names no area.
 
 | Version (SHA-256 begins) | Repositories | This patch |
 |---|---|---|
@@ -29,6 +29,7 @@ Also here: the [patch](after-compact.patch) and the [test](after-compact.test.sh
 | c9e4530f | 80, among them Programme-Manager, CRM, ABP | needs its own text: it looks in more folders |
 | 94b24659 | 25 | needs its own text: it also looks in docs/keeper |
 | 38d4a6be | 9 | needs its own text, as the row above |
-| six single ones | AWS, PA, Audo, Security, UX, Site__Sport__Padel__Dima | each to be read by itself |
+| four single ones | AWS, PA, Audo, UX | each needs its own text |
+| two single ones | Security, Site__Sport__Padel__Dima | not needed: they do not have the fault |
 
 The seeds in the IaC (agent, cell, home and site templates) already look at the own "session", so new repositories do not have the fault. They still take the first of two matches without a word.
