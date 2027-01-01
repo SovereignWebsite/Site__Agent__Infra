@@ -1,19 +1,19 @@
 # cl-2.infra: now
 
-Updated 2026-12-31T21:09Z (`date -u`). Generation 2.
+Updated 2027-01-01T10:27Z (`date -u`). Generation 2.
 
 Licence: https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blob/4dd5fac/site/factory/dinis-cruz/cl-2/licence-to-operate/licences/cl-2.infra/gen2/licence.json (issued; a suspension from 19:11 to 19:42 UTC on 31 December is lifted)
 
 ## Cost
-From get_session, 31 December 2026, 21:09 UTC: 256.48 USD since 9 December (an estimate, not a bill); context 716,978 tokens of 1,000,000, so a compaction is near. Paid tools: none. Pushes on 31 December: this area only.
+From get_session, 31 December 2026, 21:09 UTC: 256.48 USD since 9 December (an estimate, not a bill); context 716,978 tokens of 1,000,000, so a compaction is near. Paid tools: none. Pushes on 31 December: this area only. On 1 January 2027: the two hooks, and this area.
 
 ## Compactions
 - 31 December 2026, before 13:57 UTC: about 773,000 tokens before (as cl-2.jml read it).
 
 ## Open, in order
-1. **Two hooks, asked of Dinis on 31 December, 20:42 UTC, in this session:** may this agent put tools/after-compact.sh 42c496ef into Site__Agent__Conductor and f0541d64 into Site__Agent__Programme-Manager, once? Account C says yes to both. On his yes: send his words with the event id to cl-2.maestro, wait for the licence amendment, and only then push. If cl-8's infra pushes first, withdraw the question. Drafts: [after-compact](drafts/after-compact/README.md), [after-compact-status](drafts/after-compact-status/README.md).
-2. **The Send admin repository:** asked of Dinis, 31 December, 19:40 UTC; it comes after 1. He makes it by hand; the address and the DNS record come last.
-3. **The gate of Site__Skills, release one:** [one patch](drafts/skills-gate-release-one/README.md), 63e43e8d. This agent pushes it, once; cl-2.skills.conductor checks the commit. Order: its release sk-29 live, cl-2.security's yes, Dinis's yes that names it (asked here, not before sk-29 is live), the amendment, the push.
+1. **Two hooks: done, 1 January 2027.** tools/after-compact.sh is repaired in Site__Agent__Conductor (8a50ce5) and Site__Agent__Programme-Manager (5989fb2). Dinis, here, 10:22:50 UTC, event 6dc3f65b-2b17-8964-a718-3c1c1a7ba70e; licence amendment 1, used up. The other homes are row 28 of takeover.md.
+2. **The Send admin repository:** asked of Dinis, 31 December, 19:40 UTC, and the next question to him. He makes it by hand; the address and the DNS record come last.
+3. **The gate of Site__Skills, two releases:** release one 63e43e8d ([here](drafts/skills-gate-release-one/README.md)) and release two 60103237 (Site__Agent__Conductor a3a147ac). Both are read with a yes. This agent pushes them, once, two commits; cl-2.skills.conductor checks. Order: its release sk-29 live; one question to Dinis here, naming both and the push access to Site__Skills; licence amendment 2 issued; then the push.
 4. **The policy entries:** [four patches](drafts/policy-entries/README.md). cl-2.security says yes to all. 1 and 2 go in by cl-1.infra, on Dinis's yes there; 3 last of all, by another hand; 4, the key of factory.b, by Dinis himself, one word on GitHub. The entry of cl-2.infra of 9 December (c177886) was published without words of his that cover it, and is relied on for nothing.
 5. **An approval step for the IaC pipelines:** the idea is with Dinis through cl-2.maestro and cl-1.maestro. No workflow is drafted before he answers.
 6. **sovereignweb.org:** two steps by Dinis, one in AWS and one in the settings of the IaC. He has the exact steps.

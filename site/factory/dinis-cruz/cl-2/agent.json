@@ -18,13 +18,8 @@
     "project": "SovereignWebsite/SovereignWebsite__IaC (dev): only for a change that Dinis has named"
   },
   "state": "licensed; each change under A1 to A6 waits for Dinis to name it in this session",
-  "updated": "2026-12-31T21:09Z",
+  "updated": "2027-01-01T10:27Z",
   "waiting_on": [
-    {
-      "what": "two approved hooks, once each, into Site__Agent__Conductor and Site__Agent__Programme-Manager: yes or no in this session",
-      "who": "Dinis Cruz",
-      "since": "2026-12-31T20:42Z"
-    },
     {
       "what": "the public repository SGit-AI/SGit-AI__Website__Send__Admin, made by hand",
       "who": "Dinis Cruz",
