@@ -1,14 +1,15 @@
 # cl-2.infra: now
 
-Updated 2027-01-01T10:27Z (`date -u`). Generation 2.
+Updated 2027-01-01T14:36Z (`date -u`). Generation 2.
 
 Licence: https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blob/4dd5fac/site/factory/dinis-cruz/cl-2/licence-to-operate/licences/cl-2.infra/gen2/licence.json (issued; a suspension from 19:11 to 19:42 UTC on 31 December is lifted)
 
 ## Cost
-From get_session, 31 December 2026, 21:09 UTC: 256.48 USD since 9 December (an estimate, not a bill); context 716,978 tokens of 1,000,000, so a compaction is near. Paid tools: none. Pushes on 31 December: this area only. On 1 January 2027: the two hooks, and this area.
+From get_session, 1 January 2027, 14:36 UTC: 270.34 USD since 9 December (an estimate, not a bill). Paid tools: none. Pushes on 31 December: this area only. On 1 January 2027: the two hooks, and this area.
 
 ## Compactions
 - 31 December 2026, before 13:57 UTC: about 773,000 tokens before (as cl-2.jml read it).
+- 1 January 2027, at about 14:34 UTC: about 777,000 tokens before (get_session).
 
 ## Open, in order
 1. **Two hooks: done, 1 January 2027.** tools/after-compact.sh is repaired in Site__Agent__Conductor (8a50ce5) and Site__Agent__Programme-Manager (5989fb2). Dinis, here, 10:22:50 UTC, event 6dc3f65b-2b17-8964-a718-3c1c1a7ba70e; licence amendment 1, used up. The other homes are row 28 of takeover.md.
