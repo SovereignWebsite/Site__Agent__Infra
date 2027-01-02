@@ -1,6 +1,6 @@
 # cl-2.infra: now
 
-Updated 2027-01-01T14:36Z (`date -u`). Generation 2.
+Updated 2027-01-02T00:36Z (`date -u`). Generation 2.
 
 Licence: https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blob/4dd5fac/site/factory/dinis-cruz/cl-2/licence-to-operate/licences/cl-2.infra/gen2/licence.json (issued; a suspension from 19:11 to 19:42 UTC on 31 December is lifted)
 
@@ -20,6 +20,7 @@ From get_session, 1 January 2027, 14:36 UTC: 270.34 USD since 9 December (an est
 6. **sovereignweb.org:** two steps by Dinis, one in AWS and one in the settings of the IaC. He has the exact steps.
 7. **The result of the six-hourly run,** read once a day when awake; cl-2.maestro hears of it only when it is not green.
 8. **abp.sgit.ai:** the second part of the deploy change is drafted and is with cl-2.security; cl-2.rm.site pushes it. The private parts are with cl-2.rm.conductor and cl-2.security by message.
+9. **Site__Tool__CRM, one landing of three changes:** rows 44 and 45 and the mail link (Site__Agent__Conductor 273b6c36), on dev 53801d6. Joined here, 672 unit tests and 52 browser tests pass. Asked of Dinis here on 2 January; licence amendment 3 is a draft until his yes; then cl-2.security reads the exact head, then one push. The two old drafts of rows 44 and 45 quote words of Dinis that do not cover them: that line is replaced before the landing.
 
 The take-over from cl-1.infra stands since 31 December 2026, 19:44 UTC. Every open task: [takeover.md](takeover.md). With cl-1.infra until done: Web-Archive, two commits on Site__Agent__Programme-Manager, the policy entries 1 and 2, then its own key.
 
@@ -33,7 +34,6 @@ The take-over from cl-1.infra stands since 31 December 2026, 19:44 UTC. Every op
 - A regular check that every repository is public and has a request on record.
 
 ## Older work, outside the present job (it waits for a later question)
-- Site__Tool__CRM: two reviewed changes, rows 44 and 45.
 - Words about counting visits: two lines on sovereignweb.site and fourteen in the seeds; security has read them.
 - The conductor site: tags of the home page, and checks that only report.
 
